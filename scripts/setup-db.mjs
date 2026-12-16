@@ -35,11 +35,12 @@ async function main() {
   loadEnvFile(path.join(rootDir, '.env.local'));
   loadEnvFile(path.join(rootDir, '.env'));
 
-  const host = process.env.MYSQL_HOST || '127.0.0.1';
+  const rawHost = (process.env.MYSQL_HOST ?? '127.0.0.1').trim();
+  const host = rawHost === 'localhost' || rawHost === '' ? '127.0.0.1' : rawHost;
   const port = Number(process.env.MYSQL_PORT || 3306);
-  const user = process.env.MYSQL_USER || 'root';
-  const password = process.env.MYSQL_PASSWORD || '';
-  const database = process.env.MYSQL_DATABASE || 'temi_expo';
+  const user = (process.env.MYSQL_USER ?? 'root').trim();
+  const password = process.env.MYSQL_PASSWORD ?? '';
+  const database = (process.env.MYSQL_DATABASE ?? 'temi_expo').trim();
 
   console.log(`\n🔌 در حال اتصال به MySQL (${user}@${host}:${port}/${database})...`);
 

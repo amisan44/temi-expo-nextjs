@@ -116,10 +116,13 @@ export async function POST(request: Request) {
     });
 
     return response;
-  } catch (err) {
+  } catch (err: unknown) {
     console.error('Admin login error:', err);
+    const code = (err as { code?: string })?.code || '';
     return NextResponse.json(
-      { error: 'خطا در اتصال به دیتابیس MySQL. لطفاً تنظیمات فایل .env.local را بررسی کنید.' },
+      {
+        error: `خطا در اتصال به دیتابیس MySQL (${code || 'DB_ERROR'}). لطفاً تنظیمات فایل .env.local را بررسی و سرور npm run dev را یک‌بار ری‌استارت کنید.`,
+      },
       { status: 500 },
     );
   }

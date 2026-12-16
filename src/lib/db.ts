@@ -14,17 +14,35 @@ declare global {
   // eslint-disable-next-line no-var
   var __temiMysqlPool: Pool | undefined;
   // eslint-disable-next-line no-var
+  var __temiMysqlPoolKey: string | undefined;
+  // eslint-disable-next-line no-var
   var __temiDbInitPromise: Promise<void> | undefined;
 }
 
 export function getMysqlPool(): Pool {
-  if (!global.__temiMysqlPool) {
+  const rawHost = (process.env.MYSQL_HOST ?? '127.0.0.1').trim();
+  // تبدیل localhost به 127.0.0.1 تا در Node.js 18+/20+ به خاطر IPv6 (::1) روی XAMPP/WAMP خطای ECONNREFUSED ندهد
+  const host = rawHost === 'localhost' || rawHost === '' ? '127.0.0.1' : rawHost;
+  const port = Number(process.env.MYSQL_PORT || 3306);
+  const user = (process.env.MYSQL_USER ?? 'root').trim();
+  // توجه: استفاده از ?? به جای || تا پسورد خالی (MYSQL_PASSWORD=) روی XAMPP درست خوانده شود!
+  const password = process.env.MYSQL_PASSWORD ?? '';
+  const database = (process.env.MYSQL_DATABASE ?? 'temi_expo').trim();
+
+  const poolKey = `${user}:${password}@${host}:${port}/${database}`;
+
+  if (!global.__temiMysqlPool || global.__temiMysqlPoolKey !== poolKey) {
+    if (global.__temiMysqlPool) {
+      global.__temiMysqlPool.end().catch(() => {});
+    }
+    global.__temiMysqlPoolKey = poolKey;
+    global.__temiDbInitPromise = undefined;
     global.__temiMysqlPool = mysql.createPool({
-      host: process.env.MYSQL_HOST || '127.0.0.1',
-      port: Number(process.env.MYSQL_PORT || 3306),
-      user: process.env.MYSQL_USER || 'temi_user',
-      password: process.env.MYSQL_PASSWORD || 'TemiExpo@2026',
-      database: process.env.MYSQL_DATABASE || 'temi_expo',
+      host,
+      port,
+      user,
+      password,
+      database,
       waitForConnections: true,
       connectionLimit: 10,
       charset: 'utf8mb4',
