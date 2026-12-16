@@ -4,10 +4,12 @@ import {
   DEFAULT_SITE_SETTINGS,
   DEFAULT_NAV_MENUS,
   DEFAULT_PAGE_SEO_LIST,
+  DEFAULT_PORTFOLIO_PROJECTS,
   SiteSettingsDTO,
   NavMenuItemDTO,
   PageSeoDTO,
   ConsultationLeadDTO,
+  PortfolioProjectDTO,
 } from './types';
 
 declare global {
@@ -144,6 +146,28 @@ export async function ensureDatabaseReady(): Promise<void> {
       ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
     `);
 
+    await pool.query(`
+      CREATE TABLE IF NOT EXISTS portfolio_projects (
+        id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+        slug VARCHAR(220) NOT NULL UNIQUE,
+        title VARCHAR(255) NOT NULL,
+        client_brand VARCHAR(200) NOT NULL,
+        exhibition_name VARCHAR(255) NOT NULL,
+        booth_type VARCHAR(120) NOT NULL DEFAULT 'غرفه اختصاصی',
+        location_scope ENUM('iran', 'international') NOT NULL DEFAULT 'iran',
+        city VARCHAR(120) NOT NULL,
+        booth_area VARCHAR(80) NOT NULL,
+        services_provided LONGTEXT NULL,
+        description LONGTEXT NOT NULL,
+        featured_image MEDIUMTEXT NOT NULL,
+        gallery_images LONGTEXT NULL,
+        sort_order INT NOT NULL DEFAULT 0,
+        is_active TINYINT(1) NOT NULL DEFAULT 1,
+        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+        updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+      ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+    `);
+
     // ۱. ایجاد اکانت ادمین اولیه اگر هنوز وجود ندارد
     const [adminRows] = await pool.query<RowDataPacket[]>('SELECT COUNT(*) AS cnt FROM admin_users');
     if (Number(adminRows[0]?.cnt || 0) === 0) {
@@ -222,6 +246,38 @@ export async function ensureDatabaseReady(): Promise<void> {
             p.ogDescription,
             p.ogImage,
             p.schemaJson,
+          ],
+        );
+      }
+    }
+
+    // ۵. ایجاد نمونه پروژه‌های اولیه پورتفولیو
+    const [projRows] = await pool.query<RowDataPacket[]>(
+      'SELECT COUNT(*) AS cnt FROM portfolio_projects',
+    );
+    if (Number(projRows[0]?.cnt || 0) === 0) {
+      for (const proj of DEFAULT_PORTFOLIO_PROJECTS) {
+        await pool.query(
+          `INSERT INTO portfolio_projects
+            (slug, title, client_brand, exhibition_name, booth_type, location_scope,
+             city, booth_area, services_provided, description, featured_image,
+             gallery_images, sort_order, is_active)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+          [
+            proj.slug,
+            proj.title,
+            proj.clientBrand,
+            proj.exhibitionName,
+            proj.boothType,
+            proj.locationScope,
+            proj.city,
+            proj.boothArea,
+            JSON.stringify(proj.servicesProvided),
+            proj.description,
+            proj.featuredImage,
+            JSON.stringify(proj.galleryImages),
+            proj.sortOrder,
+            proj.isActive ? 1 : 0,
           ],
         );
       }
@@ -340,3 +396,71 @@ export function mapLeadRow(r: RowDataPacket): ConsultationLeadDTO {
     createdAt: r.created_at ? new Date(r.created_at).toISOString() : new Date().toISOString(),
   };
 }
+
+function parseJsonStringArray(raw: unknown): string[] {
+  if (!raw) return [];
+  if (Array.isArray(raw)) return raw.map(String).filter(Boolean);
+  try {
+    const parsed = JSON.parse(String(raw));
+    if (Array.isArray(parsed)) return parsed.map(String).filter(Boolean);
+  } catch {
+    return String(raw)
+      .split(/\r?\n|،|,/)
+      .map((s) => s.trim())
+      .filter(Boolean);
+  }
+  return [];
+}
+
+export function mapPortfolioRow(r: RowDataPacket): PortfolioProjectDTO {
+  return {
+    id: Number(r.id),
+    slug: String(r.slug),
+    title: String(r.title),
+    clientBrand: String(r.client_brand || ''),
+    exhibitionName: String(r.exhibition_name || ''),
+    boothType: String(r.booth_type || 'غرفه اختصاصی'),
+    locationScope: r.location_scope === 'international' ? 'international' : 'iran',
+    city: String(r.city || ''),
+    boothArea: String(r.booth_area || ''),
+    servicesProvided: parseJsonStringArray(r.services_provided),
+    description: String(r.description || ''),
+    featuredImage: String(r.featured_image || '/images/ecowat/ecowat-6.webp'),
+    galleryImages: parseJsonStringArray(r.gallery_images),
+    sortOrder: Number(r.sort_order || 0),
+    isActive: Boolean(r.is_active),
+    createdAt: r.created_at ? new Date(r.created_at).toISOString() : undefined,
+  };
+}
+
+export async function getActiveProjectsSafe(): Promise<PortfolioProjectDTO[]> {
+  try {
+    await ensureDatabaseReady();
+    const pool = getMysqlPool();
+    const [rows] = await pool.query<RowDataPacket[]>(
+      'SELECT * FROM portfolio_projects WHERE is_active = 1 ORDER BY sort_order ASC, id DESC',
+    );
+    return rows.map(mapPortfolioRow);
+  } catch {
+    return DEFAULT_PORTFOLIO_PROJECTS.map((p, idx) => ({ id: idx + 1, ...p }));
+  }
+}
+
+export async function getProjectBySlugSafe(slug: string): Promise<PortfolioProjectDTO | null> {
+  const cleanSlug = decodeURIComponent(slug || '').trim();
+  if (!cleanSlug) return null;
+  try {
+    await ensureDatabaseReady();
+    const pool = getMysqlPool();
+    const [rows] = await pool.query<RowDataPacket[]>(
+      'SELECT * FROM portfolio_projects WHERE slug = ? AND is_active = 1 LIMIT 1',
+      [cleanSlug],
+    );
+    if (rows[0]) return mapPortfolioRow(rows[0]);
+    return null;
+  } catch {
+    const found = DEFAULT_PORTFOLIO_PROJECTS.find((p) => p.slug === cleanSlug);
+    return found ? { id: 1, ...found } : null;
+  }
+}
+

@@ -143,6 +143,29 @@ async function main() {
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
   `);
 
+  // ۶. جدول نمونه پروژه‌های غرفه‌سازی
+  await conn.query(`
+    CREATE TABLE IF NOT EXISTS portfolio_projects (
+      id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+      slug VARCHAR(220) NOT NULL UNIQUE,
+      title VARCHAR(255) NOT NULL,
+      client_brand VARCHAR(200) NOT NULL,
+      exhibition_name VARCHAR(255) NOT NULL,
+      booth_type VARCHAR(120) NOT NULL DEFAULT 'غرفه اختصاصی',
+      location_scope ENUM('iran', 'international') NOT NULL DEFAULT 'iran',
+      city VARCHAR(120) NOT NULL,
+      booth_area VARCHAR(80) NOT NULL,
+      services_provided LONGTEXT NULL,
+      description LONGTEXT NOT NULL,
+      featured_image MEDIUMTEXT NOT NULL,
+      gallery_images LONGTEXT NULL,
+      sort_order INT NOT NULL DEFAULT 0,
+      is_active TINYINT(1) NOT NULL DEFAULT 1,
+      created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+      updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+  `);
+
   // ساخت اکانت مدیر در صورت خالی بودن
   const [admins] = await conn.query('SELECT COUNT(*) AS cnt FROM admin_users');
   if (Number(admins[0]?.cnt || 0) === 0) {
@@ -196,7 +219,7 @@ async function main() {
     console.log('📋 منوهای پیش‌فرض هدر سایت ثبت شدند.');
   }
 
-  console.log('\n🎉 تمام ۵ جدول (`admin_users`, `site_settings`, `nav_menus`, `page_seo`, `consultation_leads`) و فیلدهایشان ساخته شدند!\n');
+  console.log('\n🎉 تمام ۶ جدول (`admin_users`, `site_settings`, `nav_menus`, `page_seo`, `consultation_leads`, `portfolio_projects`) و فیلدهایشان ساخته شدند!\n');
   await conn.end();
 }
 

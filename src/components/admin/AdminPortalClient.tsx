@@ -27,14 +27,17 @@ import {
   Calendar,
   Maximize2,
   MapPin,
+  Briefcase,
 } from 'lucide-react';
 import {
   ConsultationLeadDTO,
   NavMenuItemDTO,
   PageSeoDTO,
+  PortfolioProjectDTO,
   SiteSettingsDTO,
   DEFAULT_SITE_SETTINGS,
 } from '@/lib/types';
+import { AdminProjectsManager } from './AdminProjectsManager';
 
 interface AdminPortalClientProps {
   portalSlug: string;
@@ -42,7 +45,7 @@ interface AdminPortalClientProps {
   initialUsername?: string;
 }
 
-type AdminTab = 'leads' | 'settings' | 'menus' | 'seo' | 'security';
+type AdminTab = 'leads' | 'projects' | 'settings' | 'menus' | 'seo' | 'security';
 
 export const AdminPortalClient: React.FC<AdminPortalClientProps> = ({
   portalSlug,
@@ -74,6 +77,7 @@ export const AdminPortalClient: React.FC<AdminPortalClientProps> = ({
   const [seoPages, setSeoPages] = useState<PageSeoDTO[]>([]);
   const [selectedSeoIdx, setSelectedSeoIdx] = useState<number>(0);
   const [leads, setLeads] = useState<ConsultationLeadDTO[]>([]);
+  const [projects, setProjects] = useState<PortfolioProjectDTO[]>([]);
   const [leadFilter, setLeadFilter] = useState<'all' | 'new' | 'contacted' | 'quoted' | 'archived'>('all');
   const [copiedPhoneId, setCopiedPhoneId] = useState<number | null>(null);
 
@@ -99,11 +103,12 @@ export const AdminPortalClient: React.FC<AdminPortalClientProps> = ({
   const loadAllAdminData = useCallback(async () => {
     setLoadingData(true);
     try {
-      const [setRes, menuRes, seoRes, leadRes] = await Promise.all([
+      const [setRes, menuRes, seoRes, leadRes, projRes] = await Promise.all([
         fetch('/api/sec-gw/settings'),
         fetch('/api/sec-gw/menus'),
         fetch('/api/sec-gw/seo'),
         fetch('/api/sec-gw/leads'),
+        fetch('/api/sec-gw/projects'),
       ]);
 
       if (setRes.status === 401) {
@@ -111,17 +116,19 @@ export const AdminPortalClient: React.FC<AdminPortalClientProps> = ({
         return;
       }
 
-      const [setJson, menuJson, seoJson, leadJson] = await Promise.all([
+      const [setJson, menuJson, seoJson, leadJson, projJson] = await Promise.all([
         setRes.json(),
         menuRes.json(),
         seoRes.json(),
         leadRes.json(),
+        projRes.json(),
       ]);
 
       if (setJson.settings) setSettings(setJson.settings);
       if (menuJson.menus) setMenus(menuJson.menus);
       if (seoJson.pages) setSeoPages(seoJson.pages);
       if (leadJson.leads) setLeads(leadJson.leads);
+      if (projJson.projects) setProjects(projJson.projects);
     } catch {
       showToast('err', 'خطا در دریافت اطلاعات از دیتابیس MySQL.');
     } finally {
@@ -572,6 +579,30 @@ export const AdminPortalClient: React.FC<AdminPortalClientProps> = ({
                 {newLeadsCount}
               </span>
             )}
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setActiveTab('projects')}
+            className={`w-full p-3.5 rounded-2xl text-right flex items-center justify-between text-xs sm:text-sm font-bold transition-all ${
+              activeTab === 'projects'
+                ? 'bg-[#ffc808] text-[#0b0b0e] shadow-gold'
+                : 'glass-box text-zinc-200 hover:border-[#ffc808]/40'
+            }`}
+          >
+            <span className="flex items-center gap-2.5">
+              <Briefcase className="w-4 h-4" />
+              <span>مدیریت نمونه پروژه‌ها</span>
+            </span>
+            <span
+              className={`px-2 py-0.5 rounded-full text-[11px] font-black ${
+                activeTab === 'projects'
+                  ? 'bg-[#0b0b0e] text-[#ffc808]'
+                  : 'bg-white/10 text-zinc-200'
+              }`}
+            >
+              {projects.length}
+            </span>
           </button>
 
           <button
@@ -1492,6 +1523,17 @@ export const AdminPortalClient: React.FC<AdminPortalClientProps> = ({
                 </form>
               )}
             </div>
+          )}
+
+          {/* ================================================================
+              تب نمونه پروژه‌ها (مدیریت کامل پورتفولیو در MySQL)
+          ================================================================ */}
+          {activeTab === 'projects' && (
+            <AdminProjectsManager
+              projects={projects}
+              setProjects={setProjects}
+              showToast={showToast}
+            />
           )}
 
           {/* ================================================================

@@ -57,6 +57,161 @@ export interface ConsultationLeadDTO {
   createdAt: string;
 }
 
+export interface PortfolioProjectDTO {
+  id: number;
+  slug: string;
+  title: string;
+  clientBrand: string;
+  exhibitionName: string;
+  boothType: string;
+  locationScope: 'iran' | 'international';
+  city: string;
+  boothArea: string;
+  servicesProvided: string[];
+  description: string;
+  featuredImage: string;
+  galleryImages: string[];
+  sortOrder: number;
+  isActive: boolean;
+  createdAt?: string;
+}
+
+export const DEFAULT_PORTFOLIO_PROJECTS: Omit<PortfolioProjectDTO, 'id'>[] = [
+  {
+    slug: 'ecowat-tehran-exhibition-booth',
+    title: 'غرفه اختصاصی صنایع روشنایی اکووات (ECOWAT)',
+    clientBrand: 'صنایع روشنایی اکووات (ECOWAT)',
+    exhibitionName: 'نمایشگاه بین‌المللی صنعت برق و روشنایی تهران',
+    boothType: 'غرفه اختصاصی',
+    locationScope: 'iran',
+    city: 'تهران',
+    boothArea: '۱۴۴ مترمربع',
+    servicesProvided: [
+      'طراحی سه‌بعدی و رندرینگ کامل',
+      'ساخت سازه چوبی، فلزی و پارتیشن مشبک',
+      'اتاق مذاکره شیشه‌ای VIP و فضای سبز',
+      'نورپردازی خطی و اجرای صفر تا صد',
+    ],
+    description:
+      'طراحی و اجرای مستقیم غرفه اختصاصی اکووات منطبق بر طرح سه‌بعدی مصوب؛ شامل تاج یکپارچه و لوگوی حجمی، راهروی میانی با لوورهای نوری، فریم‌های فلزی مشکی، دو کانتر پذیرش و اتاق VIP شیشه‌ای در محل دائمی نمایشگاه‌های بین‌المللی تهران.',
+    featuredImage: '/images/ecowat/ecowat-6.webp',
+    galleryImages: [
+      '/images/ecowat/ecowat-1.webp',
+      '/images/ecowat/ecowat-2.webp',
+      '/images/ecowat/ecowat-3.webp',
+      '/images/ecowat/ecowat-4.webp',
+      '/images/ecowat/ecowat-5.webp',
+    ],
+    sortOrder: 1,
+    isActive: true,
+  },
+  {
+    slug: 'petro-energy-tehran-pavilion',
+    title: 'پاویون اختصاصی هلدینگ توسعه پتروانرژی',
+    clientBrand: 'هلدینگ توسعه پتروانرژی',
+    exhibitionName: 'نمایشگاه بین‌المللی نفت، گاز، پالایش و پتروشیمی تهران',
+    boothType: 'غرفه دوطبقه اختصاصی',
+    locationScope: 'iran',
+    city: 'تهران',
+    boothArea: '۲۴۰ مترمربع',
+    servicesProvided: [
+      'طراحی معماری و سه‌بعدی',
+      'سازه دوطبقه مهندسی',
+      'نصب، نورپردازی و پشتیبانی کامل',
+    ],
+    description:
+      'اجرای سازه با سقف کنسول بلند، تفکیک بخش معرفی دستاوردها و فضاهای مذاکره B2B منطبق با ضوابط فنی و گرید غرفه‌سازی نمایشگاه بین‌المللی تهران.',
+    featuredImage: '/images/project-tehran.jpg',
+    galleryImages: ['/images/hero-pavilion.jpg'],
+    sortOrder: 2,
+    isActive: true,
+  },
+  {
+    slug: 'atisaz-isfahan-mashhad-modular-stand',
+    title: 'غرفه مدولار سفارشی صنایع ساختمانی آتی‌ساز',
+    clientBrand: 'گروه تولیدی آتی‌ساز',
+    exhibitionName: 'نمایشگاه تخصصی صنعت ساختمان و معماری',
+    boothType: 'غرفه مدولار سفارشی',
+    locationScope: 'iran',
+    city: 'اصفهان',
+    boothArea: '۱۰۸ مترمربع',
+    servicesProvided: [
+      'طراحی مدولار چندچیدمانه',
+      'ساخت در کارگاه اختصاصی تهران',
+      'حمل، نصب و جمع‌آوری در شهرستان',
+    ],
+    description:
+      'سازه مدولار مهندسی‌شده با قابلیت تغییر چیدمان برای استفاده مجدد در چندین نمایشگاه استانی از جمله اصفهان و مشهد با حفظ جلوه اختصاصی برند کارفرما.',
+    featuredImage: '/images/project-mashhad-isfahan.jpg',
+    galleryImages: [],
+    sortOrder: 3,
+    isActive: true,
+  },
+  {
+    slug: 'arya-tech-dubai-international-booth',
+    title: 'غرفه بین‌المللی شرکت دانش‌بنیان آریا ارتباط',
+    clientBrand: 'آریا ارتباط گستر',
+    exhibitionName: 'نمایشگاه بین‌المللی فناوری اطلاعات و مخابرات (GITEX)',
+    boothType: 'غرفه اختصاصی',
+    locationScope: 'international',
+    city: 'دبی',
+    boothArea: '۱۳۲ مترمربع',
+    servicesProvided: [
+      'طراحی اختصاصی و نقشه‌های اجرایی',
+      'هماهنگی فنی با برگزارکننده بین‌المللی',
+      'اجرای دکور، مالتی‌مدیا و نورپردازی',
+    ],
+    description:
+      'طراحی و اجرای غرفه متناسب با استانداردهای فنی مرکز تجارت جهانی دبی برای نمایش راهکارهای نرم‌افزاری و میزبانی از هیئت‌های تجاری خارجی.',
+    featuredImage: '/images/project-dubai.jpg',
+    galleryImages: [],
+    sortOrder: 4,
+    isActive: true,
+  },
+  {
+    slug: 'kimiya-polymer-istanbul-export-stand',
+    title: 'غرفه صادراتی صنایع پلیمر و بسته‌بندی کیمیا',
+    clientBrand: 'مجتمع پلیمر کیمیا',
+    exhibitionName: 'نمایشگاه بین‌المللی پلاستیک و بسته‌بندی اوراسیا',
+    boothType: 'غرفه اختصاصی',
+    locationScope: 'international',
+    city: 'استانبول',
+    boothArea: '۹۶ مترمربع',
+    servicesProvided: [
+      'ایده‌پردازی و رندر سه‌بعدی',
+      'ساخت استندهای نمایش محصول',
+      'مدیریت ساخت و برپایی غرفه در ترکیه',
+    ],
+    description:
+      'تمرکز بر نمایش ملموس نمونه محصولات صادراتی و اتاق مذاکره شیشه‌ای برای جلسات بازرگانی بین‌المللی در مرکز نمایشگاهی تویاپ استانبول.',
+    featuredImage: '/images/project-istanbul.jpg',
+    galleryImages: [],
+    sortOrder: 5,
+    isActive: true,
+  },
+  {
+    slug: 'novatech-frankfurt-automotive-pavilion',
+    title: 'غرفه دوطبقه گروه قطعات خودرو نواتک',
+    clientBrand: 'گروه صنعتی نواتک',
+    exhibitionName: 'نمایشگاه بین‌المللی خودرو و قطعات وابسته (Automechanika)',
+    boothType: 'غرفه دوطبقه اختصاصی',
+    locationScope: 'international',
+    city: 'فرانکفورت',
+    boothArea: '۲۱۰ مترمربع',
+    servicesProvided: [
+      'طراحی سه‌بعدی و نقشه‌های سازه',
+      'اجرای صفر تا صد سازه و دکور در اروپا',
+      'نورپردازی و تجهیز کامل',
+    ],
+    description:
+      'طراحی مدرن دوطبقه با بهره‌گیری از متریال استاندارد اروپایی، ویترین‌های نورپردازی‌شده قطعات و لانژ اختصاصی مذاکرات تجاری در نمایشگاه فرانکفورت آلمان.',
+    featuredImage: '/images/project-frankfurt.jpg',
+    galleryImages: ['/images/project-munich.jpg'],
+    sortOrder: 6,
+    isActive: true,
+  },
+];
+
 export const DEFAULT_SITE_SETTINGS: SiteSettingsDTO = {
   brandName: 'تمی اکسپو',
   brandEn: 'TEMI EXPO',

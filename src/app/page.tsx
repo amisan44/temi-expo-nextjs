@@ -9,6 +9,7 @@ import { TestimonialsCardStackSection } from '@/components/TestimonialsCardStack
 import { FaqAndFinalContactSection } from '@/components/FaqAndFinalContactSection';
 import {
   getActiveMenusSafe,
+  getActiveProjectsSafe,
   getPageSeoByPathSafe,
   getSiteSettingsSafe,
 } from '@/lib/db';
@@ -51,10 +52,11 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function HomePage() {
-  const [settings, menus, homeSeo] = await Promise.all([
+  const [settings, menus, homeSeo, projects] = await Promise.all([
     getSiteSettingsSafe(),
     getActiveMenusSafe(),
     getPageSeoByPathSafe('/'),
+    getActiveProjectsSafe(),
   ]);
 
   const rawSchema = homeSeo?.schemaJson || DEFAULT_PAGE_SEO_LIST[0].schemaJson;
@@ -92,8 +94,8 @@ export default async function HomePage() {
         {/* بخش ششم: نقشه دقیق SVG ایران + بخش هفتم: کره زمین سه‌بعدی در حال گردش + بخش هشتم: صنایع تحت پوشش */}
         <GeographyAndIndustriesSection />
 
-        {/* بخش نهم: نمونه پروژه‌های غرفه‌سازی */}
-        <ProjectsShowcase />
+        {/* بخش نهم: نمونه پروژه‌های غرفه‌سازی (گالری انیمیشنی سه‌بعدی متصل به MySQL) */}
+        <ProjectsShowcase projects={projects} />
 
         {/* رضایت‌نامه‌های رسمی مشتریان به صورت Card Stack خودکار شیشه‌ای */}
         <TestimonialsCardStackSection />
