@@ -1,0 +1,159 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --temi-black: #070709;
+    --temi-charcoal: #404041;
+    --temi-gold: #ffc808;
+  }
+
+  html,
+  body,
+  button,
+  input,
+  textarea,
+  select,
+  svg text,
+  svg tspan {
+    font-family: 'Vazirmatn', system-ui, -apple-system, sans-serif !important;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: #070709;
+    color: #ffffff;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: #070709;
+    color: #f4f4f6;
+    font-weight: 300;
+    font-feature-settings: "ss01";
+  }
+
+  /* رعایت دقیق سلسله‌مراتب ضخامت فونت وزیر در کل صفحه */
+  h1 {
+    font-weight: 900;
+    letter-spacing: -0.015em;
+  }
+
+  h2 {
+    font-weight: 800;
+    letter-spacing: -0.01em;
+  }
+
+  h3,
+  h4 {
+    font-weight: 700;
+  }
+
+  /* تراز دوطرفه (Justify) و وزن نازک/خوانا برای تمامی پاراگراف‌ها */
+  p {
+    text-align: justify;
+    text-justify: inter-word;
+    text-align-last: right;
+    font-weight: 300;
+  }
+
+  /* برای بلوک‌هایی که صراحتاً وسط‌چین هستند، خط آخر پاراگراف در وسط قرار بگیرد */
+  .text-center p {
+    text-align-last: center;
+  }
+
+  strong,
+  b {
+    font-weight: 700;
+  }
+}
+
+/* Futuristic Dark Architectural Blueprint Grid */
+.bg-dark-grid {
+  background-size: 52px 52px;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+}
+
+.bg-dark-dots {
+  background-image: radial-gradient(rgba(255, 200, 8, 0.14) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* Obsidian Liquid Frosted Glassmorphism System on Pure Black */
+.glass-box {
+  background: linear-gradient(
+    135deg,
+    rgba(64, 64, 65, 0.42) 0%,
+    rgba(22, 22, 26, 0.68) 55%,
+    rgba(40, 40, 44, 0.48) 100%
+  );
+  backdrop-filter: blur(22px) saturate(165%);
+  -webkit-backdrop-filter: blur(22px) saturate(165%);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  box-shadow:
+    0 24px 60px -16px rgba(0, 0, 0, 0.78),
+    inset 0 1px 1px rgba(255, 255, 255, 0.16),
+    inset 0 -1px 1px rgba(0, 0, 0, 0.45);
+}
+
+.glass-box:hover {
+  border-color: rgba(255, 200, 8, 0.34);
+}
+
+.glass-box-gold {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 200, 8, 0.13) 0%,
+    rgba(32, 32, 36, 0.74) 52%,
+    rgba(64, 64, 65, 0.46) 100%
+  );
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid rgba(255, 200, 8, 0.38);
+  box-shadow:
+    0 24px 60px -14px rgba(0, 0, 0, 0.82),
+    0 0 36px -12px rgba(255, 200, 8, 0.22),
+    inset 0 1px 1.5px rgba(255, 232, 145, 0.26);
+}
+
+.glass-pill-dark {
+  background: rgba(64, 64, 65, 0.48);
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  box-shadow: 0 10px 28px -8px rgba(0, 0, 0, 0.65), inset 0 1px 0.5px rgba(255, 255, 255, 0.18);
+}
+
+/* Shimmer highlight sweep */
+@keyframes glassSweep {
+  0% {
+    transform: translateX(140%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(-230%) skewX(-18deg);
+  }
+}
+
+.group:hover .glass-sweep {
+  animation: glassSweep 1.15s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Custom Dark Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #0b0b0e;
+}
+::-webkit-scrollbar-thumb {
+  background: #404041;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #ffc808;
+}
