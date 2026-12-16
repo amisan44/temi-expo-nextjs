@@ -1,3 +1,4 @@
+import { Metadata } from 'next';
 import { Navbar } from '@/components/Navbar';
 import { HeroSection } from '@/components/HeroSection';
 import { AboutAndServicesSection } from '@/components/AboutAndServicesSection';
@@ -6,11 +7,77 @@ import { GeographyAndIndustriesSection } from '@/components/GeographyAndIndustri
 import { ProjectsShowcase } from '@/components/ProjectsShowcase';
 import { TestimonialsCardStackSection } from '@/components/TestimonialsCardStackSection';
 import { FaqAndFinalContactSection } from '@/components/FaqAndFinalContactSection';
+import {
+  getActiveMenusSafe,
+  getPageSeoByPathSafe,
+  getSiteSettingsSafe,
+} from '@/lib/db';
+import { DEFAULT_PAGE_SEO_LIST } from '@/lib/types';
 
-export default function HomePage() {
+export const dynamic = 'force-dynamic';
+
+export async function generateMetadata(): Promise<Metadata> {
+  const [settings, homeSeo] = await Promise.all([
+    getSiteSettingsSafe(),
+    getPageSeoByPathSafe('/'),
+  ]);
+
+  const seo = homeSeo || { id: 1, ...DEFAULT_PAGE_SEO_LIST[0] };
+  const keywords = seo.metaKeywords
+    ? seo.metaKeywords.split(',').map((k) => k.trim()).filter(Boolean)
+    : undefined;
+  const noIndex = seo.robots.toLowerCase().includes('noindex');
+
+  return {
+    title: seo.metaTitle,
+    description: seo.metaDescription,
+    keywords,
+    robots: {
+      index: !noIndex,
+      follow: !seo.robots.toLowerCase().includes('nofollow'),
+    },
+    alternates: {
+      canonical: seo.canonicalUrl || 'https://temiexpo.com/',
+    },
+    openGraph: {
+      type: 'website',
+      locale: 'fa_IR',
+      siteName: `${settings.brandName} | ${settings.brandEn}`,
+      title: seo.ogTitle || seo.metaTitle,
+      description: seo.ogDescription || seo.metaDescription,
+      images: [seo.ogImage || '/images/hero-dark-booth.jpg'],
+    },
+  };
+}
+
+export default async function HomePage() {
+  const [settings, menus, homeSeo] = await Promise.all([
+    getSiteSettingsSafe(),
+    getActiveMenusSafe(),
+    getPageSeoByPathSafe('/'),
+  ]);
+
+  const rawSchema = homeSeo?.schemaJson || DEFAULT_PAGE_SEO_LIST[0].schemaJson;
+  let validSchemaJson: string | null = null;
+  if (rawSchema && rawSchema.trim()) {
+    try {
+      JSON.parse(rawSchema);
+      validSchemaJson = rawSchema;
+    } catch {
+      validSchemaJson = null;
+    }
+  }
+
   return (
     <div dir="rtl" className="min-h-screen bg-[#070709] text-white relative">
-      <Navbar />
+      {validSchemaJson && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: validSchemaJson }}
+        />
+      )}
+
+      <Navbar settings={settings} menus={menus} />
 
       <main>
         {/* بخش اول: Hero Section با غرفه ۳۶۰ درجه اکووات */}
@@ -31,8 +98,8 @@ export default function HomePage() {
         {/* رضایت‌نامه‌های رسمی مشتریان به صورت Card Stack خودکار شیشه‌ای */}
         <TestimonialsCardStackSection />
 
-        {/* بخش دهم: سؤالات متداول + بخش یازدهم: تماس و دعوت به اقدام نهایی */}
-        <FaqAndFinalContactSection />
+        {/* بخش دهم: سؤالات متداول + بخش یازدهم: تماس، شبکه‌های اجتماعی و فرم استعلام متصل به MySQL */}
+        <FaqAndFinalContactSection settings={settings} />
       </main>
     </div>
   );

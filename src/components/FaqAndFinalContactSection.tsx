@@ -11,20 +11,70 @@ import {
   Building2,
   Send,
   CheckCircle2,
+  Share2,
+  AlertCircle,
+  Loader2,
 } from 'lucide-react';
 import { TEMI_FAQS } from '../data/mockWordpressData';
+import { DEFAULT_SITE_SETTINGS, SiteSettingsDTO, toPersianDigits } from '@/lib/types';
 
-export const FaqAndFinalContactSection: React.FC = () => {
+interface FaqAndFinalContactProps {
+  settings?: SiteSettingsDTO;
+}
+
+/* آیکون‌های برداری اختصاصی شبکه‌های اجتماعی ایرانی و بین‌المللی */
+const SocialIcons = {
+  telegram: (
+    <svg viewBox="0 0 24 24" className="w-4 h-4 fill-current">
+      <path d="M21.9 4.6c.3-1.2-.8-2.1-1.9-1.7L2.6 9.7c-1.2.5-1.1 2.2.1 2.6l4.4 1.4 10.2-6.4c.5-.3.9.1.5.5l-8.3 7.5-.3 4.6c.4 0 .7-.2 1-.5l2.2-2.1 4.5 3.3c1 .6 2.1.2 2.4-1L21.9 4.6z" />
+    </svg>
+  ),
+  instagram: (
+    <svg viewBox="0 0 24 24" className="w-4 h-4 fill-none stroke-current" strokeWidth="2">
+      <rect x="3" y="3" width="18" height="18" rx="5" />
+      <circle cx="12" cy="12" r="4" />
+      <circle cx="17.5" cy="6.5" r="1" className="fill-current stroke-none" />
+    </svg>
+  ),
+  whatsapp: (
+    <svg viewBox="0 0 24 24" className="w-4 h-4 fill-current">
+      <path d="M12 2a9.9 9.9 0 0 0-8.5 15l-1.3 4.8 5-1.3A9.9 9.9 0 1 0 12 2zm5.5 14.1c-.2.6-1.2 1.1-1.8 1.2-.5.1-1.1.2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8 0-1.3.7-2 1-2.3.3-.3.6-.4.8-.4h.6c.2 0 .5-.1.7.5.3.6.9 2.1 1 2.3.1.2.1.4 0 .6-.1.2-.2.4-.4.6-.2.2-.4.4-.5.6-.2.2-.4.4-.2.7.2.3.9 1.5 2 2.4 1.4 1.2 2.5 1.6 2.9 1.8.3.2.6.1.8-.1.2-.2.9-1.1 1.2-1.4.2-.3.5-.3.8-.2.3.1 2 .9 2.3 1.1.3.2.6.3.7.4.1.2.1.8-.1 1.4z" />
+    </svg>
+  ),
+  linkedin: (
+    <svg viewBox="0 0 24 24" className="w-4 h-4 fill-current">
+      <path d="M6.9 8.5H3.6V20h3.3V8.5zM5.3 3.4a1.9 1.9 0 1 0 0 3.8 1.9 1.9 0 0 0 0-3.8zM20.4 13.4c0-3.2-1.7-4.7-4-4.7-1.8 0-2.7 1-3.1 1.7V8.5H10V20h3.3v-6.1c0-1.6.3-3.1 2.3-3.1s2 1.8 2 3.2V20H21v-6.6z" />
+    </svg>
+  ),
+  aparat: (
+    <svg viewBox="0 0 24 24" className="w-4 h-4 fill-current">
+      <path d="M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16zm-2.5 4.2a1.7 1.7 0 1 1 0 3.4 1.7 1.7 0 0 1 0-3.4zm5 0a1.7 1.7 0 1 1 0 3.4 1.7 1.7 0 0 1 0-3.4zM12 11a1 1 0 1 1 0 2 1 1 0 0 1 0-2zm-2.5 2.4a1.7 1.7 0 1 1 0 3.4 1.7 1.7 0 0 1 0-3.4zm5 0a1.7 1.7 0 1 1 0 3.4 1.7 1.7 0 0 1 0-3.4z" />
+    </svg>
+  ),
+  bale: (
+    <svg viewBox="0 0 24 24" className="w-4 h-4 fill-current">
+      <path d="M12 2.5C6.8 2.5 2.5 6.5 2.5 11.4c0 2.5 1.1 4.8 2.9 6.4-.2 1.3-.8 2.7-1.6 3.5 1.8.2 3.7-.3 5.1-1.1 1 .3 2 .4 3.1.4 5.2 0 9.5-4 9.5-8.9S17.2 2.5 12 2.5zm4.6 7.3-5.2 5.3a.9.9 0 0 1-1.3 0l-2.7-2.7a.9.9 0 1 1 1.3-1.3l2 2 4.6-4.6a.9.9 0 1 1 1.3 1.3z" />
+    </svg>
+  ),
+};
+
+export const FaqAndFinalContactSection: React.FC<FaqAndFinalContactProps> = ({ settings }) => {
+  const site = settings || DEFAULT_SITE_SETTINGS;
+
   const [openFaqId, setOpenFaqId] = useState<number | null>(1);
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
   const [formSubmitted, setFormSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
+
   const [formState, setFormState] = useState({
     name: '',
     company: '',
     phone: '',
     exhibition: '',
     area: '',
-    scope: 'تهران',
+    scope: 'تهران (نمایشگاه بین‌المللی / شهر آفتاب / ایران‌مال)',
+    website_hp: '', // Honeypot ضد ربات
   });
 
   const copyToClipboard = (text: string, key: string) => {
@@ -33,6 +83,58 @@ export const FaqAndFinalContactSection: React.FC = () => {
     setTimeout(() => {
       setCopiedKey((prev) => (prev === key ? null : prev));
     }, 2200);
+  };
+
+  const socialItems = [
+    { key: 'telegram', label: 'تلگرام', url: site.socialTelegram, icon: SocialIcons.telegram },
+    { key: 'instagram', label: 'اینستاگرام', url: site.socialInstagram, icon: SocialIcons.instagram },
+    { key: 'whatsapp', label: 'واتساپ', url: site.socialWhatsapp, icon: SocialIcons.whatsapp },
+    { key: 'linkedin', label: 'لینکدین', url: site.socialLinkedin, icon: SocialIcons.linkedin },
+    { key: 'aparat', label: 'آپارات', url: site.socialAparat, icon: SocialIcons.aparat },
+    { key: 'bale', label: 'بله', url: site.socialBale, icon: SocialIcons.bale },
+  ].filter((item) => item.url && item.url.trim().length > 0);
+
+  const salesNumbers = [
+    { display: toPersianDigits(site.salesPhone1), raw: site.salesPhone1, id: 'sales-1' },
+    { display: toPersianDigits(site.salesPhone2), raw: site.salesPhone2, id: 'sales-2' },
+  ].filter((n) => n.raw && n.raw.trim().length > 0);
+
+  const officeNumbers = [
+    { display: toPersianDigits(site.officePhone1), raw: site.officePhone1, id: 'office-1' },
+    { display: toPersianDigits(site.officePhone2), raw: site.officePhone2, id: 'office-2' },
+  ].filter((n) => n.raw && n.raw.trim().length > 0);
+
+  const handleConsultationSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setSubmitting(true);
+    setSubmitError(null);
+
+    try {
+      const res = await fetch('/api/public/consultation', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(formState),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setSubmitError(data.error || 'خطا در ثبت فرم. لطفاً مجدداً تلاش کنید.');
+      } else {
+        setFormSubmitted(true);
+        setFormState({
+          name: '',
+          company: '',
+          phone: '',
+          exhibition: '',
+          area: '',
+          scope: 'تهران (نمایشگاه بین‌المللی / شهر آفتاب / ایران‌مال)',
+          website_hp: '',
+        });
+      }
+    } catch {
+      setSubmitError('خطا در برقراری ارتباط با سرور.');
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -100,7 +202,7 @@ export const FaqAndFinalContactSection: React.FC = () => {
       </section>
 
       {/* =====================================================================
-          بخش یازدهم: تماس و دعوت به اقدام نهایی (شماره‌ها، دکمه‌های کپی، آدرس و نام حقوقی)
+          بخش یازدهم: تماس و دعوت به اقدام نهایی (متصل به دیتابیس MySQL)
       ===================================================================== */}
       <section
         id="contact"
@@ -113,7 +215,7 @@ export const FaqAndFinalContactSection: React.FC = () => {
           {/* Top Heading Block */}
           <div className="max-w-3xl mx-auto text-center mb-14">
             <span className="inline-block text-xs font-extrabold px-3.5 py-1.5 rounded-full glass-pill-dark text-[#ffc808] mb-4">
-              تماس با کارشناسان تمی اکسپو
+              تماس با کارشناسان {site.brandName}
             </span>
             <h2
               id="contact-heading"
@@ -124,8 +226,8 @@ export const FaqAndFinalContactSection: React.FC = () => {
             <div className="mt-4 space-y-2.5 text-sm sm:text-[15.5px] text-zinc-300 font-light leading-8">
               <p>
                 اگر برای شرکت در یک نمایشگاه برنامه‌ریزی کرده‌اید و به دنبال طراحی و ساخت غرفه‌ای متناسب با هویت برند
-                خود هستید، کارشناسان <strong className="text-white font-bold">تمی اکسپو</strong> آماده بررسی نیازهای
-                پروژه و ارائه مشاوره به شما هستند.
+                خود هستید، کارشناسان <strong className="text-white font-bold">{site.brandName}</strong> آماده بررسی
+                نیازهای پروژه و ارائه مشاوره به شما هستند.
               </p>
               <p>
                 از طراحی سه‌بعدی و انتخاب متریال تا ساخت، نصب و تحویل غرفه، در تمام مراحل کنار شما خواهیم بود. برای
@@ -135,101 +237,101 @@ export const FaqAndFinalContactSection: React.FC = () => {
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            {/* Right Column: Official Sales Numbers, Office Numbers, Address & Legal Entity */}
+            {/* Right Column: Official Sales Numbers, Office Numbers, Address, Legal Entity & Socials */}
             <div className="lg:col-span-6 space-y-5 text-right">
               {/* ارتباط با واحد فروش */}
-              <div className="glass-box-gold rounded-3xl p-6">
-                <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
-                  <div className="flex items-center gap-2.5">
-                    <div className="w-10 h-10 rounded-2xl bg-[#ffc808] text-[#0b0b0e] flex items-center justify-center">
-                      <PhoneCall className="w-5 h-5" />
+              {salesNumbers.length > 0 && (
+                <div className="glass-box-gold rounded-3xl p-6">
+                  <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
+                    <div className="flex items-center gap-2.5">
+                      <div className="w-10 h-10 rounded-2xl bg-[#ffc808] text-[#0b0b0e] flex items-center justify-center">
+                        <PhoneCall className="w-5 h-5" />
+                      </div>
+                      <h3 className="text-base sm:text-lg font-black text-white">ارتباط با واحد فروش</h3>
                     </div>
-                    <h3 className="text-base sm:text-lg font-black text-white">ارتباط با واحد فروش</h3>
+
+                    <button
+                      type="button"
+                      onClick={() =>
+                        copyToClipboard(salesNumbers.map((s) => s.raw).join(' - '), 'sales-both')
+                      }
+                      className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#ffc808] hover:bg-[#ffd235] text-[#0b0b0e] text-xs font-black transition-all"
+                    >
+                      {copiedKey === 'sales-both' ? (
+                        <>
+                          <Check className="w-3.5 h-3.5" />
+                          <span>شماره‌ها کپی شد</span>
+                        </>
+                      ) : (
+                        <>
+                          <Copy className="w-3.5 h-3.5" />
+                          <span>کپی شماره‌های فروش</span>
+                        </>
+                      )}
+                    </button>
                   </div>
 
-                  <button
-                    type="button"
-                    onClick={() => copyToClipboard('09124792180 - 09011303540', 'sales-both')}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#ffc808] hover:bg-[#ffd235] text-[#0b0b0e] text-xs font-black transition-all"
-                  >
-                    {copiedKey === 'sales-both' ? (
-                      <>
-                        <Check className="w-3.5 h-3.5" />
-                        <span>هر دو شماره کپی شد</span>
-                      </>
-                    ) : (
-                      <>
-                        <Copy className="w-3.5 h-3.5" />
-                        <span>کپی شماره‌های فروش</span>
-                      </>
-                    )}
-                  </button>
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  {[
-                    { display: '۰۹۱۲۴۷۹۲۱۸۰', raw: '09124792180', id: 'sales-1' },
-                    { display: '۰۹۰۱۱۳۰۳۵۴۰', raw: '09011303540', id: 'sales-2' },
-                  ].map((num) => (
-                    <div
-                      key={num.id}
-                      className="p-3.5 rounded-2xl bg-black/45 border border-white/12 flex items-center justify-between gap-2"
-                    >
-                      <a
-                        href={`tel:${num.raw}`}
-                        className="text-base sm:text-lg font-black text-white hover:text-[#ffc808] tracking-wider transition-colors"
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    {salesNumbers.map((num) => (
+                      <div
+                        key={num.id}
+                        className="p-3.5 rounded-2xl bg-black/45 border border-white/12 flex items-center justify-between gap-2"
                       >
-                        {num.display}
-                      </a>
-                      <button
-                        type="button"
-                        onClick={() => copyToClipboard(num.raw, num.id)}
-                        className="px-2.5 py-1.5 rounded-lg bg-white/[0.08] hover:bg-[#ffc808] hover:text-[#0b0b0e] text-zinc-200 text-xs font-bold flex items-center gap-1 transition-colors"
-                      >
-                        {copiedKey === num.id ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
-                        <span>{copiedKey === num.id ? 'کپی شد' : 'کپی'}</span>
-                      </button>
-                    </div>
-                  ))}
+                        <a
+                          href={`tel:${num.raw}`}
+                          className="text-base sm:text-lg font-black text-white hover:text-[#ffc808] tracking-wider transition-colors"
+                        >
+                          {num.display}
+                        </a>
+                        <button
+                          type="button"
+                          onClick={() => copyToClipboard(num.raw, num.id)}
+                          className="px-2.5 py-1.5 rounded-lg bg-white/[0.08] hover:bg-[#ffc808] hover:text-[#0b0b0e] text-zinc-200 text-xs font-bold flex items-center gap-1 transition-colors"
+                        >
+                          {copiedKey === num.id ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
+                          <span>{copiedKey === num.id ? 'کپی شد' : 'کپی'}</span>
+                        </button>
+                      </div>
+                    ))}
+                  </div>
                 </div>
-              </div>
+              )}
 
               {/* تلفن دفتر */}
-              <div className="glass-box rounded-3xl p-6">
-                <h3 className="text-base sm:text-lg font-black text-white mb-4 flex items-center gap-2">
-                  <PhoneCall className="w-4 h-4 text-[#ffc808]" />
-                  <span>تلفن دفتر مرکزی</span>
-                </h3>
+              {officeNumbers.length > 0 && (
+                <div className="glass-box rounded-3xl p-6">
+                  <h3 className="text-base sm:text-lg font-black text-white mb-4 flex items-center gap-2">
+                    <PhoneCall className="w-4 h-4 text-[#ffc808]" />
+                    <span>تلفن دفتر مرکزی</span>
+                  </h3>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  {[
-                    { display: '۰۲۱۴۴۴۸۳۹۰۴', raw: '02144483904', id: 'office-1' },
-                    { display: '۰۲۱۴۴۴۸۷۹۵۴', raw: '02144487954', id: 'office-2' },
-                  ].map((tel) => (
-                    <div
-                      key={tel.id}
-                      className="p-3.5 rounded-2xl bg-black/40 border border-white/10 flex items-center justify-between gap-2"
-                    >
-                      <a
-                        href={`tel:${tel.raw}`}
-                        className="text-base font-black text-white hover:text-[#ffc808] tracking-wider transition-colors"
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    {officeNumbers.map((tel) => (
+                      <div
+                        key={tel.id}
+                        className="p-3.5 rounded-2xl bg-black/40 border border-white/10 flex items-center justify-between gap-2"
                       >
-                        {tel.display}
-                      </a>
-                      <button
-                        type="button"
-                        onClick={() => copyToClipboard(tel.raw, tel.id)}
-                        className="px-2.5 py-1.5 rounded-lg bg-white/[0.08] hover:bg-[#ffc808] hover:text-[#0b0b0e] text-zinc-200 text-xs font-bold flex items-center gap-1 transition-colors"
-                      >
-                        {copiedKey === tel.id ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
-                        <span>{copiedKey === tel.id ? 'کپی شد' : 'کپی'}</span>
-                      </button>
-                    </div>
-                  ))}
+                        <a
+                          href={`tel:${tel.raw}`}
+                          className="text-base font-black text-white hover:text-[#ffc808] tracking-wider transition-colors"
+                        >
+                          {tel.display}
+                        </a>
+                        <button
+                          type="button"
+                          onClick={() => copyToClipboard(tel.raw, tel.id)}
+                          className="px-2.5 py-1.5 rounded-lg bg-white/[0.08] hover:bg-[#ffc808] hover:text-[#0b0b0e] text-zinc-200 text-xs font-bold flex items-center gap-1 transition-colors"
+                        >
+                          {copiedKey === tel.id ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
+                          <span>{copiedKey === tel.id ? 'کپی شد' : 'کپی'}</span>
+                        </button>
+                      </div>
+                    ))}
+                  </div>
                 </div>
-              </div>
+              )}
 
-              {/* آدرس دفتر + نام حقوقی شرکت */}
+              {/* آدرس دفتر + نام حقوقی + شبکه‌های اجتماعی */}
               <div className="glass-box rounded-3xl p-6 space-y-4">
                 <div className="flex items-start gap-3">
                   <div className="w-10 h-10 rounded-2xl bg-[#ffc808]/15 border border-[#ffc808]/35 text-[#ffc808] flex items-center justify-center shrink-0 mt-0.5">
@@ -237,9 +339,7 @@ export const FaqAndFinalContactSection: React.FC = () => {
                   </div>
                   <div>
                     <div className="text-xs font-extrabold text-[#ffc808] mb-1">آدرس دفتر</div>
-                    <p className="text-sm text-zinc-200 leading-7">
-                      تهران، میدان پونک، بعد از چهارراه به سمت شمال، اولین کوچه رمضانی، پلاک ۲۶، واحد ۵
-                    </p>
+                    <p className="text-sm text-zinc-200 leading-7">{site.officeAddress}</p>
                   </div>
                 </div>
 
@@ -250,14 +350,38 @@ export const FaqAndFinalContactSection: React.FC = () => {
                   <div>
                     <div className="text-xs text-zinc-400">نام حقوقی شرکت</div>
                     <div className="text-sm sm:text-base font-black text-white mt-0.5">
-                      ترسیم گران معماری یکتا
+                      {site.legalName}
                     </div>
                   </div>
                 </div>
+
+                {/* شبکه‌های اجتماعی تنظیم‌شده در پنل ادمین */}
+                {socialItems.length > 0 && (
+                  <div className="pt-4 border-t border-white/10">
+                    <div className="flex items-center gap-2 text-xs font-bold text-zinc-400 mb-3">
+                      <Share2 className="w-3.5 h-3.5 text-[#ffc808]" />
+                      <span>راه‌های ارتباطی در شبکه‌های اجتماعی:</span>
+                    </div>
+                    <div className="flex flex-wrap gap-2">
+                      {socialItems.map((soc) => (
+                        <a
+                          key={soc.key}
+                          href={soc.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/[0.05] hover:bg-[#ffc808] text-zinc-200 hover:text-[#0b0b0e] border border-white/10 hover:border-[#ffc808] text-xs font-bold transition-all"
+                        >
+                          {soc.icon}
+                          <span>{soc.label}</span>
+                        </a>
+                      ))}
+                    </div>
+                  </div>
+                )}
               </div>
             </div>
 
-            {/* Left Column: Consultation & Price Inquiry Glass Form (WordPress Ready) */}
+            {/* Left Column: فرم دریافت مشاوره و استعلام هزینه غرفه‌سازی (ذخیره در MySQL) */}
             <div className="lg:col-span-6 glass-box rounded-[30px] p-6 sm:p-8">
               {formSubmitted ? (
                 <motion.div
@@ -272,8 +396,8 @@ export const FaqAndFinalContactSection: React.FC = () => {
                     درخواست مشاوره و استعلام قیمت شما ثبت شد
                   </h3>
                   <p className="text-sm text-zinc-300 leading-7 max-w-md mx-auto">
-                    کارشناسان واحد فروش تمی اکسپو پس از بررسی اولیه مشخصات غرفه، در کوتاه‌ترین زمان با شما تماس خواهند
-                    گرفت.
+                    کارشناسان واحد فروش {site.brandName} پس از بررسی اولیه مشخصات غرفه، در کوتاه‌ترین زمان با شما تماس
+                    خواهند گرفت.
                   </p>
                   <button
                     type="button"
@@ -284,21 +408,32 @@ export const FaqAndFinalContactSection: React.FC = () => {
                   </button>
                 </motion.div>
               ) : (
-                <form
-                  onSubmit={(e) => {
-                    e.preventDefault();
-                    setFormSubmitted(true);
-                  }}
-                  className="space-y-4 text-right"
-                >
+                <form onSubmit={handleConsultationSubmit} className="space-y-4 text-right">
                   <div className="pb-3 border-b border-white/10">
                     <h3 className="text-lg sm:text-xl font-black text-white">
                       فرم دریافت مشاوره و استعلام هزینه غرفه‌سازی
                     </h3>
                     <p className="text-xs text-zinc-400 mt-1">
-                      مشخصات اولیه نمایشگاه و غرفه خود را وارد کنید تا کارشناسان تمی اکسپو با شما تماس بگیرند.
+                      مشخصات اولیه نمایشگاه و غرفه خود را وارد کنید تا کارشناسان {site.brandName} با شما تماس بگیرند.
                     </p>
                   </div>
+
+                  {/* Honeypot مخفی ضد ربات */}
+                  <input
+                    type="text"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    value={formState.website_hp}
+                    onChange={(e) => setFormState({ ...formState, website_hp: e.target.value })}
+                    className="hidden"
+                  />
+
+                  {submitError && (
+                    <div className="p-3.5 rounded-xl bg-red-500/15 border border-red-500/40 text-red-200 text-xs flex items-center gap-2">
+                      <AlertCircle className="w-4 h-4 shrink-0 text-red-400" />
+                      <span>{submitError}</span>
+                    </div>
+                  )}
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
@@ -388,10 +523,11 @@ export const FaqAndFinalContactSection: React.FC = () => {
 
                   <button
                     type="submit"
-                    className="w-full py-4 px-6 rounded-2xl bg-[#ffc808] hover:bg-[#ffd235] text-[#0b0b0e] font-black text-sm sm:text-base shadow-gold flex items-center justify-center gap-2 transition-all"
+                    disabled={submitting}
+                    className="w-full py-4 px-6 rounded-2xl bg-[#ffc808] hover:bg-[#ffd235] disabled:opacity-60 text-[#0b0b0e] font-black text-sm sm:text-base shadow-gold flex items-center justify-center gap-2 transition-all"
                   >
-                    <Send className="w-4 h-4" />
-                    <span>ثبت درخواست مشاوره و استعلام قیمت</span>
+                    {submitting ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}
+                    <span>{submitting ? 'در حال ثبت درخواست...' : 'ثبت درخواست مشاوره و استعلام قیمت'}</span>
                   </button>
                 </form>
               )}
@@ -400,18 +536,52 @@ export const FaqAndFinalContactSection: React.FC = () => {
         </div>
       </section>
 
-      {/* Footer */}
+      {/* Footer (متصل به لوگو، نام برند، شبکه‌های اجتماعی و آدرس دیتابیس) */}
       <footer className="bg-[#050507] border-t border-white/10 pt-12 pb-24 md:pb-10 text-zinc-400">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
-          <div className="flex items-center gap-2.5">
-            <span className="w-7 h-7 rounded-lg bg-[#ffc808] text-[#0b0b0e] font-black flex items-center justify-center">
-              T
-            </span>
-            <span className="text-white font-extrabold">تمی اکسپو | ترسیم گران معماری یکتا</span>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+          <div className="flex flex-col md:flex-row items-center justify-between gap-4 text-xs">
+            <div className="flex items-center gap-2.5">
+              {site.logoUrl ? (
+                <img
+                  src={site.logoUrl}
+                  alt={site.brandName}
+                  className="w-8 h-8 rounded-lg object-contain bg-white/5 p-1 border border-white/10"
+                />
+              ) : (
+                <span className="w-7 h-7 rounded-lg bg-[#ffc808] text-[#0b0b0e] font-black flex items-center justify-center">
+                  T
+                </span>
+              )}
+              <span className="text-white font-extrabold">
+                {site.brandName} | {site.legalName}
+              </span>
+            </div>
+
+            {socialItems.length > 0 && (
+              <div className="flex flex-wrap items-center justify-center gap-2">
+                {socialItems.map((soc) => (
+                  <a
+                    key={`footer-${soc.key}`}
+                    href={soc.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    title={soc.label}
+                    aria-label={soc.label}
+                    className="w-9 h-9 rounded-xl bg-white/[0.05] hover:bg-[#ffc808] text-zinc-300 hover:text-[#0b0b0e] border border-white/10 flex items-center justify-center transition-colors"
+                  >
+                    {soc.icon}
+                  </a>
+                ))}
+              </div>
+            )}
           </div>
-          <p className="text-center">
-            دارای گرید غرفه‌سازی نمایشگاه بین‌المللی تهران · طراحی، ساخت و اجرای غرفه در ایران و خارج از کشور
-          </p>
+
+          <div className="pt-5 border-t border-white/[0.06] flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-zinc-500">
+            <p className="text-center sm:text-right">{site.officeAddress}</p>
+            <p className="text-center sm:text-left">
+              دارای گرید غرفه‌سازی نمایشگاه بین‌المللی تهران · تمامی حقوق متعلق به {site.brandName} است.
+            </p>
+          </div>
         </div>
       </footer>
 
@@ -425,7 +595,7 @@ export const FaqAndFinalContactSection: React.FC = () => {
             دریافت مشاوره و استعلام قیمت
           </a>
           <a
-            href="tel:09124792180"
+            href={`tel:${site.salesPhone1}`}
             className="py-3 px-4 rounded-xl bg-white/10 border border-white/15 text-white font-bold text-xs flex items-center gap-1.5"
           >
             <PhoneCall className="w-3.5 h-3.5 text-[#ffc808]" />
