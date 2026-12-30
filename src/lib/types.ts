@@ -233,8 +233,8 @@ export const DEFAULT_SITE_SETTINGS: SiteSettingsDTO = {
 };
 
 export const DEFAULT_NAV_MENUS: Omit<NavMenuItemDTO, 'id'>[] = [
-  { label: 'معرفی تمی اکسپو', href: '#about', sortOrder: 1, isActive: true, openInNewTab: false },
-  { label: 'خدمات', href: '#services', sortOrder: 2, isActive: true, openInNewTab: false },
+  { label: 'خدمات', href: '#services', sortOrder: 1, isActive: true, openInNewTab: false },
+  { label: 'معرفی تمی اکسپو', href: '#about', sortOrder: 2, isActive: true, openInNewTab: false },
   { label: 'چرا تمی اکسپو', href: '#why-temi', sortOrder: 3, isActive: true, openInNewTab: false },
   { label: 'ایران و بین‌الملل', href: '#iran-coverage', sortOrder: 4, isActive: true, openInNewTab: false },
   { label: 'پروژه‌ها', href: '#projects', sortOrder: 5, isActive: true, openInNewTab: false },

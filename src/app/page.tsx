@@ -1,6 +1,7 @@
 import { Metadata } from 'next';
 import { Navbar } from '@/components/Navbar';
 import { HeroSection } from '@/components/HeroSection';
+import { ServicesStickySection } from '@/components/ServicesStickySection';
 import { AboutAndServicesSection } from '@/components/AboutAndServicesSection';
 import { WhyTemiAndProcessSection } from '@/components/WhyTemiAndProcessSection';
 import { GeographyAndIndustriesSection } from '@/components/GeographyAndIndustriesSection';
@@ -82,10 +83,13 @@ export default async function HomePage() {
       <Navbar settings={settings} menus={menus} />
 
       <main>
-        {/* بخش اول: Hero Section با غرفه ۳۶۰ درجه اکووات */}
+        {/* بخش اول: Hero Section با صحنه تعاملی سه‌بعدی WebGL */}
         <HeroSection />
 
-        {/* بخش دوم: معرفی تمی اکسپو + بخش سوم: خدمات غرفه‌سازی (۳ باکس تخصصی) */}
+        {/* بخش خدمات غرفه‌سازی (Sticky Scroll Stack بلافاصله زیر هیرو) */}
+        <ServicesStickySection />
+
+        {/* بخش معرفی تمی اکسپو */}
         <AboutAndServicesSection />
 
         {/* بخش چهارم: چرا تمی اکسپو؟ (بنتو گرید) + بخش پنجم: مراحل همکاری */}
