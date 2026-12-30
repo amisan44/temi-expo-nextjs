@@ -157,3 +157,75 @@
 ::-webkit-scrollbar-thumb:hover {
   background: #ffc808;
 }
+
+/* Scrubbable 3D Booth Hero Timeline Slider */
+.timeline-range::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(
+    to right,
+    #ffc808 0%,
+    #ffc808 var(--range-pct, 0%),
+    rgba(255, 255, 255, 0.14) var(--range-pct, 0%),
+    rgba(255, 255, 255, 0.14) 100%
+  );
+}
+
+.timeline-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  margin-top: -5px;
+  height: 14px;
+  width: 14px;
+  border-radius: 999px;
+  background: #f4ead5;
+  border: 3px solid #ffc808;
+  box-shadow: 0 0 0 3px rgba(255, 200, 8, 0.18);
+  transition: transform 0.15s ease;
+}
+
+.timeline-range:hover::-webkit-slider-thumb {
+  transform: scale(1.16);
+}
+
+.timeline-range::-moz-range-track {
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.timeline-range::-moz-range-progress {
+  height: 4px;
+  border-radius: 999px;
+  background: #ffc808;
+}
+
+.timeline-range::-moz-range-thumb {
+  height: 14px;
+  width: 14px;
+  border-radius: 999px;
+  background: #f4ead5;
+  border: 3px solid #ffc808;
+}
+
+.timeline-range:focus-visible {
+  outline: 2px solid #ffc808;
+  outline-offset: 4px;
+  border-radius: 999px;
+}
+
+.filmstrip-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: #ffc808 #141815;
+}
+.filmstrip-scroll::-webkit-scrollbar {
+  height: 6px;
+}
+.filmstrip-scroll::-webkit-scrollbar-track {
+  background: #141815;
+  border-radius: 999px;
+}
+.filmstrip-scroll::-webkit-scrollbar-thumb {
+  background: #ffc808;
+  border-radius: 999px;
+}

@@ -9,10 +9,9 @@ import {
   ArrowLeft,
   Layers,
 } from 'lucide-react';
-import { EcowatBooth360 } from './EcowatBooth360';
+import { BoothHeroStage } from './BoothHeroStage';
 
 export const HeroSection: React.FC = () => {
-
   return (
     <section
       id="hero"
@@ -28,9 +27,9 @@ export const HeroSection: React.FC = () => {
       <div className="pointer-events-none absolute bottom-0 left-0 w-[320px] sm:w-[500px] h-[320px] sm:h-[500px] rounded-full bg-[#404041]/30 blur-[130px]" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-          {/* Right Column: Exact Section 1 Copy */}
-          <div className="lg:col-span-6 text-right">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-10 items-center">
+          {/* ستون سمت راست: متن‌ها، نشان‌های اعتماد و دکمه‌های تمی اکسپو */}
+          <div className="lg:col-span-5 xl:col-span-6 text-right">
             {/* Eyebrow */}
             <motion.div
               initial={{ opacity: 0, y: 16 }}
@@ -142,14 +141,14 @@ export const HeroSection: React.FC = () => {
             </motion.div>
           </div>
 
-          {/* Left Column: غرفه واقعی اکووات — مدل خطی SVG سه‌بعدی ۳۶۰ درجه + عکس‌های واقعی */}
+          {/* ستون سمت چپ: صحنه سه‌بعدی WebGL/Three.js جدید شما (ecowat-booth.glb + تیزر مونتاژ + ۱۸ رندر) */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.95, y: 20 }}
+            initial={{ opacity: 0, scale: 0.96, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            transition={{ duration: 0.75, delay: 0.16 }}
-            className="lg:col-span-6"
+            transition={{ duration: 0.75, delay: 0.14 }}
+            className="lg:col-span-7 xl:col-span-6"
           >
-            <EcowatBooth360 />
+            <BoothHeroStage />
           </motion.div>
         </div>
       </div>
