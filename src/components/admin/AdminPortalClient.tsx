@@ -36,6 +36,8 @@ import {
   PortfolioProjectDTO,
   SiteSettingsDTO,
   DEFAULT_SITE_SETTINGS,
+  DEFAULT_ABOUT_INNER_IMAGES,
+  DEFAULT_ABOUT_OUTER_IMAGES,
 } from '@/lib/types';
 import { AdminProjectsManager } from './AdminProjectsManager';
 
@@ -83,6 +85,8 @@ export const AdminPortalClient: React.FC<AdminPortalClientProps> = ({
 
   // New Menu Form
   const [newMenu, setNewMenu] = useState({ label: '', href: '#', openInNewTab: false });
+  const [newInnerImgUrl, setNewInnerImgUrl] = useState('');
+  const [newOuterImgUrl, setNewOuterImgUrl] = useState('');
 
   // New SEO Page Form modal/box
   const [addingSeoPage, setAddingSeoPage] = useState(false);
@@ -179,15 +183,15 @@ export const AdminPortalClient: React.FC<AdminPortalClientProps> = ({
     setAuthenticated(false);
   };
 
-  /* ---------------- آپلود تصویر لوگو / فاوآیکون به Base64 DataURI پایدار در MySQL ---------------- */
+  /* ---------------- آپلود تصویر لوگو / فاوآیکون / پس‌زمینه معرفی به Base64 DataURI پایدار در MySQL ---------------- */
   const handleImageFileSelect = (
     e: React.ChangeEvent<HTMLInputElement>,
-    field: 'logoUrl' | 'faviconUrl',
+    field: 'logoUrl' | 'faviconUrl' | 'aboutBackdropUrl',
   ) => {
     const file = e.target.files?.[0];
     if (!file) return;
-    if (file.size > 1.5 * 1024 * 1024) {
-      showToast('err', 'حجم فایل تصویر باید کمتر از ۱.۵ مگابایت باشد.');
+    if (file.size > 2.5 * 1024 * 1024) {
+      showToast('err', 'حجم فایل تصویر باید کمتر از ۲.۵ مگابایت باشد.');
       return;
     }
     const reader = new FileReader();
@@ -197,6 +201,57 @@ export const AdminPortalClient: React.FC<AdminPortalClientProps> = ({
       }
     };
     reader.readAsDataURL(file);
+  };
+
+  /* ---------------- آپلود چندتایی تصاویر دایره‌های چرخشی بخش معرفی تمی اکسپو ---------------- */
+  const handleAboutRingFileUpload = (
+    e: React.ChangeEvent<HTMLInputElement>,
+    ringField: 'aboutInnerImages' | 'aboutOuterImages',
+  ) => {
+    const files = Array.from(e.target.files || []);
+    if (files.length === 0) return;
+    files.forEach((file) => {
+      if (file.size > 2 * 1024 * 1024) {
+        showToast('err', `فایل ${file.name} بزرگ‌تر از ۲ مگابایت است.`);
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = () => {
+        if (typeof reader.result === 'string') {
+          const dataUri = reader.result;
+          setSettings((prev) => ({
+            ...prev,
+            [ringField]: [...(prev[ringField] || []), dataUri],
+          }));
+        }
+      };
+      reader.readAsDataURL(file);
+    });
+    e.target.value = '';
+  };
+
+  const handleAddAboutRingUrl = (
+    ringField: 'aboutInnerImages' | 'aboutOuterImages',
+    rawUrl: string,
+    clearFn: () => void,
+  ) => {
+    const clean = rawUrl.trim();
+    if (!clean) return;
+    setSettings((prev) => ({
+      ...prev,
+      [ringField]: [...(prev[ringField] || []), clean],
+    }));
+    clearFn();
+  };
+
+  const handleRemoveAboutRingImage = (
+    ringField: 'aboutInnerImages' | 'aboutOuterImages',
+    idx: number,
+  ) => {
+    setSettings((prev) => ({
+      ...prev,
+      [ringField]: (prev[ringField] || []).filter((_, i) => i !== idx),
+    }));
   };
 
   /* ---------------- ذخیره تنظیمات کلی، لوگو، فاوآیکون، تلفن و شبکه‌های اجتماعی ---------------- */
@@ -1099,6 +1154,235 @@ export const AdminPortalClient: React.FC<AdminPortalClientProps> = ({
                       placeholder="https://ble.ir/..."
                       className="w-full px-3.5 py-2.5 rounded-xl bg-black/50 border border-white/15 text-xs text-left text-white"
                     />
+                  </div>
+                </div>
+              </div>
+
+              {/* بخش ۴: تنظیمات بخش معرفی تمی اکسپو (عکس پس‌زمینه + دایره‌های چرخشی غرفه‌ها) */}
+              <div className="space-y-5 pt-5 border-t border-white/10">
+                <div>
+                  <h3 className="text-sm font-black text-[#ffc808]">
+                    ۴. بخش «معرفی تمی اکسپو» (تصویر پس‌زمینه و دایره‌های چرخشی غرفه‌ها هنگام اسکرول)
+                  </h3>
+                  <p className="text-[11px] text-zinc-400 mt-0.5">
+                    تصویر پس‌زمینه و عکس‌های دو حلقه چرخشی (حلقه داخلی و حلقه بیرونی) که با حرکت اسکرول بزرگ و چرخانده می‌شوند را از این بخش مدیریت کنید.
+                  </p>
+                </div>
+
+                {/* پس‌زمینه سکشن معرفی */}
+                <div className="p-4 rounded-2xl bg-black/45 border border-white/10 space-y-3">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="text-xs font-bold text-white">تصویر پس‌زمینه بخش معرفی (Backdrop)</span>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setSettings({
+                          ...settings,
+                          aboutBackdropUrl: '/images/rahbar-backdrop.webp',
+                        })
+                      }
+                      className="text-[11px] text-[#ffc808] hover:underline"
+                    >
+                      بازگردانی به تصویر پیش‌فرض غرفه رهبر
+                    </button>
+                  </div>
+                  <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
+                    <div className="w-36 h-24 rounded-xl bg-[#141418] border border-white/15 overflow-hidden shrink-0">
+                      {settings.aboutBackdropUrl && (
+                        <img
+                          src={settings.aboutBackdropUrl}
+                          alt="About Backdrop"
+                          className="w-full h-full object-cover"
+                        />
+                      )}
+                    </div>
+                    <div className="flex-1 w-full space-y-2">
+                      <label className="cursor-pointer inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#ffc808]/15 border border-[#ffc808]/40 text-[#ffc808] text-xs font-bold hover:bg-[#ffc808] hover:text-[#0b0b0e] transition-colors">
+                        <Upload className="w-3.5 h-3.5" />
+                        <span>آپلود تصویر پس‌زمینه جدید از سیستم</span>
+                        <input
+                          type="file"
+                          accept="image/*"
+                          onChange={(e) => handleImageFileSelect(e, 'aboutBackdropUrl')}
+                          className="hidden"
+                        />
+                      </label>
+                      <input
+                        type="text"
+                        dir="ltr"
+                        value={settings.aboutBackdropUrl || ''}
+                        onChange={(e) =>
+                          setSettings({ ...settings, aboutBackdropUrl: e.target.value })
+                        }
+                        placeholder="/images/rahbar-backdrop.webp"
+                        className="w-full px-3 py-2 rounded-lg bg-black/60 border border-white/10 text-xs text-left text-zinc-200"
+                      />
+                    </div>
+                  </div>
+                </div>
+
+                {/* حلقه داخلی و بیرونی عکس‌های دایره‌ای غرفه‌ها */}
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+                  {/* حلقه داخلی */}
+                  <div className="p-4 rounded-2xl bg-black/45 border border-white/10 space-y-3">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-xs font-bold text-white">
+                        عکس‌های دایره‌ای حلقه داخلی ({(settings.aboutInnerImages || []).length} تصویر)
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setSettings({
+                            ...settings,
+                            aboutInnerImages: DEFAULT_ABOUT_INNER_IMAGES,
+                          })
+                        }
+                        className="text-[11px] text-zinc-400 hover:text-[#ffc808]"
+                      >
+                        بازگردانی پیش‌فرض
+                      </button>
+                    </div>
+
+                    <div className="flex flex-wrap items-center gap-2">
+                      <label className="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#ffc808]/15 border border-[#ffc808]/40 text-[#ffc808] text-xs font-bold hover:bg-[#ffc808] hover:text-[#0b0b0e] transition-colors">
+                        <Upload className="w-3.5 h-3.5" />
+                        <span>آپلود یک یا چند عکس غرفه</span>
+                        <input
+                          type="file"
+                          accept="image/*"
+                          multiple
+                          onChange={(e) => handleAboutRingFileUpload(e, 'aboutInnerImages')}
+                          className="hidden"
+                        />
+                      </label>
+                    </div>
+
+                    <div className="flex items-center gap-2">
+                      <input
+                        type="text"
+                        dir="ltr"
+                        value={newInnerImgUrl}
+                        onChange={(e) => setNewInnerImgUrl(e.target.value)}
+                        placeholder="/images/ecowat/ecowat-1.webp"
+                        className="flex-1 px-3 py-1.5 rounded-lg bg-black/60 border border-white/10 text-xs text-left text-zinc-200"
+                      />
+                      <button
+                        type="button"
+                        onClick={() =>
+                          handleAddAboutRingUrl('aboutInnerImages', newInnerImgUrl, () =>
+                            setNewInnerImgUrl(''),
+                          )
+                        }
+                        className="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-[#ffc808] hover:text-[#0b0b0e] text-xs font-bold inline-flex items-center gap-1"
+                      >
+                        <Plus className="w-3.5 h-3.5" />
+                        <span>افزودن</span>
+                      </button>
+                    </div>
+
+                    <div className="grid grid-cols-5 sm:grid-cols-6 gap-2 max-h-48 overflow-y-auto pt-1">
+                      {(settings.aboutInnerImages || []).map((imgSrc, idx) => (
+                        <div
+                          key={`inner-${idx}`}
+                          className="group relative aspect-square rounded-full overflow-hidden border border-[#ffc808]/40 bg-zinc-900"
+                        >
+                          <img
+                            src={imgSrc}
+                            alt=""
+                            className="w-full h-full object-cover"
+                          />
+                          <button
+                            type="button"
+                            onClick={() => handleRemoveAboutRingImage('aboutInnerImages', idx)}
+                            title="حذف تصویر"
+                            className="absolute inset-0 bg-black/75 opacity-0 group-hover:opacity-100 flex items-center justify-center text-red-300 transition-opacity"
+                          >
+                            <Trash2 className="w-4 h-4" />
+                          </button>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* حلقه بیرونی */}
+                  <div className="p-4 rounded-2xl bg-black/45 border border-white/10 space-y-3">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-xs font-bold text-white">
+                        عکس‌های دایره‌ای حلقه بیرونی ({(settings.aboutOuterImages || []).length} تصویر)
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setSettings({
+                            ...settings,
+                            aboutOuterImages: DEFAULT_ABOUT_OUTER_IMAGES,
+                          })
+                        }
+                        className="text-[11px] text-zinc-400 hover:text-[#ffc808]"
+                      >
+                        بازگردانی پیش‌فرض
+                      </button>
+                    </div>
+
+                    <div className="flex flex-wrap items-center gap-2">
+                      <label className="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#ffc808]/15 border border-[#ffc808]/40 text-[#ffc808] text-xs font-bold hover:bg-[#ffc808] hover:text-[#0b0b0e] transition-colors">
+                        <Upload className="w-3.5 h-3.5" />
+                        <span>آپلود یک یا چند عکس غرفه</span>
+                        <input
+                          type="file"
+                          accept="image/*"
+                          multiple
+                          onChange={(e) => handleAboutRingFileUpload(e, 'aboutOuterImages')}
+                          className="hidden"
+                        />
+                      </label>
+                    </div>
+
+                    <div className="flex items-center gap-2">
+                      <input
+                        type="text"
+                        dir="ltr"
+                        value={newOuterImgUrl}
+                        onChange={(e) => setNewOuterImgUrl(e.target.value)}
+                        placeholder="/renders/render-05.webp"
+                        className="flex-1 px-3 py-1.5 rounded-lg bg-black/60 border border-white/10 text-xs text-left text-zinc-200"
+                      />
+                      <button
+                        type="button"
+                        onClick={() =>
+                          handleAddAboutRingUrl('aboutOuterImages', newOuterImgUrl, () =>
+                            setNewOuterImgUrl(''),
+                          )
+                        }
+                        className="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-[#ffc808] hover:text-[#0b0b0e] text-xs font-bold inline-flex items-center gap-1"
+                      >
+                        <Plus className="w-3.5 h-3.5" />
+                        <span>افزودن</span>
+                      </button>
+                    </div>
+
+                    <div className="grid grid-cols-5 sm:grid-cols-6 gap-2 max-h-48 overflow-y-auto pt-1">
+                      {(settings.aboutOuterImages || []).map((imgSrc, idx) => (
+                        <div
+                          key={`outer-${idx}`}
+                          className="group relative aspect-square rounded-full overflow-hidden border border-[#ffc808]/40 bg-zinc-900"
+                        >
+                          <img
+                            src={imgSrc}
+                            alt=""
+                            className="w-full h-full object-cover"
+                          />
+                          <button
+                            type="button"
+                            onClick={() => handleRemoveAboutRingImage('aboutOuterImages', idx)}
+                            title="حذف تصویر"
+                            className="absolute inset-0 bg-black/75 opacity-0 group-hover:opacity-100 flex items-center justify-center text-red-300 transition-opacity"
+                          >
+                            <Trash2 className="w-4 h-4" />
+                          </button>
+                        </div>
+                      ))}
+                    </div>
                   </div>
                 </div>
               </div>

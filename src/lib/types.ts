@@ -16,6 +16,9 @@ export interface SiteSettingsDTO {
   socialLinkedin: string;
   socialAparat: string;
   socialBale: string;
+  aboutBackdropUrl: string;
+  aboutInnerImages: string[];
+  aboutOuterImages: string[];
 }
 
 export interface NavMenuItemDTO {
@@ -212,6 +215,48 @@ export const DEFAULT_PORTFOLIO_PROJECTS: Omit<PortfolioProjectDTO, 'id'>[] = [
   },
 ];
 
+export const DEFAULT_ABOUT_INNER_IMAGES: string[] = [
+  '/images/rahbar-backdrop.webp',
+  '/images/ecowat/ecowat-1.webp',
+  '/images/ecowat/ecowat-2.webp',
+  '/images/ecowat/ecowat-3.webp',
+  '/images/ecowat/ecowat-4.webp',
+  '/images/ecowat/ecowat-5.webp',
+  '/images/ecowat/ecowat-6.webp',
+  '/images/project-tehran.jpg',
+  '/images/project-dubai.jpg',
+  '/images/project-istanbul.jpg',
+  '/images/project-frankfurt.jpg',
+  '/images/project-munich.jpg',
+  '/images/project-mashhad-isfahan.jpg',
+  '/images/hero-dark-booth.jpg',
+  '/images/hero-pavilion.jpg',
+  '/renders/render-02.webp',
+  '/renders/render-03.webp',
+  '/renders/render-04.webp',
+];
+
+export const DEFAULT_ABOUT_OUTER_IMAGES: string[] = [
+  '/renders/render-05.webp',
+  '/renders/render-06.webp',
+  '/renders/render-07.webp',
+  '/renders/render-08.webp',
+  '/renders/render-09.webp',
+  '/renders/render-10.webp',
+  '/renders/render-11.webp',
+  '/renders/render-12.webp',
+  '/renders/render-13.webp',
+  '/renders/render-14.webp',
+  '/renders/render-15.webp',
+  '/images/ecowat/ecowat-1.webp',
+  '/images/ecowat/ecowat-3.webp',
+  '/images/ecowat/ecowat-5.webp',
+  '/images/project-tehran.jpg',
+  '/images/project-dubai.jpg',
+  '/images/project-frankfurt.jpg',
+  '/images/rahbar-backdrop.webp',
+];
+
 export const DEFAULT_SITE_SETTINGS: SiteSettingsDTO = {
   brandName: 'تمی اکسپو',
   brandEn: 'TEMI EXPO',
@@ -230,6 +275,9 @@ export const DEFAULT_SITE_SETTINGS: SiteSettingsDTO = {
   socialLinkedin: 'https://linkedin.com/company/temiexpo',
   socialAparat: 'https://aparat.com/temiexpo',
   socialBale: 'https://ble.ir/temiexpo',
+  aboutBackdropUrl: '/images/rahbar-backdrop.webp',
+  aboutInnerImages: DEFAULT_ABOUT_INNER_IMAGES,
+  aboutOuterImages: DEFAULT_ABOUT_OUTER_IMAGES,
 };
 
 export const DEFAULT_NAV_MENUS: Omit<NavMenuItemDTO, 'id'>[] = [

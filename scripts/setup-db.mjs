@@ -90,9 +90,24 @@ async function main() {
       social_linkedin VARCHAR(500) NOT NULL DEFAULT '',
       social_aparat VARCHAR(500) NOT NULL DEFAULT '',
       social_bale VARCHAR(500) NOT NULL DEFAULT '',
+      about_backdrop_url MEDIUMTEXT NULL,
+      about_inner_images LONGTEXT NULL,
+      about_outer_images LONGTEXT NULL,
       updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
   `);
+
+  const [settingCols] = await conn.query('SHOW COLUMNS FROM site_settings');
+  const colNames = new Set(settingCols.map((c) => String(c.Field)));
+  if (!colNames.has('about_backdrop_url')) {
+    await conn.query('ALTER TABLE site_settings ADD COLUMN about_backdrop_url MEDIUMTEXT NULL');
+  }
+  if (!colNames.has('about_inner_images')) {
+    await conn.query('ALTER TABLE site_settings ADD COLUMN about_inner_images LONGTEXT NULL');
+  }
+  if (!colNames.has('about_outer_images')) {
+    await conn.query('ALTER TABLE site_settings ADD COLUMN about_outer_images LONGTEXT NULL');
+  }
 
   // ۳. جدول منوها
   await conn.query(`

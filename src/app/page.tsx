@@ -89,8 +89,8 @@ export default async function HomePage() {
         {/* بخش خدمات غرفه‌سازی (Sticky Scroll Stack بلافاصله زیر هیرو) */}
         <ServicesStickySection />
 
-        {/* بخش معرفی تمی اکسپو */}
-        <AboutAndServicesSection />
+        {/* بخش معرفی تمی اکسپو (Bloom Circles چرخشی متصل به تنظیمات پنل ادمین) */}
+        <AboutAndServicesSection settings={settings} />
 
         {/* بخش چهارم: چرا تمی اکسپو؟ (بنتو گرید) + بخش پنجم: مراحل همکاری */}
         <WhyTemiAndProcessSection />

@@ -39,6 +39,9 @@ CREATE TABLE IF NOT EXISTS `site_settings` (
   `social_linkedin` VARCHAR(500) NOT NULL DEFAULT '',
   `social_aparat` VARCHAR(500) NOT NULL DEFAULT '',
   `social_bale` VARCHAR(500) NOT NULL DEFAULT '',
+  `about_backdrop_url` MEDIUMTEXT NULL,
+  `about_inner_images` LONGTEXT NULL,
+  `about_outer_images` LONGTEXT NULL,
   `updated_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 

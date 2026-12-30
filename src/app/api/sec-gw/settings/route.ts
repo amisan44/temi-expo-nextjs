@@ -2,8 +2,24 @@ import { NextResponse } from 'next/server';
 import { revalidatePath } from 'next/cache';
 import { ensureDatabaseReady, getMysqlPool, getSiteSettingsSafe } from '@/lib/db';
 import { requireAdminApi } from '@/lib/adminGuard';
+import { DEFAULT_SITE_SETTINGS } from '@/lib/types';
 
 export const dynamic = 'force-dynamic';
+
+function normalizeStringArray(input: unknown, fallback: string[]): string[] {
+  if (Array.isArray(input)) {
+    const cleaned = input.map((s) => String(s || '').trim()).filter(Boolean);
+    return cleaned.length > 0 ? cleaned : fallback;
+  }
+  if (typeof input === 'string' && input.trim()) {
+    const cleaned = input
+      .split(/\r?\n|,/)
+      .map((s) => s.trim())
+      .filter(Boolean);
+    return cleaned.length > 0 ? cleaned : fallback;
+  }
+  return fallback;
+}
 
 export async function GET(request: Request) {
   const guard = requireAdminApi(request);
@@ -23,6 +39,18 @@ export async function PUT(request: Request) {
     await ensureDatabaseReady();
     const pool = getMysqlPool();
 
+    const aboutBackdropUrl =
+      String(body.aboutBackdropUrl ?? DEFAULT_SITE_SETTINGS.aboutBackdropUrl).trim() ||
+      DEFAULT_SITE_SETTINGS.aboutBackdropUrl;
+    const aboutInnerImages = normalizeStringArray(
+      body.aboutInnerImages,
+      DEFAULT_SITE_SETTINGS.aboutInnerImages,
+    );
+    const aboutOuterImages = normalizeStringArray(
+      body.aboutOuterImages,
+      DEFAULT_SITE_SETTINGS.aboutOuterImages,
+    );
+
     await pool.query(
       `UPDATE site_settings SET
         brand_name = ?,
@@ -41,7 +69,10 @@ export async function PUT(request: Request) {
         social_whatsapp = ?,
         social_linkedin = ?,
         social_aparat = ?,
-        social_bale = ?
+        social_bale = ?,
+        about_backdrop_url = ?,
+        about_inner_images = ?,
+        about_outer_images = ?
       WHERE id = 1`,
       [
         String(body.brandName || 'تمی اکسپو').trim(),
@@ -61,6 +92,9 @@ export async function PUT(request: Request) {
         String(body.socialLinkedin || '').trim(),
         String(body.socialAparat || '').trim(),
         String(body.socialBale || '').trim(),
+        aboutBackdropUrl,
+        JSON.stringify(aboutInnerImages),
+        JSON.stringify(aboutOuterImages),
       ],
     );
 
