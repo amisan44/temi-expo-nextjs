@@ -16,10 +16,21 @@ import {
   Loader2,
 } from 'lucide-react';
 import { TEMI_FAQS } from '../data/mockWordpressData';
-import { DEFAULT_SITE_SETTINGS, SiteSettingsDTO, toPersianDigits } from '@/lib/types';
+import {
+  DEFAULT_SITE_SETTINGS,
+  PortfolioProjectDTO,
+  SiteSettingsDTO,
+  toPersianDigits,
+} from '@/lib/types';
+import {
+  ClosingBoothSphereBackdrop,
+  ClosingBoothTile,
+  DEFAULT_BOOTH_SPHERE_TILES,
+} from './ui/closing-tiles-sphere';
 
 interface FaqAndFinalContactProps {
   settings?: SiteSettingsDTO;
+  projects?: PortfolioProjectDTO[];
 }
 
 /* آیکون‌های برداری اختصاصی شبکه‌های اجتماعی ایرانی و بین‌المللی */
@@ -58,8 +69,59 @@ const SocialIcons = {
   ),
 };
 
-export const FaqAndFinalContactSection: React.FC<FaqAndFinalContactProps> = ({ settings }) => {
+export const FaqAndFinalContactSection: React.FC<FaqAndFinalContactProps> = ({
+  settings,
+  projects,
+}) => {
   const site = settings || DEFAULT_SITE_SETTINGS;
+
+  // ساخت آرایه کاشی‌های کروی چرخان از روی عکس غرفه‌های ثبت‌شده در پورتفولیو + دایره‌های معرفی + تصاویر پیش‌فرض
+  const sphereTiles = React.useMemo<ClosingBoothTile[]>(() => {
+    const dynamicTiles: ClosingBoothTile[] = [];
+    const seen = new Set<string>();
+
+    if (projects && projects.length > 0) {
+      for (const p of projects) {
+        if (p.featuredImage && !seen.has(p.featuredImage)) {
+          seen.add(p.featuredImage);
+          dynamicTiles.push({
+            src: p.featuredImage,
+            title: p.title,
+            tag: `${p.exhibitionName} · ${p.city}`,
+          });
+        }
+        for (const g of p.galleryImages || []) {
+          if (g && !seen.has(g)) {
+            seen.add(g);
+            dynamicTiles.push({
+              src: g,
+              title: p.title,
+              tag: p.clientBrand,
+            });
+          }
+        }
+      }
+    }
+
+    for (const img of [
+      ...(site.aboutInnerImages || []),
+      ...(site.aboutOuterImages || []),
+    ]) {
+      if (img && !seen.has(img)) {
+        seen.add(img);
+        dynamicTiles.push({ src: img, title: site.brandName });
+      }
+    }
+
+    for (const def of DEFAULT_BOOTH_SPHERE_TILES) {
+      if (!seen.has(def.src)) {
+        seen.add(def.src);
+        dynamicTiles.push(def);
+      }
+    }
+
+    return dynamicTiles.length > 0 ? dynamicTiles : DEFAULT_BOOTH_SPHERE_TILES;
+  }, [projects, site.aboutInnerImages, site.aboutOuterImages, site.brandName]);
 
   const [openFaqId, setOpenFaqId] = useState<number | null>(1);
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
@@ -202,41 +264,44 @@ export const FaqAndFinalContactSection: React.FC<FaqAndFinalContactProps> = ({ s
       </section>
 
       {/* =====================================================================
-          بخش یازدهم: تماس و دعوت به اقدام نهایی (متصل به دیتابیس MySQL)
+          بخش یازدهم: تماس و دعوت به اقدام نهایی (با پس‌زمینه کره چرخان کاشی‌های غرفه + متصل به MySQL)
       ===================================================================== */}
       <section
         id="contact"
         aria-labelledby="contact-heading"
-        className="relative py-20 sm:py-28 bg-[#070709] bg-dark-grid border-t border-white/[0.07] overflow-hidden"
+        className="relative py-20 sm:py-28 bg-[#050507] border-t border-white/[0.07] overflow-hidden"
       >
-        <div className="pointer-events-none absolute -bottom-28 right-1/4 w-[500px] h-[500px] rounded-full bg-[#ffc808]/15 blur-[140px]" />
+        {/* پس‌زمینه کره سه‌بعدی در حال چرخش با عکس‌های غرفه‌های نمایشگاهی (الهام از ClosingTiles) */}
+        <ClosingBoothSphereBackdrop tiles={sphereTiles} speed={1.25} rows={9} fov={47} fill={0.86} />
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div className="pointer-events-none absolute -bottom-28 right-1/4 w-[500px] h-[500px] rounded-full bg-[#ffc808]/12 blur-[140px]" />
+
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 pointer-events-none">
           {/* Top Heading Block */}
-          <div className="max-w-3xl mx-auto text-center mb-14">
+          <div className="max-w-3xl mx-auto text-center mb-14 pointer-events-auto rounded-3xl border border-white/10 bg-[#070709]/65 px-5 py-7 sm:px-9 backdrop-blur-xl shadow-2xl">
             <span className="inline-block text-xs font-extrabold px-3.5 py-1.5 rounded-full glass-pill-dark text-[#ffc808] mb-4">
               تماس با کارشناسان {site.brandName}
             </span>
             <h2
               id="contact-heading"
-              className="text-2xl sm:text-4xl font-black text-white leading-snug"
+              className="text-2xl sm:text-4xl font-black text-white leading-snug text-center"
             >
               برای حضور متفاوت در نمایشگاه، از همین امروز برنامه‌ریزی کنید
             </h2>
-            <div className="mt-4 space-y-2.5 text-sm sm:text-[15.5px] text-zinc-300 font-light leading-8">
-              <p>
+            <div className="mt-4 space-y-2.5 text-sm sm:text-[15.5px] text-zinc-200 font-light leading-8">
+              <p className="!text-center [text-align-last:center]">
                 اگر برای شرکت در یک نمایشگاه برنامه‌ریزی کرده‌اید و به دنبال طراحی و ساخت غرفه‌ای متناسب با هویت برند
                 خود هستید، کارشناسان <strong className="text-white font-bold">{site.brandName}</strong> آماده بررسی
                 نیازهای پروژه و ارائه مشاوره به شما هستند.
               </p>
-              <p>
+              <p className="!text-center [text-align-last:center]">
                 از طراحی سه‌بعدی و انتخاب متریال تا ساخت، نصب و تحویل غرفه، در تمام مراحل کنار شما خواهیم بود. برای
                 دریافت مشاوره و استعلام هزینه غرفه‌سازی با ما تماس بگیرید.
               </p>
             </div>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start pointer-events-auto">
             {/* Right Column: Official Sales Numbers, Office Numbers, Address, Legal Entity & Socials */}
             <div className="lg:col-span-6 space-y-5 text-right">
               {/* ارتباط با واحد فروش */}

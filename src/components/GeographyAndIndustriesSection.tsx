@@ -13,6 +13,7 @@ import {
 import { COVERED_INDUSTRIES } from '../data/mockWordpressData';
 import { iranProvinces, IranProvinceShape } from '../data/iranMap/iranProvinces';
 import { iranBorder, caspianD, persianGulfD } from '../data/iranMap/iranMapData';
+import { DotGlobeCanvas } from './ui/dot-globe-hero';
 
 interface IranMapCity {
   id: string;
@@ -777,14 +778,12 @@ export const GeographyAndIndustriesSection: React.FC = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="glass-box-gold rounded-[32px] p-6 sm:p-10 lg:p-12">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-              {/* کره زمین در حال گردش با خطوط ارتباطی از ایران به اروپا و آسیا */}
+              {/* سمت راست در RTL: کره سه‌بعدی WebGL الهام‌گرفته از DotGlobeHero */}
               <div className="lg:col-span-5 order-2 lg:order-1">
-                <div className="rounded-3xl bg-[#090a10] border border-white/10 p-3 sm:p-4">
-                  <RotatingGlobeSvg />
-                </div>
+                <DotGlobeCanvas rotationSpeed={0.0045} globeRadius={1.18} />
               </div>
 
-              {/* متن بخش هفتم */}
+              {/* سمت چپ در RTL: متن بخش هفتم */}
               <div className="lg:col-span-7 order-1 lg:order-2 text-right">
                 <span className="inline-flex items-center gap-2 text-xs font-bold px-3.5 py-1.5 rounded-full bg-[#ffc808]/20 text-[#ffc808] border border-[#ffc808]/40 mb-4">
                   <Globe2 className="w-3.5 h-3.5" />

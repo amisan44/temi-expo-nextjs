@@ -104,8 +104,8 @@ export default async function HomePage() {
         {/* رضایت‌نامه‌های رسمی مشتریان به صورت Card Stack خودکار شیشه‌ای */}
         <TestimonialsCardStackSection />
 
-        {/* بخش دهم: سؤالات متداول + بخش یازدهم: تماس، شبکه‌های اجتماعی و فرم استعلام متصل به MySQL */}
-        <FaqAndFinalContactSection settings={settings} />
+        {/* بخش دهم: سؤالات متداول + بخش یازدهم: تماس با پس‌زمینه کره چرخان غرفه‌ها و فرم استعلام متصل به MySQL */}
+        <FaqAndFinalContactSection settings={settings} projects={projects} />
       </main>
     </div>
   );
