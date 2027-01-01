@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import {
   MapPin,
@@ -196,246 +196,6 @@ const LAKE_QOM_D =
 const LAKE_URMIA_D =
   'M 70.94 100.38 C 76.66 94.04 88.01 97.27 90.48 105.14 C 89.12 111.83 86.35 118.54 87.47 125.50 C 88.30 127.83 90.56 129.30 92.62 130.47 C 95.27 131.90 98.30 130.53 101.12 130.96 C 104.02 131.89 105.83 134.55 107.85 136.66 C 105.87 138.36 103.19 140.92 105.12 143.69 C 109.33 148.80 115.47 152.40 118.27 158.65 C 118.78 159.50 118.71 160.29 118.05 161.03 C 115.60 163.09 112.39 164.01 109.96 166.10 C 109.61 169.05 109.90 172.04 109.99 175.00 C 107.00 174.40 103.25 174.51 101.33 171.69 C 96.74 164.74 92.82 157.11 86.45 151.56 C 83.31 148.97 83.19 144.67 81.91 141.10 C 80.21 136.23 78.11 131.51 76.67 126.55 C 75.23 125.31 73.66 124.19 72.49 122.68 C 71.82 120.64 71.96 118.40 72.41 116.33 C 73.48 112.43 78.57 111.08 79.29 107.06 C 79.94 102.30 74.03 101.97 70.94 100.38 Z';
 
-/* ============================================================================
-   کره زمین سه‌بعدی در حال چرخش (3D Rotating SVG Globe) با خطوط پروازی از ایران به اروپا و آسیا
-============================================================================ */
-const RotatingGlobeSvg: React.FC = () => {
-  const [phase, setPhase] = useState(0);
-
-  useEffect(() => {
-    let raf = 0;
-    const tick = () => {
-      setPhase((p) => (p + 0.014) % (Math.PI * 2));
-      raf = requestAnimationFrame(tick);
-    };
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
-  }, []);
-
-  const centerLon = 54 + Math.sin(phase) * 20;
-  const centerLat = 26;
-  const R = 148;
-  const CX = 220;
-  const CY = 185;
-
-  const projectGeo = (latDeg: number, lonDeg: number) => {
-    const lat = (latDeg * Math.PI) / 180;
-    const lon = ((lonDeg - centerLon) * Math.PI) / 180;
-    const lat0 = (centerLat * Math.PI) / 180;
-
-    const x = R * Math.cos(lat) * Math.sin(lon);
-    const y = R * (Math.cos(lat0) * Math.sin(lat) - Math.sin(lat0) * Math.cos(lat) * Math.cos(lon));
-    const z = Math.sin(lat0) * Math.sin(lat) + Math.cos(lat0) * Math.cos(lat) * Math.cos(lon);
-
-    return { x: CX + x, y: CY - y, visible: z > -0.05, z };
-  };
-
-  const meridianShift = ((phase * 180) / Math.PI) * 1.4;
-  const meridians: string[] = [];
-  for (let m = -180; m < 180; m += 24) {
-    const lonVal = ((m + meridianShift + 180) % 360) - 180 + centerLon;
-    const pts: string[] = [];
-    for (let lat = -75; lat <= 75; lat += 6) {
-      const p = projectGeo(lat, lonVal);
-      if (p.visible) pts.push(`${p.x.toFixed(1)},${p.y.toFixed(1)}`);
-    }
-    if (pts.length > 3) meridians.push(`M ${pts.join(' L ')}`);
-  }
-
-  const parallels: string[] = [];
-  [-45, -20, 0, 22, 42, 62].forEach((lat) => {
-    const pts: string[] = [];
-    for (let lon = centerLon - 88; lon <= centerLon + 88; lon += 6) {
-      const p = projectGeo(lat, lon);
-      if (p.visible) pts.push(`${p.x.toFixed(1)},${p.y.toFixed(1)}`);
-    }
-    if (pts.length > 3) parallels.push(`M ${pts.join(' L ')}`);
-  });
-
-  const eurasiaLand: [number, number][] = [
-    [37, -8],
-    [48, -4],
-    [55, 8],
-    [60, 24],
-    [64, 55],
-    [60, 95],
-    [48, 128],
-    [35, 136],
-    [23, 114],
-    [12, 102],
-    [8, 78],
-    [24, 67],
-    [26, 56],
-    [14, 44],
-    [31, 33],
-    [41, 29],
-    [40, 15],
-  ];
-  const eurasiaPts = eurasiaLand
-    .map(([la, lo]) => projectGeo(la, lo))
-    .filter((p) => p.visible)
-    .map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`)
-    .join(' ');
-
-  const iranOrigin = projectGeo(35.7, 51.4);
-
-  const destinations = [
-    { id: 'de', label: 'اروپا · آلمان', lat: 50.1, lon: 8.7 },
-    { id: 'it', label: 'اروپا · ایتالیا', lat: 45.4, lon: 9.2 },
-    { id: 'tr', label: 'ترکیه · استانبول', lat: 41.0, lon: 29.0 },
-    { id: 'ae', label: 'آسیا · امارات (دبی)', lat: 25.2, lon: 55.3 },
-    { id: 'cn', label: 'شرق آسیا · شانگهای', lat: 31.2, lon: 121.4 },
-    { id: 'ru', label: 'اوراسیا · مسکو', lat: 55.7, lon: 37.6 },
-  ];
-
-  return (
-    <svg
-      viewBox="0 0 440 370"
-      className="w-full h-auto"
-      role="img"
-      aria-label="کره زمین سه‌بعدی در حال چرخش با خطوط ارتباطی غرفه‌سازی بین‌المللی از ایران به کشورهای اروپا و آسیا"
-    >
-      <defs>
-        <radialGradient id="globeSphereGrad" cx="38%" cy="32%" r="68%">
-          <stop offset="0%" stopColor="#262837" />
-          <stop offset="60%" stopColor="#101118" />
-          <stop offset="100%" stopColor="#07070b" />
-        </radialGradient>
-        <radialGradient id="globeAtmosGlow" cx="50%" cy="50%" r="50%">
-          <stop offset="72%" stopColor="#ffc808" stopOpacity="0" />
-          <stop offset="92%" stopColor="#ffc808" stopOpacity="0.18" />
-          <stop offset="100%" stopColor="#ffc808" stopOpacity="0" />
-        </radialGradient>
-        <clipPath id="globeClip">
-          <circle cx={CX} cy={CY} r={R} />
-        </clipPath>
-      </defs>
-
-      <circle cx={CX} cy={CY} r={R + 24} fill="url(#globeAtmosGlow)" />
-
-      <ellipse
-        cx={CX}
-        cy={CY}
-        rx={R + 18}
-        ry={54}
-        transform={`rotate(-18 ${CX} ${CY})`}
-        fill="none"
-        stroke="#ffc808"
-        strokeOpacity="0.22"
-        strokeWidth="1.1"
-        strokeDasharray="5 5"
-      />
-
-      <circle cx={CX} cy={CY} r={R} fill="url(#globeSphereGrad)" stroke="#ffc808" strokeOpacity="0.45" strokeWidth="1.6" />
-
-      <g clipPath="url(#globeClip)">
-        {eurasiaPts && (
-          <polygon
-            points={eurasiaPts}
-            fill="#ffc808"
-            fillOpacity="0.11"
-            stroke="#ffc808"
-            strokeOpacity="0.35"
-            strokeWidth="1"
-          />
-        )}
-
-        {parallels.map((d, idx) => (
-          <path key={`par-${idx}`} d={d} fill="none" stroke="#ffffff" strokeOpacity="0.08" strokeWidth="0.9" />
-        ))}
-
-        {meridians.map((d, idx) => (
-          <path key={`mer-${idx}`} d={d} fill="none" stroke="#ffffff" strokeOpacity="0.11" strokeWidth="0.9" />
-        ))}
-      </g>
-
-      {destinations.map((dest, idx) => {
-        const target = projectGeo(dest.lat, dest.lon);
-        if (!target.visible || !iranOrigin.visible) return null;
-
-        const midX = (iranOrigin.x + target.x) / 2;
-        const midY = (iranOrigin.y + target.y) / 2 - 34;
-        const arcPath = `M ${iranOrigin.x.toFixed(1)} ${iranOrigin.y.toFixed(1)} Q ${midX.toFixed(1)} ${midY.toFixed(
-          1,
-        )} ${target.x.toFixed(1)} ${target.y.toFixed(1)}`;
-
-        return (
-          <g key={dest.id}>
-            <path d={arcPath} fill="none" stroke="#ffc808" strokeOpacity="0.28" strokeWidth="1.3" strokeDasharray="3 3" />
-            <motion.path
-              d={arcPath}
-              fill="none"
-              stroke="#ffc808"
-              strokeWidth="2.4"
-              strokeLinecap="round"
-              pathLength={1}
-              strokeDasharray="0.32 1"
-              animate={{ strokeDashoffset: [1, -0.35] }}
-              transition={{
-                duration: 3.2,
-                delay: idx * 0.4,
-                repeat: Infinity,
-                ease: 'easeInOut',
-              }}
-            />
-
-            <circle cx={target.x} cy={target.y} r="7" fill="#ffc808" fillOpacity="0.2" />
-            <circle cx={target.x} cy={target.y} r="3.5" fill="#ffffff" stroke="#ffc808" strokeWidth="1.4" />
-            <text
-              x={target.x}
-              y={target.y - 10}
-              textAnchor="middle"
-              fontSize="9"
-              fontWeight="700"
-              fill="#f4f4f6"
-            >
-              {dest.label}
-            </text>
-          </g>
-        );
-      })}
-
-      {iranOrigin.visible && (
-        <g>
-          <motion.circle
-            cx={iranOrigin.x}
-            cy={iranOrigin.y}
-            r="16"
-            fill="#ffc808"
-            fillOpacity="0.28"
-            animate={{ scale: [0.85, 1.35, 0.85] }}
-            transition={{ duration: 2.2, repeat: Infinity }}
-            style={{ transformOrigin: `${iranOrigin.x}px ${iranOrigin.y}px` }}
-          />
-          <circle cx={iranOrigin.x} cy={iranOrigin.y} r="6" fill="#ffc808" stroke="#0b0b0e" strokeWidth="2" />
-          <rect
-            x={iranOrigin.x - 30}
-            y={iranOrigin.y + 9}
-            width="60"
-            height="17"
-            rx="8"
-            fill="#ffc808"
-          />
-          <text
-            x={iranOrigin.x}
-            y={iranOrigin.y + 20.5}
-            textAnchor="middle"
-            fontSize="9"
-            fontWeight="800"
-            fill="#0b0b0e"
-          >
-            ایران (تهران)
-          </text>
-        </g>
-      )}
-
-      <text x={CX} y="356" textAnchor="middle" fontSize="8.5" fontWeight="500" fill="#a1a1aa" letterSpacing="1">
-        پوشش بین‌المللی نمایشگاه‌های اروپا و آسیا از مبدا ایران
-      </text>
-    </svg>
-  );
-};
-
 export const GeographyAndIndustriesSection: React.FC = () => {
   const [selectedCity, setSelectedCity] = useState<IranMapCity>(IRAN_MAP_CITIES[0]);
   const [hoveredProvince, setHoveredProvince] = useState<IranProvinceShape | null>(null);
@@ -450,54 +210,56 @@ export const GeographyAndIndustriesSection: React.FC = () => {
   return (
     <>
       {/* =====================================================================
-          بخش ششم: غرفه‌سازی در تهران و تمام شهرهای ایران + نقشه کامل SVG ایران (۳۱ استان + دریای خزر و خلیج فارس)
+          بخش ششم: غرفه‌سازی در تهران و تمام شهرهای ایران + نقشه کامل SVG ایران
       ===================================================================== */}
       <section
         id="iran-coverage"
         aria-labelledby="iran-heading"
-        className="relative py-20 sm:py-28 bg-[#09090d] border-t border-white/[0.07] overflow-hidden"
+        className="relative py-20 sm:py-28 bg-white border-t border-zinc-200 overflow-hidden"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             {/* Right Content Column */}
             <div className="lg:col-span-6 text-right">
-              <span className="inline-flex items-center gap-2 text-xs font-bold px-3.5 py-1.5 rounded-full bg-[#ffc808]/15 text-[#ffc808] border border-[#ffc808]/35 mb-4">
+              <span className="inline-flex items-center gap-2 text-xs font-extrabold px-3.5 py-1.5 rounded-full bg-[#0b0b0e] text-[#ffc808] mb-4 shadow-sm">
                 <MapPin className="w-3.5 h-3.5" />
                 <span>پوشش سراسری نمایشگاه‌های داخلی (۳۱ استان کشور)</span>
               </span>
 
               <h2
                 id="iran-heading"
-                className="text-2xl sm:text-4xl font-extrabold text-white leading-snug"
+                className="text-2xl sm:text-4xl font-black text-zinc-950 leading-snug"
               >
                 غرفه‌سازی در تهران و تمام شهرهای ایران
               </h2>
 
-              <div className="mt-5 space-y-4 text-sm sm:text-[15.5px] text-zinc-300 font-light leading-8">
+              <div className="mt-5 space-y-4 text-sm sm:text-[15.5px] text-zinc-700 font-light leading-8">
                 <p>
                   تهران به دلیل میزبانی طیف گسترده‌ای از نمایشگاه‌های تخصصی و بین‌المللی، یکی از مهم‌ترین مراکز فعالیت
                   شرکت‌های غرفه‌سازی در کشور است. اجرای غرفه در این شهر نیازمند آشنایی با شرایط محل برگزاری، زمان‌بندی
                   سالن‌ها و الزامات فنی و اجرایی نمایشگاه‌هاست.
                 </p>
                 <p>
-                  <strong className="text-white font-bold">تمی اکسپو</strong> با استقرار دفتر مرکزی در تهران و برخورداری
-                  از <strong className="text-[#ffc808] font-bold">گرید غرفه‌سازی نمایشگاه بین‌المللی تهران</strong>،
-                  خدمات طراحی و اجرای غرفه‌های نمایشگاهی را در این شهر ارائه می‌دهد.
+                  <strong className="text-zinc-950 font-bold">تمی اکسپو</strong> با استقرار دفتر مرکزی در تهران و برخورداری
+                  از{' '}
+                  <strong className="inline-block bg-[#0b0b0e] text-[#ffc808] px-2 py-0.5 rounded-lg font-extrabold text-xs sm:text-sm">
+                    گرید غرفه‌سازی نمایشگاه بین‌المللی تهران
+                  </strong>
+                  ، خدمات طراحی و اجرای غرفه‌های نمایشگاهی را در این شهر ارائه می‌دهد.
                 </p>
                 <p>
                   علاوه بر تهران، امکان اجرای پروژه‌های نمایشگاهی در سایر شهرهای ایران نیز فراهم است.{' '}
-                  <strong className="text-white font-semibold">اصفهان، مشهد، شیراز، تبریز و کیش</strong> از جمله شهرهای
+                  <strong className="text-zinc-950 font-semibold">اصفهان، مشهد، شیراز، تبریز و کیش</strong> از جمله شهرهای
                   مهمی هستند که تمی اکسپو آمادگی ارائه خدمات غرفه‌سازی در آن‌ها را دارد.
                 </p>
-                <p className="text-zinc-200 font-normal">
+                <p className="text-zinc-800 font-normal">
                   چه قصد حضور در یک نمایشگاه تخصصی در تهران را داشته باشید و چه برای معرفی برند خود در نمایشگاه‌های سایر
                   شهرها برنامه‌ریزی کنید، می‌توانید برای طراحی، ساخت و اجرای غرفه با تیم تمی اکسپو در ارتباط باشید.
                 </p>
               </div>
 
-              {/* شهرهای اصلی با قابلیت لینک به برگه‌های سئوی وردپرس */}
               <div className="mt-7">
-                <div className="text-xs font-medium text-zinc-400 mb-3">
+                <div className="text-xs font-semibold text-zinc-500 mb-3">
                   دسترسی سریع به صفحات اختصاصی شهرهای مهم ایران:
                 </div>
                 <div className="flex flex-wrap gap-2.5">
@@ -514,8 +276,8 @@ export const GeographyAndIndustriesSection: React.FC = () => {
                         onMouseEnter={() => setSelectedCity(city)}
                         className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all border ${
                           active
-                            ? 'bg-[#ffc808] text-[#0b0b0e] border-[#ffc808] shadow-gold'
-                            : 'glass-pill-dark text-zinc-200 hover:border-[#ffc808]/50'
+                            ? 'bg-[#0b0b0e] text-[#ffc808] border-[#0b0b0e] shadow-md'
+                            : 'bg-zinc-100 text-zinc-800 border-zinc-200 hover:border-zinc-950'
                         }`}
                       >
                         <span>غرفه‌سازی در {city.name}</span>
@@ -527,31 +289,29 @@ export const GeographyAndIndustriesSection: React.FC = () => {
               </div>
             </div>
 
-            {/* Left Column: نقشه دقیق و کامل SVG ایران با ۳۱ استان (masoudnemati/iran-map) */}
+            {/* Left Column: نقشه دقیق و کامل SVG ایران با بوم مشکی حرفه‌ای تا نشانگرها و خطوط طلایی کاملاً بدرخشند */}
             <div className="lg:col-span-6">
               <div className="glass-box rounded-[30px] p-5 sm:p-6 relative">
-                <div className="flex items-center justify-between gap-2 pb-3 mb-3 border-b border-white/10">
-                  <span className="text-xs sm:text-sm font-bold text-[#ffc808]">
+                <div className="flex items-center justify-between gap-2 pb-3 mb-3 border-b border-zinc-200">
+                  <span className="inline-block px-3 py-1 rounded-lg bg-[#0b0b0e] text-xs font-extrabold text-[#ffc808]">
                     نقشه شهرهای تحت پوشش غرفه‌سازی در ایران
                   </span>
-                  <span className="text-[11px] font-light text-zinc-300">
+                  <span className="text-[11px] font-medium text-zinc-600">
                     {hoveredProvince ? `استان: ${hoveredProvince.name}` : 'روی استان‌ها یا شهرها کلیک کنید'}
                   </span>
                 </div>
 
-                <div className="relative w-full aspect-[970/910] rounded-2xl bg-[#0a0b10] border border-white/10 overflow-hidden p-2 sm:p-3">
+                <div className="relative w-full aspect-[970/910] rounded-2xl bg-[#0b0b0f] border border-zinc-900 overflow-hidden p-2 sm:p-3">
                   <svg
                     viewBox="20 0 970 960"
                     className="w-full h-full select-none"
                     role="img"
                     aria-label="نقشه کامل استان‌ها و شهرهای ایران تحت پوشش خدمات غرفه‌سازی تمی اکسپو"
                   >
-                    {/* مرز کلی ایران */}
                     <g>
                       <path d={iranBorder} fill="#ffc808" fillOpacity="0.28" />
                     </g>
 
-                    {/* ۳۱ استان دقیق ایران با تعامل موس */}
                     <g>
                       {iranProvinces.map((prov) => {
                         const isSelectedProvince = selectedCity.provinceClass === prov.className;
@@ -582,7 +342,6 @@ export const GeographyAndIndustriesSection: React.FC = () => {
                       })}
                     </g>
 
-                    {/* دریای خزر، خلیج فارس، دریای عمان و جزایر ایرانی */}
                     <g>
                       <path
                         d={caspianD}
@@ -602,14 +361,12 @@ export const GeographyAndIndustriesSection: React.FC = () => {
                       />
                     </g>
 
-                    {/* دریاچه‌های ارومیه، قم و جازموریان */}
                     <g fill="#38bdf8" fillOpacity="0.24">
                       <path d={LAKE_URMIA_D} />
                       <path d={LAKE_QOM_D} />
                       <path d={LAKE_JAZMOURIAN_D} />
                     </g>
 
-                    {/* عناوین دریای خزر و خلیج فارس */}
                     <text
                       x="388"
                       y="128"
@@ -644,7 +401,6 @@ export const GeographyAndIndustriesSection: React.FC = () => {
                       دریای عمان
                     </text>
 
-                    {/* خطوط لجستیک و اعزام مستقیم از دفتر مرکزی تهران به شهرهای نمایشگاهی کشور */}
                     {IRAN_MAP_CITIES.filter((c) => !c.isCapital).map((city) => {
                       const isTarget = selectedCity.id === city.id;
                       return (
@@ -665,7 +421,6 @@ export const GeographyAndIndustriesSection: React.FC = () => {
                       );
                     })}
 
-                    {/* نشانگر شهرها روی نقشه دقیق ایران */}
                     {IRAN_MAP_CITIES.map((city) => {
                       const active = selectedCity.id === city.id;
                       const rDot = city.isCapital ? 13 : active ? 11 : city.isPrimarySeo ? 8.5 : 6.5;
@@ -705,7 +460,6 @@ export const GeographyAndIndustriesSection: React.FC = () => {
                             strokeWidth="3.2"
                           />
 
-                          {/* لیبل خوانا با پس‌زمینه نیمه‌شفاف برای جلوگیری از تداخل با خطوط استان‌ها */}
                           <g transform={`translate(${city.x}, ${city.y - (city.isCapital ? 24 : 20)})`}>
                             <rect
                               x="-42"
@@ -737,17 +491,17 @@ export const GeographyAndIndustriesSection: React.FC = () => {
                 </div>
 
                 {/* کادر مشخصات شهر انتخاب‌شده */}
-                <div className="mt-4 p-4 rounded-2xl bg-black/45 border border-white/10 flex flex-wrap items-center justify-between gap-3">
+                <div className="mt-4 p-4 rounded-2xl bg-[#0b0b0e] text-white flex flex-wrap items-center justify-between gap-3">
                   <div>
                     <div className="flex items-center gap-2">
                       <span className="text-sm font-extrabold text-[#ffc808]">
                         غرفه‌سازی در {selectedCity.name}
                       </span>
-                      <span className="text-[11px] font-light text-zinc-400">
+                      <span className="text-[11px] font-light text-zinc-300">
                         ({selectedCity.provinceName})
                       </span>
                     </div>
-                    <div className="text-xs font-light text-zinc-300 mt-1">{selectedCity.roleLabel}</div>
+                    <div className="text-xs font-light text-zinc-200 mt-1">{selectedCity.roleLabel}</div>
                   </div>
                   <a
                     href={selectedCity.slugUrl}
@@ -755,7 +509,7 @@ export const GeographyAndIndustriesSection: React.FC = () => {
                       e.preventDefault();
                       document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
                     }}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#ffc808]/15 border border-[#ffc808]/40 text-[#ffc808] text-xs font-bold hover:bg-[#ffc808] hover:text-[#0b0b0e] transition-all"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#ffc808] text-[#0b0b0e] text-xs font-black hover:bg-[#ffd235] transition-all"
                   >
                     <span>استعلام اجرا در {selectedCity.name}</span>
                     <ArrowUpLeft className="w-3.5 h-3.5" />
@@ -768,65 +522,65 @@ export const GeographyAndIndustriesSection: React.FC = () => {
       </section>
 
       {/* =====================================================================
-          بخش هفتم: غرفه‌سازی خارج از کشور + کره زمین سه‌بعدی در حال گردش با خطوط از ایران به اروپا و آسیا
+          بخش هفتم: غرفه‌سازی بین‌المللی — بدون کارت و بدون بوردر، کره واقعی سمت راست تصویر و متن سمت چپ
       ===================================================================== */}
       <section
         id="international"
         aria-labelledby="international-heading"
-        className="relative py-20 sm:py-28 bg-[#070709] border-t border-white/[0.07] overflow-hidden"
+        className="relative py-20 sm:py-28 bg-white overflow-hidden"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="glass-box-gold rounded-[32px] p-6 sm:p-10 lg:p-12">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-              {/* سمت راست در RTL: کره سه‌بعدی WebGL الهام‌گرفته از DotGlobeHero */}
-              <div className="lg:col-span-5 order-2 lg:order-1">
-                <DotGlobeCanvas rotationSpeed={0.0045} globeRadius={1.18} />
-              </div>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+            {/* ستون اول در گرید RTL = سمت راست تصویر: کره زمین سه‌بعدی واقعی بدون کادر و بدون چرخش خودکار */}
+            <div className="lg:col-span-6">
+              <DotGlobeCanvas globeRadius={1.24} />
+            </div>
 
-              {/* سمت چپ در RTL: متن بخش هفتم */}
-              <div className="lg:col-span-7 order-1 lg:order-2 text-right">
-                <span className="inline-flex items-center gap-2 text-xs font-bold px-3.5 py-1.5 rounded-full bg-[#ffc808]/20 text-[#ffc808] border border-[#ffc808]/40 mb-4">
-                  <Globe2 className="w-3.5 h-3.5" />
-                  <span>غرفه‌سازی برون‌مرزی در اروپا و آسیا</span>
-                </span>
+            {/* ستون دوم در گرید RTL = سمت چپ تصویر: متن بخش بین‌المللی روی پس‌زمینه آزاد و بدون بوردر */}
+            <div className="lg:col-span-6 text-right">
+              <span className="inline-flex items-center gap-2 text-xs font-extrabold px-3.5 py-1.5 rounded-full bg-[#0b0b0e] text-[#ffc808] mb-4 shadow-sm">
+                <Globe2 className="w-3.5 h-3.5" />
+                <span>غرفه‌سازی برون‌مرزی در اروپا و آسیا</span>
+              </span>
 
-                <h2
-                  id="international-heading"
-                  className="text-2xl sm:text-4xl font-extrabold text-white leading-snug"
-                >
-                  طراحی و اجرای غرفه در نمایشگاه‌های بین‌المللی خارج از کشور
-                </h2>
+              <h2
+                id="international-heading"
+                className="text-2xl sm:text-4xl font-black text-zinc-950 leading-snug"
+              >
+                طراحی و اجرای غرفه در نمایشگاه‌های بین‌المللی خارج از کشور
+              </h2>
 
-                <div className="mt-5 space-y-4 text-sm sm:text-[15.5px] text-zinc-200 font-light leading-8">
-                  <p>
-                    حضور در نمایشگاه‌های خارجی فرصت ارزشمندی برای معرفی محصولات، توسعه بازارهای صادراتی و ایجاد ارتباط
-                    با مشتریان و شرکای تجاری بین‌المللی است. در چنین رویدادهایی، طراحی غرفه باید علاوه بر معرفی صحیح
-                    هویت برند، با شرایط فنی و اجرایی محل برگزاری نیز هماهنگ باشد.
-                  </p>
-                  <p>
-                    <strong className="text-white font-bold">تمی اکسپو</strong> امکان ارائه خدمات طراحی و اجرای غرفه در
-                    خارج از ایران را دارد. برنامه‌ریزی هر پروژه بر اساس کشور میزبان، محل برگزاری نمایشگاه، متراژ غرفه،
-                    ضوابط اجرایی، نوع سازه و امکانات مورد نیاز انجام می‌شود.
-                  </p>
-                  <p>
-                    از طراحی اختصاصی و آماده‌سازی نقشه‌های اجرایی تا هماهنگی ساخت و برپایی غرفه، هدف ارائه راهکاری
-                    متناسب با نیاز کسب‌وکار و شرایط نمایشگاه است.
-                  </p>
-                  <p className="text-[#ffc808] font-semibold">
+              <div className="mt-5 space-y-4 text-sm sm:text-[15.5px] text-zinc-700 font-light leading-8">
+                <p>
+                  حضور در نمایشگاه‌های خارجی فرصت ارزشمندی برای معرفی محصولات، توسعه بازارهای صادراتی و ایجاد ارتباط
+                  با مشتریان و شرکای تجاری بین‌المللی است. در چنین رویدادهایی، طراحی غرفه باید علاوه بر معرفی صحیح
+                  هویت برند، با شرایط فنی و اجرایی محل برگزاری نیز هماهنگ باشد.
+                </p>
+                <p>
+                  <strong className="text-zinc-950 font-bold">تمی اکسپو</strong> امکان ارائه خدمات طراحی و اجرای غرفه در
+                  خارج از ایران را دارد. برنامه‌ریزی هر پروژه بر اساس کشور میزبان، محل برگزاری نمایشگاه، متراژ غرفه،
+                  ضوابط اجرایی، نوع سازه و امکانات مورد نیاز انجام می‌شود.
+                </p>
+                <p>
+                  از طراحی اختصاصی و آماده‌سازی نقشه‌های اجرایی تا هماهنگی ساخت و برپایی غرفه، هدف ارائه راهکاری
+                  متناسب با نیاز کسب‌وکار و شرایط نمایشگاه است.
+                </p>
+                <div className="pt-1">
+                  <span className="inline-block rounded-2xl bg-[#0b0b0e] px-4 py-2.5 text-xs sm:text-sm font-bold text-[#ffc808] leading-7">
                     برای بررسی امکان اجرای پروژه در کشور مورد نظر، اطلاعات نمایشگاه و مشخصات غرفه خود را با کارشناسان
                     تمی اکسپو در میان بگذارید.
-                  </p>
+                  </span>
                 </div>
+              </div>
 
-                <div className="mt-8">
-                  <a
-                    href="#contact"
-                    className="inline-flex items-center gap-2.5 px-7 py-4 rounded-2xl bg-[#ffc808] hover:bg-[#ffd235] text-[#0b0b0e] font-extrabold text-sm sm:text-base shadow-gold transition-all"
-                  >
-                    <span>مشاوره غرفه‌سازی بین‌المللی</span>
-                    <ArrowLeft className="w-4 h-4" />
-                  </a>
-                </div>
+              <div className="mt-8">
+                <a
+                  href="#contact"
+                  className="inline-flex items-center gap-2.5 px-7 py-4 rounded-2xl bg-[#0b0b0e] hover:bg-zinc-800 text-[#ffc808] font-black text-sm sm:text-base shadow-lg transition-all"
+                >
+                  <span>مشاوره غرفه‌سازی بین‌المللی</span>
+                  <ArrowLeft className="w-4 h-4" />
+                </a>
               </div>
             </div>
           </div>
@@ -839,28 +593,28 @@ export const GeographyAndIndustriesSection: React.FC = () => {
       <section
         id="industries"
         aria-labelledby="industries-heading"
-        className="relative py-20 sm:py-28 bg-[#0a0a0e] bg-dark-dots border-t border-white/[0.07]"
+        className="relative py-20 sm:py-28 bg-white bg-dark-dots border-t border-zinc-200"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl mx-auto text-center mb-14">
-            <span className="inline-flex items-center gap-2 text-xs font-bold px-3.5 py-1.5 rounded-full glass-pill-dark text-[#ffc808] mb-4">
+            <span className="inline-flex items-center gap-2 text-xs font-extrabold px-3.5 py-1.5 rounded-full bg-[#0b0b0e] text-[#ffc808] mb-4 shadow-sm">
               <Briefcase className="w-3.5 h-3.5" />
               <span>حوزه‌های قابل پوشش</span>
             </span>
             <h2
               id="industries-heading"
-              className="text-2xl sm:text-4xl font-extrabold text-white leading-snug"
+              className="text-2xl sm:text-4xl font-black text-zinc-950 leading-snug text-center"
             >
               طراحی و ساخت غرفه برای نمایشگاه‌های تخصصی و عمومی
             </h2>
-            <div className="mt-4 space-y-3 text-sm sm:text-[15.5px] text-zinc-300 font-light leading-8">
-              <p>
+            <div className="mt-4 space-y-3 text-sm sm:text-[15.5px] text-zinc-700 font-light leading-8">
+              <p className="!text-center [text-align-last:center]">
                 هر صنعت، مخاطبان و الزامات متفاوتی دارد. غرفه یک شرکت صنعتی ممکن است به فضای نمایش محصولات و تجهیزات
                 نیاز داشته باشد، درحالی‌که یک برند فناوری به محیطی برای معرفی راهکارها و تعامل با بازدیدکنندگان احتیاج
                 دارد.
               </p>
-              <p>
-                در <strong className="text-white font-bold">تمی اکسپو</strong>، طراحی غرفه بر اساس نوع فعالیت شرکت،
+              <p className="!text-center [text-align-last:center]">
+                در <strong className="text-zinc-950 font-bold">تمی اکسپو</strong>، طراحی غرفه بر اساس نوع فعالیت شرکت،
                 ماهیت محصولات، اهداف بازاریابی و نحوه ارتباط با مخاطبان انجام می‌شود. توان اجرایی تمی اکسپو امکان طراحی
                 و ساخت غرفه برای طیف گسترده‌ای از نمایشگاه‌ها را فراهم می‌کند؛ از جمله:
               </p>
@@ -879,12 +633,14 @@ export const GeographyAndIndustriesSection: React.FC = () => {
                 className="glass-box rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-3 group"
               >
                 <div className="flex items-center justify-between">
-                  <CheckCircle2 className="w-4 h-4 text-[#ffc808]" />
-                  <span className="text-xs font-bold text-white/25 group-hover:text-[#ffc808] transition-colors">
+                  <span className="w-7 h-7 rounded-lg bg-[#0b0b0e] text-[#ffc808] flex items-center justify-center">
+                    <CheckCircle2 className="w-4 h-4" />
+                  </span>
+                  <span className="px-2 py-0.5 rounded-md bg-zinc-100 text-xs font-extrabold text-zinc-600 group-hover:bg-[#0b0b0e] group-hover:text-[#ffc808] transition-colors">
                     {ind.code}
                   </span>
                 </div>
-                <h3 className="text-xs sm:text-sm font-bold text-white leading-7">
+                <h3 className="text-xs sm:text-sm font-bold text-zinc-950 leading-7">
                   {ind.title}
                 </h3>
               </motion.div>

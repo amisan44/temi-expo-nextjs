@@ -41,8 +41,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="fa" dir="rtl" className="scroll-smooth dark">
-      <body className="bg-[#070709] text-white antialiased selection:bg-[#ffc808] selection:text-[#070709] overflow-x-hidden">
+    <html lang="fa" dir="rtl" className="scroll-smooth">
+      <body className="bg-white text-zinc-950 antialiased selection:bg-[#0b0b0e] selection:text-[#ffc808] overflow-x-hidden">
         {children}
       </body>
     </html>

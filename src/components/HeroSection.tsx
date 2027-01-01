@@ -16,26 +16,21 @@ export const HeroSection: React.FC = () => {
     <section
       id="hero"
       aria-labelledby="hero-heading"
-      className="relative pt-28 sm:pt-36 pb-20 sm:pb-28 overflow-hidden bg-[#070709] bg-dark-grid"
+      className="relative pt-28 sm:pt-36 pb-20 sm:pb-28 overflow-hidden bg-white bg-dark-grid"
     >
-      {/* Ambient Gold & Charcoal Glows on Black */}
-      <motion.div
-        animate={{ opacity: [0.16, 0.28, 0.16], scale: [1, 1.08, 1] }}
-        transition={{ duration: 8, repeat: Infinity, ease: 'easeInOut' }}
-        className="pointer-events-none absolute -top-28 right-0 w-[340px] sm:w-[580px] h-[340px] sm:h-[580px] rounded-full bg-[#ffc808]/20 blur-[130px]"
-      />
-      <div className="pointer-events-none absolute bottom-0 left-0 w-[320px] sm:w-[500px] h-[320px] sm:h-[500px] rounded-full bg-[#404041]/30 blur-[130px]" />
+      {/* Subtle architectural soft glow on white */}
+      <div className="pointer-events-none absolute -top-28 right-0 w-[340px] sm:w-[540px] h-[340px] sm:h-[540px] rounded-full bg-zinc-100 blur-[110px]" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-10 items-center">
-          {/* ستون سمت راست: متن‌ها، نشان‌های اعتماد و دکمه‌های تمی اکسپو */}
+          {/* ستون سمت راست: متن‌ها، نشان‌های اعتماد و دکمه‌های تمی اکسپو با پس‌زمینه سفید و متن مشکی */}
           <div className="lg:col-span-5 xl:col-span-6 text-right">
-            {/* Eyebrow */}
+            {/* Eyebrow (زرد روی پس‌زمینه مشکی) */}
             <motion.div
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5 }}
-              className="inline-flex items-center gap-2.5 glass-pill-dark px-4 py-2 rounded-full mb-5"
+              className="inline-flex items-center gap-2.5 bg-[#0b0b0e] px-4 py-2 rounded-full mb-5 shadow-md"
             >
               <span className="relative flex h-2.5 w-2.5">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#ffc808] opacity-85" />
@@ -52,37 +47,41 @@ export const HeroSection: React.FC = () => {
               initial={{ opacity: 0, y: 22 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.07 }}
-              className="text-3xl sm:text-5xl xl:text-[50px] font-black text-white leading-[1.32] sm:leading-[1.24]"
+              className="text-3xl sm:text-5xl xl:text-[50px] font-black text-zinc-950 leading-[1.36] sm:leading-[1.28]"
             >
               طراحی و ساخت غرفه نمایشگاهی با{' '}
-              <span className="text-[#ffc808]">تمی اکسپو</span>
+              <span className="inline-block bg-[#0b0b0e] text-[#ffc808] px-3.5 py-0.5 rounded-2xl shadow-sm">
+                تمی اکسپو
+              </span>
             </motion.h1>
 
-            {/* 3 Core Paragraphs (Exact Content) */}
+            {/* 3 Core Paragraphs (Exact Content, Black/Dark Zinc on White) */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.65, delay: 0.14 }}
-              className="mt-5 space-y-4 text-sm sm:text-[15.5px] text-zinc-300 font-light leading-8"
+              className="mt-5 space-y-4 text-sm sm:text-[15.5px] text-zinc-700 font-light leading-8"
             >
               <p>
                 حضور در نمایشگاه فرصتی ارزشمند برای معرفی برند، نمایش توانمندی‌ها و ایجاد ارتباط با مشتریان و شرکای
-                تجاری است. <strong className="text-white font-bold">تمی اکسپو</strong> با{' '}
-                <strong className="text-[#ffc808] font-bold">۱۵ سال تجربه در صنعت غرفه‌سازی</strong>، طراحی و اجرای
-                غرفه‌های نمایشگاهی را از مرحله ایده‌پردازی و طراحی سه‌بعدی تا ساخت، نصب و جمع‌آوری بر عهده می‌گیرد.
+                تجاری است. <strong className="text-zinc-950 font-bold">تمی اکسپو</strong> با{' '}
+                <strong className="inline-block bg-[#0b0b0e] text-[#ffc808] px-2 py-0.5 rounded-lg font-extrabold text-xs sm:text-sm">
+                  ۱۵ سال تجربه در صنعت غرفه‌سازی
+                </strong>
+                ، طراحی و اجرای غرفه‌های نمایشگاهی را از مرحله ایده‌پردازی و طراحی سه‌بعدی تا ساخت، نصب و جمع‌آوری بر عهده می‌گیرد.
               </p>
               <p>
-                ما با تکیه بر تیم طراحی و مهندسی، <strong className="text-white font-semibold">کارگاه ساخت اختصاصی</strong>{' '}
-                و <strong className="text-white font-semibold">اجرای مستقیم پروژه‌ها</strong>، غرفه‌هایی متناسب با هویت
+                ما با تکیه بر تیم طراحی و مهندسی، <strong className="text-zinc-950 font-semibold">کارگاه ساخت اختصاصی</strong>{' '}
+                و <strong className="text-zinc-950 font-semibold">اجرای مستقیم پروژه‌ها</strong>، غرفه‌هایی متناسب با هویت
                 برند، اهداف تجاری و بودجه شما طراحی و اجرا می‌کنیم.
               </p>
-              <p className="text-zinc-200 font-normal">
+              <p className="text-zinc-800 font-normal">
                 از غرفه‌های اختصاصی و مدرن در نمایشگاه‌های تهران تا پروژه‌های نمایشگاهی در سراسر ایران و خارج از کشور،
                 تمی اکسپو همراه شماست.
               </p>
             </motion.div>
 
-            {/* 3 Trust Badges (Glass Boxes) */}
+            {/* 3 Trust Badges (زرد فقط روی کادر آیکون مشکی) */}
             <motion.div
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
@@ -90,26 +89,26 @@ export const HeroSection: React.FC = () => {
               className="mt-7 grid grid-cols-1 sm:grid-cols-3 gap-3"
             >
               <div className="glass-box rounded-2xl p-3.5 flex items-center gap-2.5">
-                <div className="w-9 h-9 rounded-xl bg-[#ffc808]/15 border border-[#ffc808]/40 text-[#ffc808] flex items-center justify-center shrink-0">
+                <div className="w-9 h-9 rounded-xl bg-[#0b0b0e] text-[#ffc808] flex items-center justify-center shrink-0">
                   <Award className="w-4 h-4" />
                 </div>
-                <span className="text-xs sm:text-[13px] font-extrabold text-white">۱۵ سال تجربه</span>
+                <span className="text-xs sm:text-[13px] font-extrabold text-zinc-950">۱۵ سال تجربه</span>
               </div>
 
               <div className="glass-box rounded-2xl p-3.5 flex items-center gap-2.5">
-                <div className="w-9 h-9 rounded-xl bg-[#ffc808]/15 border border-[#ffc808]/40 text-[#ffc808] flex items-center justify-center shrink-0">
+                <div className="w-9 h-9 rounded-xl bg-[#0b0b0e] text-[#ffc808] flex items-center justify-center shrink-0">
                   <ShieldCheck className="w-4 h-4" />
                 </div>
-                <span className="text-xs sm:text-[13px] font-extrabold text-white">
+                <span className="text-xs sm:text-[13px] font-extrabold text-zinc-950">
                   دارای گرید غرفه‌سازی تهران
                 </span>
               </div>
 
               <div className="glass-box rounded-2xl p-3.5 flex items-center gap-2.5">
-                <div className="w-9 h-9 rounded-xl bg-[#ffc808]/15 border border-[#ffc808]/40 text-[#ffc808] flex items-center justify-center shrink-0">
+                <div className="w-9 h-9 rounded-xl bg-[#0b0b0e] text-[#ffc808] flex items-center justify-center shrink-0">
                   <Wrench className="w-4 h-4" />
                 </div>
-                <span className="text-xs sm:text-[13px] font-extrabold text-white">
+                <span className="text-xs sm:text-[13px] font-extrabold text-zinc-950">
                   اجرای مستقیم و بدون واسطه
                 </span>
               </div>
@@ -124,24 +123,26 @@ export const HeroSection: React.FC = () => {
             >
               <a
                 href="#contact"
-                className="group relative inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-2xl bg-[#ffc808] hover:bg-[#ffd235] text-[#0b0b0e] font-black text-sm sm:text-base shadow-gold transition-all overflow-hidden"
+                className="group relative inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-2xl bg-[#0b0b0e] hover:bg-zinc-800 text-[#ffc808] font-black text-sm sm:text-base shadow-lg transition-all overflow-hidden"
               >
-                <span className="glass-sweep pointer-events-none absolute inset-y-0 w-16 bg-white/60 blur-sm" />
+                <span className="glass-sweep pointer-events-none absolute inset-y-0 w-16 bg-white/20 blur-sm" />
                 <span>دریافت مشاوره و استعلام قیمت</span>
                 <ArrowLeft className="w-4 h-4 transition-transform group-hover:-translate-x-1" />
               </a>
 
               <a
                 href="#projects"
-                className="inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-2xl glass-box hover:border-[#ffc808]/50 text-white font-bold text-sm sm:text-base transition-all"
+                className="inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-2xl bg-zinc-900/5 border border-zinc-300 hover:border-zinc-950 text-zinc-950 font-bold text-sm sm:text-base transition-all"
               >
-                <Layers className="w-4 h-4 text-[#ffc808]" />
+                <span className="w-6 h-6 rounded-lg bg-[#0b0b0e] text-[#ffc808] flex items-center justify-center">
+                  <Layers className="w-3.5 h-3.5" />
+                </span>
                 <span>مشاهده نمونه پروژه‌ها</span>
               </a>
             </motion.div>
           </div>
 
-          {/* ستون سمت چپ: صحنه سه‌بعدی WebGL/Three.js جدید شما (ecowat-booth.glb + تیزر مونتاژ + ۱۸ رندر) */}
+          {/* ستون سمت چپ: صحنه سه‌بعدی WebGL/Three.js (داخل استیج مشکی خودش تا مدل ۳ بعدی و المنت‌های زرد بدرخشند) */}
           <motion.div
             initial={{ opacity: 0, scale: 0.96, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}

@@ -72,7 +72,7 @@ export default async function HomePage() {
   }
 
   return (
-    <div dir="rtl" className="min-h-screen bg-[#070709] text-white relative">
+    <div dir="rtl" className="min-h-screen bg-white text-zinc-950 relative">
       {validSchemaJson && (
         <script
           type="application/ld+json"

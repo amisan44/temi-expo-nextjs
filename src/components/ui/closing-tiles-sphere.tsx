@@ -311,7 +311,7 @@ export const ClosingBoothSphereBackdrop: React.FC<ClosingBoothSphereBackdropProp
                   tileEls.current[i] = el;
                 }}
                 data-booth-tile={i}
-                className="absolute overflow-hidden rounded-xl border border-[#ffc808]/25 bg-[#111115] shadow-lg will-change-transform"
+                className="absolute overflow-hidden rounded-xl border border-zinc-900/20 bg-[#111115] shadow-md will-change-transform"
                 style={{
                   width: lay.w,
                   height: lay.h,
@@ -336,18 +336,18 @@ export const ClosingBoothSphereBackdrop: React.FC<ClosingBoothSphereBackdropProp
         </div>
       </div>
 
-      {/* Readability radial & vertical scrim so the Persian contact copy & form remain super legible */}
+      {/* Readability radial & vertical scrim adapted for the global WHITE theme so the turning booth sphere frames the contact section cleanly */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(7,7,9,0.78)_0%,rgba(7,7,9,0.58)_55%,rgba(7,7,9,0.86)_100%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.88)_0%,rgba(255,255,255,0.58)_55%,rgba(255,255,255,0.82)_100%)]"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-[#070709] to-transparent"
+        className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-white to-transparent"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#070709] to-transparent"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-white to-transparent"
       />
 
       {/* Optional Lightbox when user clicks an exposed booth tile in the sphere */}
@@ -362,17 +362,17 @@ export const ClosingBoothSphereBackdrop: React.FC<ClosingBoothSphereBackdropProp
           <img
             src={focusedTile.src}
             alt={focusedTile.title || ""}
-            className="max-h-[75vh] w-[min(760px,90vw)] rounded-2xl border border-[#ffc808]/40 object-contain shadow-2xl"
+            className="max-h-[75vh] w-[min(760px,90vw)] rounded-2xl border-2 border-[#0b0b0e] object-contain shadow-2xl"
           />
           {(focusedTile.title || focusedTile.tag) && (
-            <div className="text-center">
+            <div className="text-center rounded-2xl bg-[#0b0b0e] px-4 py-2">
               {focusedTile.title && (
                 <div className="text-sm sm:text-base font-extrabold text-white">
                   {focusedTile.title}
                 </div>
               )}
               {focusedTile.tag && (
-                <div className="mt-1 text-xs font-medium text-[#ffc808]">
+                <div className="mt-1 text-xs font-bold text-[#ffc808]">
                   {focusedTile.tag}
                 </div>
               )}

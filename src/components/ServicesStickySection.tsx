@@ -70,11 +70,14 @@ export const ServicesStickySection: React.FC = () => {
   return (
     <StickyServicesStack
       id="services"
-      theme="dark"
+      theme="light"
       sectionEyebrow="خدمات تخصصی ما"
       sectionTitle={
         <>
-          خدمات غرفه‌سازی <span className="text-[#ffc808]">تمی اکسپو</span>
+          خدمات غرفه‌سازی{' '}
+          <span className="inline-block bg-[#0b0b0e] text-[#ffc808] px-3 py-0.5 rounded-xl">
+            تمی اکسپو
+          </span>
         </>
       }
       sectionIntro="از ایده‌پردازی و طراحی سه‌بعدی تا تولید مستقیم در کارگاه اختصاصی و پشتیبانی کامل در سالن نمایشگاه."

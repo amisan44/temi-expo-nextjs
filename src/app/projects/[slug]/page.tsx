@@ -80,7 +80,7 @@ export default async function SingleProjectPage({ params }: ProjectPageProps) {
   };
 
   return (
-    <div dir="rtl" className="min-h-screen bg-[#070709] bg-dark-grid text-white relative">
+    <div dir="rtl" className="min-h-screen bg-white bg-dark-grid text-zinc-950 relative">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(projectJsonLd) }}
@@ -92,21 +92,23 @@ export default async function SingleProjectPage({ params }: ProjectPageProps) {
         <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
           {/* مسیر ناوبری (Breadcrumb) */}
           <div className="flex flex-wrap items-center justify-between gap-4 mb-8">
-            <div className="flex flex-wrap items-center gap-2 text-xs text-zinc-400">
-              <Link href="/" className="hover:text-[#ffc808]">
+            <div className="flex flex-wrap items-center gap-2 text-xs text-zinc-600">
+              <Link href="/" className="hover:text-zinc-950 font-semibold">
                 صفحه اصلی
               </Link>
               <span>/</span>
-              <Link href="/projects" className="hover:text-[#ffc808]">
+              <Link href="/projects" className="hover:text-zinc-950 font-semibold">
                 نمونه پروژه‌ها
               </Link>
               <span>/</span>
-              <span className="text-[#ffc808] font-bold">{project.title}</span>
+              <span className="px-2.5 py-0.5 rounded-md bg-[#0b0b0e] text-[#ffc808] font-bold">
+                {project.title}
+              </span>
             </div>
 
             <Link
               href="/projects"
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl glass-pill-dark text-xs font-bold text-zinc-200 hover:text-[#ffc808]"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#0b0b0e] text-xs font-bold text-[#ffc808] hover:bg-zinc-800"
             >
               <ArrowRight className="w-3.5 h-3.5" />
               <span>مشاهده همه نمونه پروژه‌ها</span>
@@ -124,11 +126,13 @@ export default async function SingleProjectPage({ params }: ProjectPageProps) {
 
               {/* باکس توضیحات پروژه */}
               <div className="glass-box rounded-3xl p-6 sm:p-8 space-y-4">
-                <h2 className="text-lg sm:text-xl font-black text-white flex items-center gap-2">
-                  <Award className="w-5 h-5 text-[#ffc808]" />
+                <h2 className="text-lg sm:text-xl font-black text-zinc-950 flex items-center gap-2.5">
+                  <span className="w-8 h-8 rounded-xl bg-[#0b0b0e] text-[#ffc808] flex items-center justify-center">
+                    <Award className="w-4 h-4" />
+                  </span>
                   <span>توضیحات طراحی و جزئیات اجرایی غرفه</span>
                 </h2>
-                <p className="text-sm sm:text-[15.5px] text-zinc-300 font-light leading-8">
+                <p className="text-sm sm:text-[15.5px] text-zinc-700 font-light leading-8">
                   {project.description}
                 </p>
               </div>
@@ -138,69 +142,79 @@ export default async function SingleProjectPage({ params }: ProjectPageProps) {
             <div className="lg:col-span-5 space-y-6">
               <div className="glass-box-gold rounded-3xl p-6 sm:p-8 space-y-6">
                 <div>
-                  <span className="inline-flex items-center gap-1.5 text-xs font-extrabold px-3 py-1 rounded-full bg-[#ffc808]/20 text-[#ffc808] border border-[#ffc808]/40 mb-3">
+                  <span className="inline-flex items-center gap-1.5 text-xs font-extrabold px-3 py-1 rounded-full bg-[#0b0b0e] text-[#ffc808] mb-3">
                     <Layers className="w-3.5 h-3.5" />
                     {project.boothType}
                   </span>
-                  <h1 className="text-xl sm:text-3xl font-black text-white leading-snug">
+                  <h1 className="text-xl sm:text-3xl font-black text-zinc-950 leading-snug">
                     {project.title}
                   </h1>
                 </div>
 
                 {/* مشخصات دقیق پروژه طبق فیلدهای درخواستی ادمین */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  <div className="p-3.5 rounded-2xl bg-black/50 border border-white/10">
-                    <div className="text-[11px] text-zinc-400 flex items-center gap-1.5">
-                      <Building2 className="w-3.5 h-3.5 text-[#ffc808]" />
+                  <div className="p-3.5 rounded-2xl bg-zinc-50 border border-zinc-200">
+                    <div className="text-[11px] text-zinc-600 flex items-center gap-1.5">
+                      <span className="w-5 h-5 rounded-md bg-[#0b0b0e] text-[#ffc808] flex items-center justify-center">
+                        <Building2 className="w-3 h-3" />
+                      </span>
                       <span>برند کارفرما</span>
                     </div>
-                    <div className="text-xs sm:text-sm font-black text-white mt-1.5">
+                    <div className="text-xs sm:text-sm font-black text-zinc-950 mt-1.5">
                       {project.clientBrand}
                     </div>
                   </div>
 
-                  <div className="p-3.5 rounded-2xl bg-black/50 border border-white/10">
-                    <div className="text-[11px] text-zinc-400 flex items-center gap-1.5">
-                      <Layers className="w-3.5 h-3.5 text-[#ffc808]" />
+                  <div className="p-3.5 rounded-2xl bg-zinc-50 border border-zinc-200">
+                    <div className="text-[11px] text-zinc-600 flex items-center gap-1.5">
+                      <span className="w-5 h-5 rounded-md bg-[#0b0b0e] text-[#ffc808] flex items-center justify-center">
+                        <Layers className="w-3 h-3" />
+                      </span>
                       <span>نوع غرفه</span>
                     </div>
-                    <div className="text-xs sm:text-sm font-black text-white mt-1.5">
+                    <div className="text-xs sm:text-sm font-black text-zinc-950 mt-1.5">
                       {project.boothType}
                     </div>
                   </div>
 
-                  <div className="sm:col-span-2 p-3.5 rounded-2xl bg-black/50 border border-white/10">
-                    <div className="text-[11px] text-zinc-400 flex items-center gap-1.5">
-                      <Award className="w-3.5 h-3.5 text-[#ffc808]" />
+                  <div className="sm:col-span-2 p-3.5 rounded-2xl bg-zinc-50 border border-zinc-200">
+                    <div className="text-[11px] text-zinc-600 flex items-center gap-1.5">
+                      <span className="w-5 h-5 rounded-md bg-[#0b0b0e] text-[#ffc808] flex items-center justify-center">
+                        <Award className="w-3 h-3" />
+                      </span>
                       <span>نام نمایشگاه</span>
                     </div>
-                    <div className="text-xs sm:text-sm font-black text-white mt-1.5">
+                    <div className="text-xs sm:text-sm font-black text-zinc-950 mt-1.5">
                       {project.exhibitionName}
                     </div>
                   </div>
 
-                  <div className="p-3.5 rounded-2xl bg-black/50 border border-white/10">
-                    <div className="text-[11px] text-zinc-400 flex items-center gap-1.5">
-                      <Globe className="w-3.5 h-3.5 text-[#ffc808]" />
+                  <div className="p-3.5 rounded-2xl bg-zinc-50 border border-zinc-200">
+                    <div className="text-[11px] text-zinc-600 flex items-center gap-1.5">
+                      <span className="w-5 h-5 rounded-md bg-[#0b0b0e] text-[#ffc808] flex items-center justify-center">
+                        <Globe className="w-3 h-3" />
+                      </span>
                       <span>موقعیت برگزاری</span>
                     </div>
-                    <div className="text-xs sm:text-sm font-black text-white mt-1.5">
+                    <div className="text-xs sm:text-sm font-black text-zinc-950 mt-1.5">
                       {scopeLabel}
                     </div>
                   </div>
 
-                  <div className="p-3.5 rounded-2xl bg-black/50 border border-white/10">
-                    <div className="text-[11px] text-zinc-400 flex items-center gap-1.5">
-                      <MapPin className="w-3.5 h-3.5 text-[#ffc808]" />
+                  <div className="p-3.5 rounded-2xl bg-zinc-50 border border-zinc-200">
+                    <div className="text-[11px] text-zinc-600 flex items-center gap-1.5">
+                      <span className="w-5 h-5 rounded-md bg-[#0b0b0e] text-[#ffc808] flex items-center justify-center">
+                        <MapPin className="w-3 h-3" />
+                      </span>
                       <span>شهر</span>
                     </div>
-                    <div className="text-xs sm:text-sm font-black text-white mt-1.5">
+                    <div className="text-xs sm:text-sm font-black text-zinc-950 mt-1.5">
                       {project.city}
                     </div>
                   </div>
 
-                  <div className="sm:col-span-2 p-3.5 rounded-2xl bg-black/50 border border-[#ffc808]/30 flex items-center justify-between">
-                    <div className="text-xs text-zinc-300 flex items-center gap-1.5">
+                  <div className="sm:col-span-2 p-3.5 rounded-2xl bg-[#0b0b0e] text-white flex items-center justify-between">
+                    <div className="text-xs text-zinc-200 flex items-center gap-1.5">
                       <Maximize2 className="w-4 h-4 text-[#ffc808]" />
                       <span>متراژ غرفه اجراشده</span>
                     </div>
@@ -212,17 +226,19 @@ export default async function SingleProjectPage({ params }: ProjectPageProps) {
 
                 {/* خدمات انجام‌شده */}
                 {project.servicesProvided.length > 0 && (
-                  <div className="pt-2 border-t border-white/10">
-                    <div className="text-xs font-extrabold text-[#ffc808] mb-3">
+                  <div className="pt-2 border-t border-zinc-200">
+                    <div className="inline-block px-2.5 py-0.5 rounded-md bg-[#0b0b0e] text-xs font-extrabold text-[#ffc808] mb-3">
                       خدمات انجام‌شده در این پروژه:
                     </div>
                     <div className="space-y-2">
                       {project.servicesProvided.map((srv, idx) => (
                         <div
                           key={`${srv}-${idx}`}
-                          className="flex items-center gap-2 text-xs sm:text-sm text-zinc-200"
+                          className="flex items-center gap-2 text-xs sm:text-sm text-zinc-800"
                         >
-                          <CheckCircle2 className="w-4 h-4 text-[#ffc808] shrink-0" />
+                          <span className="w-5 h-5 rounded-md bg-[#0b0b0e] text-[#ffc808] flex items-center justify-center shrink-0">
+                            <CheckCircle2 className="w-3.5 h-3.5" />
+                          </span>
                           <span>{srv}</span>
                         </div>
                       ))}
@@ -230,18 +246,20 @@ export default async function SingleProjectPage({ params }: ProjectPageProps) {
                   </div>
                 )}
 
-                <div className="pt-3 border-t border-white/10 grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div className="pt-3 border-t border-zinc-200 grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <a
                     href="#contact"
-                    className="py-3.5 px-4 rounded-2xl bg-[#ffc808] hover:bg-[#ffd235] text-[#0b0b0e] font-black text-xs sm:text-sm text-center shadow-gold transition-all"
+                    className="py-3.5 px-4 rounded-2xl bg-[#0b0b0e] hover:bg-zinc-800 text-[#ffc808] font-black text-xs sm:text-sm text-center shadow-lg transition-all"
                   >
                     استعلام هزینه غرفه مشابه
                   </a>
                   <a
                     href={`tel:${settings.salesPhone1}`}
-                    className="py-3.5 px-4 rounded-2xl glass-pill-dark text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 hover:border-[#ffc808]/50 transition-all"
+                    className="py-3.5 px-4 rounded-2xl bg-zinc-100 border border-zinc-300 hover:border-zinc-950 text-zinc-950 font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all"
                   >
-                    <PhoneCall className="w-4 h-4 text-[#ffc808]" />
+                    <span className="w-5 h-5 rounded-full bg-[#0b0b0e] text-[#ffc808] flex items-center justify-center">
+                      <PhoneCall className="w-3 h-3" />
+                    </span>
                     <span>تماس با واحد فروش</span>
                   </a>
                 </div>
@@ -251,8 +269,8 @@ export default async function SingleProjectPage({ params }: ProjectPageProps) {
 
           {/* سایر نمونه پروژه‌های پیشنهادی */}
           {relatedProjects.length > 0 && (
-            <div className="mt-20 pt-12 border-t border-white/10">
-              <h2 className="text-xl sm:text-2xl font-black text-white mb-6">
+            <div className="mt-20 pt-12 border-t border-zinc-200">
+              <h2 className="text-xl sm:text-2xl font-black text-zinc-950 mb-6">
                 سایر نمونه پروژه‌های غرفه‌سازی {settings.brandName}
               </h2>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -262,7 +280,7 @@ export default async function SingleProjectPage({ params }: ProjectPageProps) {
                     href={`/projects/${rel.slug}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group glass-box rounded-3xl p-3.5 hover:border-[#ffc808]/50 transition-all"
+                    className="group glass-box rounded-3xl p-3.5 border border-zinc-200 hover:border-zinc-950 transition-all"
                   >
                     <div className="aspect-video rounded-2xl overflow-hidden bg-[#121218]">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -273,13 +291,13 @@ export default async function SingleProjectPage({ params }: ProjectPageProps) {
                       />
                     </div>
                     <div className="p-3 text-right">
-                      <div className="text-[11px] font-bold text-[#ffc808]">
+                      <div className="inline-block px-2 py-0.5 rounded bg-[#0b0b0e] text-[11px] font-bold text-[#ffc808]">
                         {rel.exhibitionName}
                       </div>
-                      <h3 className="text-sm font-black text-white mt-1 group-hover:text-[#ffc808] transition-colors">
+                      <h3 className="text-sm font-black text-zinc-950 mt-2 group-hover:text-zinc-700 transition-colors">
                         {rel.title}
                       </h3>
-                      <div className="text-xs text-zinc-400 mt-1.5">
+                      <div className="text-xs text-zinc-600 mt-1.5">
                         {rel.clientBrand} · {rel.city} ({rel.boothArea})
                       </div>
                     </div>
@@ -290,7 +308,7 @@ export default async function SingleProjectPage({ params }: ProjectPageProps) {
           )}
         </section>
 
-        <FaqAndFinalContactSection settings={settings} />
+        <FaqAndFinalContactSection settings={settings} projects={allProjects} />
       </main>
     </div>
   );

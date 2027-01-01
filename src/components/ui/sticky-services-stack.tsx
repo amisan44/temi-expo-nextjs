@@ -62,85 +62,46 @@ export interface StickyServicesStackProps
 }
 
 export const CARD_PALETTES: CardColorPalette[] = [
-  // 1. Temi Solar Gold & Obsidian (#ffc808 + #070709)
+  // 1. Clean White Architectural Surface + Black/Gold Badge
   {
-    lightSurface: "bg-[#FCF9F2] text-zinc-950 border-black/10",
+    lightSurface: "bg-white text-zinc-950 border-zinc-200",
     darkSurface: "bg-[#0B0A08] text-zinc-50 border-[#ffc808]/25",
     lightGradient:
-      "radial-gradient(80% 90% at 14% 14%, rgba(255, 200, 8, 0.45) 0%, rgba(254, 240, 138, 0.25) 50%, transparent 100%)",
+      "radial-gradient(80% 90% at 14% 14%, rgba(15, 23, 42, 0.04) 0%, rgba(244, 244, 246, 0.5) 55%, transparent 100%)",
     darkGradient:
       "radial-gradient(75% 85% at 15% 15%, rgba(255, 200, 8, 0.20) 0%, rgba(64, 64, 65, 0.16) 52%, transparent 100%)",
-    spotlightColor: "rgba(255, 200, 8, 0.16)",
+    spotlightColor: "rgba(15, 23, 42, 0.055)",
     accentDot: "bg-[#ffc808]",
-    badgeClasses:
-      "border-[#ffc808]/35 bg-[#ffc808]/12 text-[#ffc808]",
-    numberGlow: "text-[#ffc808]/90 drop-shadow-[0_0_28px_rgba(255,200,8,0.18)]",
+    badgeClasses: "border-[#0b0b0e] bg-[#0b0b0e] text-[#ffc808]",
+    numberGlow: "text-zinc-950",
   },
-  // 2. Architectural Cyan & Smoked Charcoal
+  // 2. Crisp Slate-White Surface + Black/Gold Badge
   {
-    lightSurface: "bg-[#F2FAFD] text-zinc-950 border-black/10",
+    lightSurface: "bg-[#FAFAFC] text-zinc-950 border-zinc-200",
     darkSurface: "bg-[#080B0F] text-zinc-50 border-cyan-400/20",
     lightGradient:
-      "radial-gradient(80% 90% at 15% 15%, rgba(103, 232, 249, 0.55) 0%, rgba(186, 230, 253, 0.3) 50%, transparent 100%)",
+      "radial-gradient(80% 90% at 15% 15%, rgba(14, 165, 233, 0.07) 0%, rgba(241, 245, 249, 0.45) 55%, transparent 100%)",
     darkGradient:
       "radial-gradient(75% 85% at 15% 15%, rgba(34, 211, 238, 0.17) 0%, rgba(255, 200, 8, 0.07) 55%, transparent 100%)",
-    spotlightColor: "rgba(34, 211, 238, 0.14)",
-    accentDot: "bg-cyan-400",
-    badgeClasses:
-      "border-cyan-400/30 bg-cyan-400/10 text-cyan-300",
-    numberGlow: "text-cyan-100/90 drop-shadow-[0_0_28px_rgba(34,211,238,0.16)]",
+    spotlightColor: "rgba(14, 165, 233, 0.08)",
+    accentDot: "bg-[#ffc808]",
+    badgeClasses: "border-[#0b0b0e] bg-[#0b0b0e] text-[#ffc808]",
+    numberGlow: "text-zinc-950",
   },
-  // 3. Emerald Mint & Deep Obsidian
+  // 3. Soft Mint-White Surface + Black/Gold Badge
   {
-    lightSurface: "bg-[#F3FAF8] text-zinc-950 border-black/10",
+    lightSurface: "bg-[#F9FCFB] text-zinc-950 border-zinc-200",
     darkSurface: "bg-[#080D0B] text-zinc-50 border-emerald-400/20",
     lightGradient:
-      "radial-gradient(80% 90% at 15% 15%, rgba(110, 231, 183, 0.55) 0%, rgba(165, 243, 252, 0.3) 50%, transparent 100%)",
+      "radial-gradient(80% 90% at 15% 15%, rgba(16, 185, 129, 0.07) 0%, rgba(240, 253, 250, 0.45) 55%, transparent 100%)",
     darkGradient:
       "radial-gradient(75% 85% at 15% 15%, rgba(16, 185, 129, 0.18) 0%, rgba(255, 200, 8, 0.08) 55%, transparent 100%)",
-    spotlightColor: "rgba(16, 185, 129, 0.14)",
-    accentDot: "bg-emerald-400",
-    badgeClasses:
-      "border-emerald-400/30 bg-emerald-400/10 text-emerald-300",
-    numberGlow: "text-emerald-100/90 drop-shadow-[0_0_28px_rgba(16,185,129,0.16)]",
+    spotlightColor: "rgba(16, 185, 129, 0.08)",
+    accentDot: "bg-[#ffc808]",
+    badgeClasses: "border-[#0b0b0e] bg-[#0b0b0e] text-[#ffc808]",
+    numberGlow: "text-zinc-950",
   },
 ];
-
-function NoiseTextureOverlay({
-  isDarkForced,
-  isLightForced,
-}: {
-  isDarkForced: boolean;
-  isLightForced: boolean;
-}) {
-  const filterId = useId();
-  return (
-    <div
-      aria-hidden="true"
-      className={cn(
-        "pointer-events-none absolute inset-0 z-[2] overflow-hidden mix-blend-overlay",
-        isDarkForced
-          ? "opacity-[0.22]"
-          : isLightForced
-            ? "opacity-[0.28]"
-            : "opacity-[0.28] dark:opacity-[0.22]"
-      )}
-    >
-      <svg className="h-full w-full">
-        <filter id={filterId}>
-          <feTurbulence
-            type="fractalNoise"
-            baseFrequency="0.85"
-            numOctaves="3"
-            stitchTiles="stitch"
-          />
-          <feColorMatrix type="saturate" values="0" />
-        </filter>
-        <rect width="100%" height="100%" filter={`url(#${filterId})`} />
-      </svg>
-    </div>
-  );
-}
 
 const EDITORIAL_EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
@@ -152,7 +113,6 @@ interface StickyServiceCardProps {
   animatePreviews: boolean;
   prefersReducedMotion: boolean;
   isDarkForced: boolean;
-  isLightForced: boolean;
 }
 
 function StickyServiceCard({
@@ -163,7 +123,6 @@ function StickyServiceCard({
   animatePreviews,
   prefersReducedMotion,
   isDarkForced,
-  isLightForced,
 }: StickyServiceCardProps) {
   const cardRef = useRef<HTMLLIElement>(null);
   const headingId = useId();
@@ -171,7 +130,6 @@ function StickyServiceCard({
 
   const palette = item.palette ?? CARD_PALETTES[index % CARD_PALETTES.length];
 
-  // Mouse-tracking spotlight motion values
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
 
@@ -221,18 +179,13 @@ function StickyServiceCard({
     prefersReducedMotion ? [0, 0] : [0, -24]
   );
 
-  const surfaceClasses = isDarkForced
-    ? palette.darkSurface
-    : isLightForced
-      ? palette.lightSurface
-      : palette.darkSurface;
+  const surfaceClasses = isDarkForced ? palette.darkSurface : palette.lightSurface;
 
   const dimOverlayClasses = isDarkForced
     ? "bg-[#050507]/70 backdrop-blur-[2px]"
-    : "bg-zinc-900/14 backdrop-blur-[1px]";
+    : "bg-zinc-900/12 backdrop-blur-[1px]";
 
-  // Slight offset below fixed navbar so sticky cards stack visibly with layered top edges
-  const stickyTopOffset = 76 + index * 14;
+  const stickyTopOffset = 78 + index * 14;
 
   return (
     <li
@@ -252,15 +205,15 @@ function StickyServiceCard({
           transformOrigin: "top center",
         }}
         className={cn(
-          "group relative mx-auto w-full max-w-7xl overflow-hidden rounded-[28px] sm:rounded-[34px] border backdrop-blur-2xl will-change-transform",
-          index > 0 && "shadow-[0_-22px_60px_rgba(0,0,0,0.82)]",
+          "group relative mx-auto w-full max-w-7xl overflow-hidden rounded-[28px] sm:rounded-[34px] border shadow-[0_24px_60px_-20px_rgba(15,23,42,0.14)] will-change-transform",
+          index > 0 && "shadow-[0_-16px_44px_rgba(15,23,42,0.12)]",
           surfaceClasses
         )}
       >
-        {/* Top-edge subtle glass highlight line */}
+        {/* Top-edge dark accent line */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 z-20 h-px bg-gradient-to-r from-transparent via-[#ffc808]/45 to-transparent opacity-80"
+          className="pointer-events-none absolute inset-x-0 top-0 z-20 h-[2px] bg-gradient-to-r from-transparent via-[#0b0b0e]/35 to-transparent"
         />
 
         {/* Card mesh radial gradient */}
@@ -268,9 +221,7 @@ function StickyServiceCard({
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 z-[1]"
           style={{
-            background: isLightForced
-              ? palette.lightGradient
-              : palette.darkGradient,
+            background: isDarkForced ? palette.darkGradient : palette.lightGradient,
           }}
         />
 
@@ -283,25 +234,16 @@ function StickyServiceCard({
           />
         )}
 
-        {/* Premium noise texture layer */}
-        <NoiseTextureOverlay
-          isDarkForced={isDarkForced}
-          isLightForced={isLightForced}
-        />
-
         {/* Scroll stack dimming overlay */}
         <motion.div
           aria-hidden="true"
           style={{ opacity: overlayOpacity }}
-          className={cn(
-            "pointer-events-none absolute inset-0 z-20",
-            dimOverlayClasses
-          )}
+          className={cn("pointer-events-none absolute inset-0 z-20", dimOverlayClasses)}
         />
 
         {/* Main RTL Content Grid */}
         <div className="relative z-10 grid w-full grid-cols-1 gap-y-7 p-6 sm:p-10 lg:grid-cols-12 lg:items-center lg:gap-x-8 lg:p-12">
-          {/* Column 1 (Right in RTL): Large Editorial Number + Category Pill */}
+          {/* Column 1 (Right in RTL): Large Editorial Number + Black/Gold Category Pill */}
           <div className="flex flex-row items-center justify-between gap-4 lg:col-span-3 lg:flex-col lg:items-start lg:justify-start">
             <div className="overflow-hidden">
               <motion.span
@@ -334,7 +276,7 @@ function StickyServiceCard({
                 ease: EDITORIAL_EASE,
               }}
               className={cn(
-                "inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs font-extrabold backdrop-blur-md sm:text-[13px]",
+                "inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs font-extrabold shadow-sm sm:text-[13px]",
                 palette.badgeClasses
               )}
             >
@@ -372,7 +314,7 @@ function StickyServiceCard({
                   delay: 0.08,
                   ease: EDITORIAL_EASE,
                 }}
-                className="text-xl sm:text-2xl lg:text-3xl font-black text-white leading-[1.35]"
+                className="text-xl sm:text-2xl lg:text-3xl font-black text-zinc-950 leading-[1.35]"
               >
                 {item.headline}
               </motion.h3>
@@ -387,7 +329,7 @@ function StickyServiceCard({
                 delay: 0.14,
                 ease: EDITORIAL_EASE,
               }}
-              className="mt-4 text-sm sm:text-[15.5px] leading-8 font-light text-zinc-300"
+              className="mt-4 text-sm sm:text-[15.5px] leading-8 font-light text-zinc-700"
             >
               {item.description}
             </motion.p>
@@ -407,7 +349,7 @@ function StickyServiceCard({
                 {item.highlights.map((tag) => (
                   <span
                     key={tag}
-                    className="rounded-xl border border-white/10 bg-white/[0.04] px-3 py-1.5 text-xs font-semibold text-zinc-200"
+                    className="rounded-xl border border-zinc-200 bg-zinc-100 px-3 py-1.5 text-xs font-bold text-zinc-800"
                   >
                     {tag}
                   </span>
@@ -460,7 +402,7 @@ export const StickyServicesStack = React.forwardRef<
       onCtaClick,
       items = [],
       cardCount,
-      theme = "dark",
+      theme = "light",
       enableStackDimming = true,
       animatePreviews = true,
       className,
@@ -473,7 +415,6 @@ export const StickyServicesStack = React.forwardRef<
     const containerRef = useRef<HTMLElement>(null);
 
     const isDarkForced = theme === "dark";
-    const isLightForced = theme === "light";
 
     const { scrollYProgress } = useScroll({
       target: containerRef,
@@ -503,41 +444,37 @@ export const StickyServicesStack = React.forwardRef<
         }}
         aria-labelledby={sectionTitleId}
         className={cn(
-          "relative w-full bg-[#070709] bg-dark-dots border-t border-white/[0.07] py-16 sm:py-24 antialiased",
+          "relative w-full bg-white bg-dark-dots border-t border-zinc-200/80 py-16 sm:py-24 antialiased",
           className
         )}
         {...rest}
       >
-        {/* Top sticky scroll progress bar */}
+        {/* Top sticky scroll progress bar (Black with gold accent) */}
         {!prefersReducedMotion && (
           <motion.div
             aria-hidden="true"
             style={{ scaleX }}
-            className="sticky top-0 z-40 h-[2px] w-full origin-right bg-gradient-to-l from-[#ffc808] via-amber-300 to-cyan-400 opacity-85"
+            className="sticky top-0 z-40 h-[3px] w-full origin-right bg-[#0b0b0e]"
           />
         )}
 
         {/* Editorial Section Header */}
         <header className="mx-auto grid w-full max-w-7xl grid-cols-1 gap-y-5 px-4 pb-12 sm:px-6 sm:pb-16 lg:grid-cols-12 lg:items-end lg:gap-x-8 lg:px-8">
           <div className="lg:col-span-6 text-right">
-            <span className="inline-flex items-center gap-2 text-xs font-extrabold px-3.5 py-1.5 rounded-full glass-pill-dark text-[#ffc808] mb-3.5">
+            <span className="inline-flex items-center gap-2 text-xs font-extrabold px-3.5 py-1.5 rounded-full bg-[#0b0b0e] text-[#ffc808] mb-3.5 shadow-sm">
               <span className="h-1.5 w-1.5 rounded-full bg-[#ffc808]" />
               {sectionEyebrow}
             </span>
             <h2
               id={sectionTitleId}
-              className="text-2xl sm:text-4xl font-black text-white leading-tight"
+              className="text-2xl sm:text-4xl font-black text-zinc-950 leading-tight"
             >
-              {sectionTitle ?? (
-                <>
-                  خدمات غرفه‌سازی <span className="text-[#ffc808]">تمی اکسپو</span>
-                </>
-              )}
+              {sectionTitle}
             </h2>
           </div>
 
           <div className="lg:col-span-4 text-right">
-            <p className="text-xs sm:text-sm leading-7 font-light text-zinc-400">
+            <p className="text-xs sm:text-sm leading-7 font-light text-zinc-600">
               {sectionIntro}
             </p>
           </div>
@@ -548,7 +485,7 @@ export const StickyServicesStack = React.forwardRef<
                 whileHover={prefersReducedMotion ? undefined : { x: -3 }}
                 href={ctaHref}
                 onClick={onCtaClick}
-                className="inline-flex items-center gap-2 rounded-xl border border-[#ffc808]/40 bg-[#ffc808]/10 px-4 py-2.5 text-xs sm:text-[13px] font-extrabold text-[#ffc808] hover:bg-[#ffc808] hover:text-[#0b0b0e] transition-all"
+                className="inline-flex items-center gap-2 rounded-xl bg-[#0b0b0e] px-4 py-2.5 text-xs sm:text-[13px] font-extrabold text-[#ffc808] hover:bg-zinc-800 shadow-md transition-all"
               >
                 <span>{ctaLabel}</span>
                 <span aria-hidden="true">↖</span>
@@ -568,7 +505,6 @@ export const StickyServicesStack = React.forwardRef<
               animatePreviews={animatePreviews}
               prefersReducedMotion={prefersReducedMotion}
               isDarkForced={isDarkForced}
-              isLightForced={isLightForced}
             />
           ))}
         </ol>
