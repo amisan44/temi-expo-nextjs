@@ -9,7 +9,7 @@ import { motion } from 'framer-motion';
 export const AutoCadServiceSvg: React.FC = () => (
   <svg
     viewBox="0 0 360 195"
-    className="w-full h-44 rounded-2xl bg-[#0a0c12] border border-white/10"
+    className="w-full h-auto aspect-[360/195] max-h-[260px] lg:max-h-[280px] rounded-2xl bg-[#0a0c12] border border-white/10"
     role="img"
     aria-label="محیط طراحی مهندسی اتوکد غرفه نمایشگاهی تمی اکسپو با کراس‌هیر، لایه‌ها و خط فرمان"
   >
@@ -295,7 +295,7 @@ export const Rotating3dBoothServiceSvg: React.FC = () => {
   return (
     <svg
       viewBox="0 0 360 195"
-      className="w-full h-44 rounded-2xl bg-[#0a0b10] border border-white/10"
+      className="w-full h-auto aspect-[360/195] max-h-[260px] lg:max-h-[280px] rounded-2xl bg-[#0a0b10] border border-white/10"
       role="img"
       aria-label="مدل سه‌بعدی غرفه نمایشگاهی کامل در حال چرخش ۳۶۰ درجه"
     >
@@ -352,7 +352,7 @@ export const Rotating3dBoothServiceSvg: React.FC = () => {
 export const LiveHallSupportServiceSvg: React.FC = () => (
   <svg
     viewBox="0 0 360 195"
-    className="w-full h-44 rounded-2xl bg-[#0a0b10] border border-white/10"
+    className="w-full h-auto aspect-[360/195] max-h-[260px] lg:max-h-[280px] rounded-2xl bg-[#0a0b10] border border-white/10"
     role="img"
     aria-label="غرفه فعال در سالن نمایشگاه همراه با نظارت کیفی و پشتیبانی فنی در طول برگزاری رویداد"
   >
@@ -447,7 +447,7 @@ export const LiveHallSupportServiceSvg: React.FC = () => (
 export const AboutTemiBlueprintSvg: React.FC = () => (
   <svg
     viewBox="0 0 540 380"
-    className="w-full h-auto rounded-3xl bg-[#0b0b0f]/95 border border-white/10 p-2"
+    className="w-full h-auto rounded-2xl bg-[#0b0b0f]/95 border border-white/10 p-2"
     role="img"
     aria-label="دیاگرام مهندسی یکپارچه تمی اکسپو شامل تیم طراحی و مهندسی، کارگاه ساخت اختصاصی، گرید نمایشگاه بین‌المللی تهران و اجرای مستقیم"
   >

@@ -368,12 +368,12 @@ const ProcessScrollRingSection: React.FC = () => {
         className={
           prefersReducedMotion
             ? "w-full px-4 sm:px-6 lg:px-10 xl:px-14"
-            : "sticky top-0 flex min-h-screen w-full flex-col justify-center overflow-hidden py-14 sm:py-20"
+            : "sticky top-0 flex h-screen w-full flex-col justify-center overflow-hidden pt-16 sm:pt-20 pb-6"
         }
       >
         <div className="w-full px-4 sm:px-6 lg:px-10 xl:px-14 relative z-10">
           {/* عنوان و توضیح سکشن */}
-          <div className="max-w-4xl mx-auto text-center mb-7 sm:mb-12">
+          <div className="max-w-4xl mx-auto text-center mb-5 sm:mb-8">
             <span className="inline-flex items-center gap-2 text-xs font-extrabold px-3.5 py-1.5 rounded-2xl bg-[#0b0b0e] text-[#ffc808] mb-3 shadow-sm">
               نقشه راه شفاف همکاری · با اسکرول مراحل را دنبال کنید
             </span>
@@ -389,10 +389,10 @@ const ProcessScrollRingSection: React.FC = () => {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-10 items-center">
             {/* سمت راست تصویر: حلقه طومارپیچ */}
             <div className="lg:col-span-5 flex flex-col items-center justify-center">
-              <div className="relative w-[240px] h-[240px] sm:w-[350px] sm:h-[350px] rounded-2xl bg-[#0b0b0e] p-3 shadow-[0_28px_70px_-18px_rgba(11,11,14,0.42)] flex items-center justify-center select-none">
+              <div className="relative w-[210px] h-[210px] sm:w-[290px] sm:h-[290px] lg:w-[335px] lg:h-[335px] rounded-2xl bg-[#0b0b0e] p-3 shadow-[0_28px_70px_-18px_rgba(11,11,14,0.42)] flex items-center justify-center select-none">
                 <svg
                   viewBox="0 0 360 360"
                   className="w-full h-full overflow-visible"

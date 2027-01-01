@@ -35,7 +35,7 @@ export default async function AllProjectsPage() {
   ]);
 
   return (
-    <div dir="rtl" className="min-h-screen w-full bg-[#c5c5c5] bg-dark-grid text-zinc-950 relative overflow-x-clip">
+    <div dir="rtl" className="min-h-screen w-full bg-[#c5c5c5] bg-dark-grid text-zinc-950 relative">
       <Navbar settings={settings} menus={menus} />
 
       <main className="w-full pt-24 sm:pt-32">

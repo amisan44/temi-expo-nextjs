@@ -42,7 +42,7 @@ export const ProjectDetailGalleryClient: React.FC<ProjectDetailGalleryProps> = (
             setZoomOpen(true);
           }
         }}
-        className="group relative aspect-video w-full rounded-2xl overflow-hidden bg-[#0e0e14] border-2 border-[#0b0b0e]/30 cursor-zoom-in shadow-2xl"
+        className="group relative aspect-video max-h-[540px] w-full rounded-2xl overflow-hidden bg-[#0e0e14] border-2 border-[#0b0b0e]/30 cursor-zoom-in shadow-2xl"
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img

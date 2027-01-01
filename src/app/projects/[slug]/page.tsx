@@ -81,7 +81,7 @@ export default async function SingleProjectPage({ params }: ProjectPageProps) {
   };
 
   return (
-    <div dir="rtl" className="min-h-screen w-full bg-[#c5c5c5] bg-dark-grid text-zinc-950 relative overflow-x-clip">
+    <div dir="rtl" className="min-h-screen w-full bg-[#c5c5c5] bg-dark-grid text-zinc-950 relative">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(projectJsonLd) }}

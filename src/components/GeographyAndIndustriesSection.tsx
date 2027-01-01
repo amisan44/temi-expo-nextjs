@@ -377,7 +377,7 @@ export const GeographyAndIndustriesSection: React.FC<GeographyAndIndustriesProps
                   </span>
                 </div>
 
-                <div className="relative w-full aspect-[970/910] rounded-2xl bg-[#0b0b0f] border border-zinc-900 overflow-hidden p-2 sm:p-3">
+                <div className="relative w-full h-[350px] sm:h-[450px] lg:h-[520px] xl:h-[560px] rounded-2xl bg-[#0b0b0f] border border-zinc-900 overflow-hidden p-2 sm:p-3">
                   <svg
                     viewBox="20 0 970 960"
                     className="w-full h-full select-none"
@@ -604,7 +604,7 @@ export const GeographyAndIndustriesSection: React.FC<GeographyAndIndustriesProps
       <section
         id="international"
         aria-labelledby="international-heading"
-        className="relative w-full h-[94vh] min-h-[680px] sm:min-h-[760px] bg-[#c5c5c5] border-t border-zinc-400/50 overflow-hidden"
+        className="relative w-full h-[90vh] min-h-[660px] sm:min-h-[740px] max-h-[860px] bg-[#c5c5c5] border-t border-zinc-400/50 overflow-hidden"
       >
         <EdgeBlurMarqueeHero
           rowImages={internationalMarqueeRows}

@@ -89,7 +89,7 @@ export const ProjectsShowcase: React.FC<ProjectsShowcaseProps> = ({ projects }) 
             }
           }}
           title="برای بزرگ‌نمایی تصویر کلیک کنید"
-          className="relative aspect-video w-full rounded-2xl overflow-hidden bg-[#121217] cursor-zoom-in"
+          className="relative aspect-video max-h-[215px] xl:max-h-[245px] w-full rounded-2xl overflow-hidden bg-[#121217] cursor-zoom-in"
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
@@ -214,8 +214,8 @@ export const ProjectsShowcase: React.FC<ProjectsShowcaseProps> = ({ projects }) 
 
       {/* گالری سه‌بعدی اسکرولی فول‌واید برای دسکتاپ و تبلت */}
       <div className="hidden md:block w-full px-4 sm:px-6 lg:px-10 xl:px-14">
-        <ContainerScroll className="relative h-[270vh]">
-          <ContainerSticky className="h-svh flex items-center py-8">
+        <ContainerScroll className="relative h-[260vh]">
+          <ContainerSticky className="h-svh flex items-center pt-16 pb-6">
             <GalleryContainer>
               <GalleryCol yRange={["-8%", "4%"]} className="-mt-2">
                 {col1.map((proj, idx) => renderPortfolioCard(proj, `c1-${idx}`))}

@@ -27,7 +27,6 @@
     color: #0b0b0e;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    overflow-x: hidden;
   }
 
   body {
@@ -35,7 +34,6 @@
     color: #0b0b0e;
     font-weight: 300;
     font-feature-settings: "ss01";
-    overflow-x: hidden;
   }
 
   /* رعایت دقیق سلسله‌مراتب ضخامت فونت وزیر در کل صفحه */

@@ -185,12 +185,15 @@ function StickyServiceCard({
     ? "bg-[#050507]/70 backdrop-blur-[2px]"
     : "bg-zinc-900/12 backdrop-blur-[1px]";
 
-  const stickyTopOffset = 78 + index * 14;
+  const stickyTopOffset = 88 + index * 20;
 
   return (
     <li
       ref={cardRef}
-      className="sticky list-none px-3 sm:px-6 lg:px-10 xl:px-14 pb-6 sm:pb-8"
+      className={cn(
+        "sticky list-none px-3 sm:px-6 lg:px-10 xl:px-14",
+        isLast ? "pb-4" : "mb-14 sm:mb-20 lg:mb-28"
+      )}
       style={{
         top: `${stickyTopOffset}px`,
         zIndex: index + 1,
@@ -205,7 +208,7 @@ function StickyServiceCard({
           transformOrigin: "top center",
         }}
         className={cn(
-          "group relative w-full overflow-hidden rounded-2xl border shadow-[0_24px_60px_-20px_rgba(15,23,42,0.18)] will-change-transform",
+          "group relative flex min-h-[360px] sm:min-h-[400px] lg:min-h-[430px] w-full flex-col justify-center overflow-hidden rounded-2xl border shadow-[0_24px_60px_-20px_rgba(15,23,42,0.18)] will-change-transform",
           index > 0 && "shadow-[0_-16px_44px_rgba(15,23,42,0.14)]",
           surfaceClasses
         )}

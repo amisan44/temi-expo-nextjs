@@ -244,7 +244,7 @@ export const BoothHeroStage: React.FC = () => {
       <div
         ref={stageWrapRef}
         dir="rtl"
-        className={`relative w-full overflow-hidden rounded-[28px] glass-box-gold flex flex-col justify-between ${
+        className={`relative w-full overflow-hidden rounded-2xl glass-box-gold flex flex-col justify-between ${
           isFullscreen
             ? "h-[100dvh] rounded-none bg-[#070709]"
             : "h-[520px] sm:h-[580px] lg:h-[630px] bg-[#070709]"
