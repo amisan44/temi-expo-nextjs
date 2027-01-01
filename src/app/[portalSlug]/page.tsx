@@ -145,7 +145,7 @@ export default async function DynamicSlugPage({ params }: SlugPageProps) {
         <section className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
           <div className="glass-box-gold rounded-3xl p-7 sm:p-12 space-y-6">
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <span className="text-xs font-extrabold px-3.5 py-1.5 rounded-full bg-[#ffc808]/15 text-[#ffc808] border border-[#ffc808]/35">
+              <span className="text-xs font-extrabold px-3.5 py-1.5 rounded-2xl bg-[#ffc808]/15 text-[#ffc808] border border-[#ffc808]/35">
                 {pageSeo.pageLabel}
               </span>
               <Link

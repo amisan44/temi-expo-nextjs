@@ -42,7 +42,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="fa" dir="rtl" className="scroll-smooth">
-      <body className="bg-white text-zinc-950 antialiased selection:bg-[#0b0b0e] selection:text-[#ffc808] overflow-x-hidden">
+      <body className="bg-[#c5c5c5] text-zinc-950 antialiased selection:bg-[#0b0b0e] selection:text-[#ffc808] overflow-x-hidden">
         {children}
       </body>
     </html>

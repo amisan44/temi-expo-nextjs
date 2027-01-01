@@ -61,7 +61,7 @@ function Wheel({
         return (
           <motion.div
             key={`${src}-${i}`}
-            className="absolute -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-full border-2 border-[#0b0b0e] bg-white shadow-[0_14px_34px_rgba(15,23,42,0.28)]"
+            className="absolute -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-2xl border-2 border-[#0b0b0e] bg-[#e5e5e5] shadow-[0_14px_34px_rgba(15,23,42,0.28)]"
             style={{
               left: `${(Math.cos(angle) * radius).toFixed(2)}vmin`,
               top: `${(Math.sin(angle) * radius).toFixed(2)}vmin`,
@@ -130,12 +130,12 @@ export const AboutAndServicesSection: React.FC<AboutAndServicesSectionProps> = (
       id="about"
       ref={trackRef}
       aria-labelledby="about-heading"
-      className={`relative w-full bg-white border-t border-zinc-200 ${
+      className={`relative w-full bg-[#c5c5c5] border-t border-zinc-400/50 ${
         reduce ? "min-h-screen" : "h-[300vh]"
       }`}
     >
       <div className="sticky top-0 flex h-screen w-full items-center justify-center overflow-hidden">
-        {/* پس‌زمینه عکس غرفه راهبر با لایه روشن هماهنگ با سایت سفید */}
+        {/* پس‌زمینه عکس غرفه راهبر */}
         <motion.img
           src={backdropSrc}
           alt=""
@@ -145,14 +145,14 @@ export const AboutAndServicesSection: React.FC<AboutAndServicesSectionProps> = (
           style={{ scale: groundScale }}
         />
 
-        {/* لایه روشن ملایم روی عکس تا هم غرفه پس‌زمینه دیده شود و هم تم سفید حفظ شود */}
-        <div aria-hidden="true" className="absolute inset-0 z-[1] bg-white/55" />
+        {/* لایه خاکستری روشن هماهنگ با بک‌گراند #c5c5c5 */}
+        <div aria-hidden="true" className="absolute inset-0 z-[1] bg-[#c5c5c5]/60" />
         <div
           aria-hidden="true"
-          className="absolute inset-0 z-[2] bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.88)_0%,rgba(255,255,255,0.45)_55%,rgba(255,255,255,0.75)_100%)]"
+          className="absolute inset-0 z-[2] bg-[radial-gradient(ellipse_at_center,rgba(197,197,197,0.88)_0%,rgba(197,197,197,0.45)_55%,rgba(197,197,197,0.8)_100%)]"
         />
 
-        {/* دو چرخ دایره‌ای از تصاویر غرفه‌ها که با اسکرول بزرگ می‌شوند و خلاف جهت هم می‌چرخند */}
+        {/* دو چرخ از تصاویر غرفه‌ها با rounded-2xl که با اسکرول بزرگ می‌شوند و خلاف جهت هم می‌چرخند */}
         <Wheel
           images={outerRing}
           radius={OUTER_R}
@@ -172,28 +172,28 @@ export const AboutAndServicesSection: React.FC<AboutAndServicesSectionProps> = (
           counter={innerCounter}
         />
 
-        {/* محتوای متنی کاملاً وسط‌چین با فونت مشکی خوانا روی کارت شیشه‌ای سفید */}
+        {/* محتوای متنی کاملاً وسط‌چین و ریسپانسیو روی موبایل و دسکتاپ */}
         <motion.div
           style={{ scale: copyScale }}
-          className="relative z-10 mx-auto flex max-w-4xl flex-col items-center justify-center px-4 sm:px-8 text-center"
+          className="relative z-10 mx-auto flex w-full max-w-5xl flex-col items-center justify-center px-3 sm:px-8 text-center"
         >
-          <div className="w-full rounded-[32px] border border-zinc-200/90 bg-white/90 px-5 py-7 sm:px-10 sm:py-10 backdrop-blur-2xl shadow-[0_28px_80px_-20px_rgba(15,23,42,0.22)]">
-            <span className="inline-flex items-center gap-2 rounded-full bg-[#0b0b0e] px-4 py-1.5 text-xs sm:text-[13px] font-extrabold text-[#ffc808] shadow-sm">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#ffc808]" />
+          <div className="w-full glass-box rounded-2xl px-4 py-6 sm:px-10 sm:py-9 shadow-[0_28px_80px_-20px_rgba(11,11,14,0.28)]">
+            <span className="inline-flex items-center gap-2 rounded-2xl bg-[#0b0b0e] px-4 py-1.5 text-xs sm:text-[13px] font-extrabold text-[#ffc808] shadow-sm">
+              <span className="h-1.5 w-1.5 rounded-sm bg-[#ffc808]" />
               معرفی تمی اکسپو
             </span>
 
             <h2
               id="about-heading"
-              className="mt-4 text-2xl sm:text-4xl lg:text-[42px] font-black text-zinc-950 leading-[1.38] text-center"
+              className="mt-3.5 text-xl sm:text-4xl lg:text-[42px] font-black text-zinc-950 leading-[1.38] text-center"
             >
               تمی اکسپو؛ همراه شما در طراحی و اجرای{' '}
-              <span className="inline-block bg-[#0b0b0e] text-[#ffc808] px-3 py-0.5 rounded-xl">
+              <span className="inline-block bg-[#0b0b0e] text-[#ffc808] px-3 py-0.5 rounded-2xl">
                 غرفه‌های نمایشگاهی
               </span>
             </h2>
 
-            <div className="mt-5 space-y-3.5 text-xs sm:text-[15px] text-zinc-700 font-light leading-7 sm:leading-8 text-center">
+            <div className="mt-4 sm:mt-5 space-y-3 text-xs sm:text-[15px] text-zinc-900 font-light leading-7 sm:leading-8 text-center">
               <p className="!text-center [text-align-last:center]">
                 غرفه نمایشگاهی تنها یک فضای فیزیکی برای معرفی محصولات نیست؛ بلکه بخشی از{' '}
                 <strong className="text-zinc-950 font-bold">هویت بصری برند</strong> و فرصتی برای ایجاد
@@ -203,7 +203,7 @@ export const AboutAndServicesSection: React.FC<AboutAndServicesSectionProps> = (
 
               <p className="!text-center [text-align-last:center]">
                 <strong className="text-zinc-950 font-bold">تمی اکسپو</strong> با پشتوانه{' '}
-                <strong className="inline-block bg-[#0b0b0e] text-[#ffc808] px-2 py-0.5 rounded-lg font-extrabold text-xs sm:text-sm">
+                <strong className="inline-block bg-[#0b0b0e] text-[#ffc808] px-2 py-0.5 rounded-xl font-extrabold text-xs sm:text-sm">
                   ۱۵ سال تجربه
                 </strong>{' '}
                 در حوزه غرفه‌سازی و برخورداری از{' '}
@@ -213,29 +213,29 @@ export const AboutAndServicesSection: React.FC<AboutAndServicesSectionProps> = (
                 ، خدمات طراحی، ساخت و اجرای غرفه‌های نمایشگاهی را به‌صورت یکپارچه ارائه می‌دهد.
               </p>
 
-              <p className="hidden sm:block !text-center [text-align-last:center]">
+              <p className="hidden md:block !text-center [text-align-last:center]">
                 در تمی اکسپو، هر پروژه بر اساس نیازهای اختصاصی کارفرما شکل می‌گیرد؛ نوع فعالیت
                 کسب‌وکار، هویت برند، متراژ زمین، موقعیت غرفه در سالن، محصولات قابل ارائه، نحوه تعامل
                 با بازدیدکنندگان و بودجه اجرایی در تمام مراحل طراحی تا اجرا مدیریت می‌شوند.
               </p>
 
-              <p className="text-zinc-900 font-normal !text-center [text-align-last:center]">
+              <p className="hidden sm:block text-zinc-950 font-normal !text-center [text-align-last:center]">
                 تیم طراحی و مهندسی در کنار کارگاه ساخت و نیروهای اجرایی اختصاصی، تمام مراحل پروژه را
                 مدیریت می‌کند تا نتیجه نهایی با طرح تأییدشده و نیازهای کارفرما هماهنگ باشد.
               </p>
             </div>
 
-            <div className="mt-7 flex flex-wrap items-center justify-center gap-4">
+            <div className="mt-6 flex flex-wrap items-center justify-center gap-3 sm:gap-4">
               <a
                 href="#why-temi"
-                className="group inline-flex items-center justify-center gap-2.5 rounded-2xl bg-[#0b0b0e] px-7 py-3.5 text-xs sm:text-sm font-black text-[#ffc808] shadow-lg transition-all hover:bg-zinc-800"
+                className="group inline-flex items-center justify-center gap-2.5 rounded-2xl bg-[#0b0b0e] px-6 sm:px-7 py-3 sm:py-3.5 text-xs sm:text-sm font-black text-[#ffc808] shadow-lg transition-all hover:bg-zinc-800"
               >
                 <span>آشنایی بیشتر با تمی اکسپو</span>
                 <ArrowLeft className="h-4 w-4 transition-transform group-hover:-translate-x-1" />
               </a>
               <a
                 href="#projects"
-                className="inline-flex items-center justify-center rounded-2xl border border-zinc-300 bg-white px-6 py-3.5 text-xs sm:text-sm font-bold text-zinc-950 transition-all hover:border-zinc-950"
+                className="inline-flex items-center justify-center rounded-2xl border border-zinc-500 bg-white/85 px-5 sm:px-6 py-3 sm:py-3.5 text-xs sm:text-sm font-bold text-zinc-950 transition-all hover:border-zinc-950"
               >
                 مشاهده نمونه غرفه‌ها
               </a>

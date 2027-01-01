@@ -302,7 +302,7 @@ export const BoothHeroStage: React.FC = () => {
               <p className="text-xs sm:text-sm font-bold text-white">
                 در حال آماده‌سازی مدل سه‌بعدی…
               </p>
-              <div className="mt-2 h-1.5 w-44 overflow-hidden rounded-full bg-white/10" dir="ltr">
+              <div className="mt-2 h-1.5 w-44 overflow-hidden rounded-2xl bg-white/10" dir="ltr">
                 <div
                   className="h-full bg-[#ffc808] transition-all duration-200"
                   style={{ width: `${loadPct}%` }}
@@ -324,7 +324,7 @@ export const BoothHeroStage: React.FC = () => {
               <button
                 type="button"
                 onClick={handleReplay}
-                className="inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-full bg-[#ffc808] px-3.5 text-[11px] sm:text-xs font-black text-[#0b0b0e] shadow-gold hover:bg-[#ffd235] transition-all"
+                className="inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-2xl bg-[#ffc808] px-3.5 text-[11px] sm:text-xs font-black text-[#0b0b0e] shadow-gold hover:bg-[#ffd235] transition-all"
               >
                 <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>پخش دوباره تیزر</span>
@@ -333,7 +333,7 @@ export const BoothHeroStage: React.FC = () => {
                 type="button"
                 onClick={toggleCutaway}
                 aria-pressed={cutaway}
-                className={`inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-full border px-3 text-[11px] sm:text-xs font-bold backdrop-blur-md transition-all ${
+                className={`inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-2xl border px-3 text-[11px] sm:text-xs font-bold backdrop-blur-md transition-all ${
                   cutaway
                     ? "border-[#ffc808] bg-[#ffc808]/25 text-[#ffc808]"
                     : "border-white/20 bg-black/65 text-zinc-100 hover:border-[#ffc808]/50"
@@ -345,10 +345,10 @@ export const BoothHeroStage: React.FC = () => {
             </div>
 
             {/* Live Chapter Pill */}
-            <div>
-              <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-black/75 px-3 py-1.5 backdrop-blur-xl">
+            <div className="max-w-full">
+              <div className="inline-flex items-center gap-2 rounded-2xl border border-white/15 bg-black/75 px-3 py-1.5 backdrop-blur-xl max-w-full">
                 <span
-                  className={`h-2 w-2 shrink-0 rounded-full ${
+                  className={`h-2 w-2 shrink-0 rounded-sm ${
                     isComplete
                       ? "bg-emerald-400"
                       : playing
@@ -356,9 +356,9 @@ export const BoothHeroStage: React.FC = () => {
                       : "bg-white/70"
                   }`}
                 />
-                <span className="text-[11px] font-bold text-zinc-100">{chapter.title}</span>
+                <span className="text-[10.5px] sm:text-[11px] font-bold text-zinc-100 truncate">{chapter.title}</span>
                 {ready && (
-                  <span className="text-[11px] font-extrabold text-[#ffc808]">
+                  <span className="text-[11px] font-extrabold text-[#ffc808] shrink-0">
                     {faNum(pct)}٪
                   </span>
                 )}
@@ -591,7 +591,7 @@ export const BoothHeroStage: React.FC = () => {
             if (e.target === e.currentTarget) setRendersOpen(false);
           }}
         >
-          <div className="flex max-h-[94dvh] w-full max-w-6xl flex-col overflow-hidden rounded-3xl border border-white/15 bg-[#101015] shadow-2xl">
+          <div className="flex max-h-[94dvh] w-full max-w-6xl flex-col overflow-hidden rounded-2xl border border-white/15 bg-[#101015] shadow-2xl">
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 px-4 py-3 sm:px-6 sm:py-4">
               <div>
                 <h2
@@ -610,7 +610,7 @@ export const BoothHeroStage: React.FC = () => {
                   download={`ecowat-render-page-${currentRender.page}.webp`}
                   aria-label="دانلود رندر فعلی"
                   title="دانلود رندر"
-                  className="inline-flex h-10 items-center justify-center gap-2 rounded-full bg-white/10 px-3.5 text-xs font-bold text-zinc-100 hover:bg-[#ffc808] hover:text-[#0b0b0e] transition-colors"
+                  className="inline-flex h-10 items-center justify-center gap-2 rounded-2xl bg-white/10 px-3.5 text-xs font-bold text-zinc-100 hover:bg-[#ffc808] hover:text-[#0b0b0e] transition-colors"
                 >
                   <Download className="h-4 w-4" aria-hidden="true" />
                   <span className="hidden sm:inline">دانلود</span>
@@ -620,7 +620,7 @@ export const BoothHeroStage: React.FC = () => {
                   type="button"
                   onClick={() => setRendersOpen(false)}
                   aria-label="بستن پنجره رندرها"
-                  className="grid h-10 w-10 cursor-pointer place-items-center rounded-full bg-white/10 text-white hover:bg-[#ffc808] hover:text-[#0b0b0e] transition-colors"
+                  className="grid h-10 w-10 cursor-pointer place-items-center rounded-2xl bg-white/10 text-white hover:bg-[#ffc808] hover:text-[#0b0b0e] transition-colors"
                 >
                   <X className="h-5 w-5" aria-hidden="true" />
                 </button>
@@ -632,9 +632,9 @@ export const BoothHeroStage: React.FC = () => {
               <img
                 src={currentRender.src}
                 alt={`${currentRender.title} — رندر مرجع غرفه اکووات`}
-                className="max-h-[54dvh] w-auto max-w-full rounded-xl object-contain shadow-2xl"
+                className="max-h-[54dvh] w-auto max-w-full rounded-2xl object-contain shadow-2xl"
               />
-              <div className="pointer-events-none absolute bottom-5 right-4 rounded-full border border-white/15 bg-black/75 px-3 py-1.5 text-xs font-bold text-zinc-100 backdrop-blur-md sm:right-6">
+              <div className="pointer-events-none absolute bottom-5 right-4 rounded-2xl border border-white/15 bg-black/75 px-3 py-1.5 text-xs font-bold text-zinc-100 backdrop-blur-md sm:right-6">
                 {currentRender.title} · صفحه {faNum(currentRender.page)}
               </div>
 
@@ -644,7 +644,7 @@ export const BoothHeroStage: React.FC = () => {
                   setRenderIdx((i) => (i - 1 + REFERENCE_ITEMS.length) % REFERENCE_ITEMS.length)
                 }
                 aria-label="رندر قبلی"
-                className="absolute right-3 top-1/2 grid h-11 w-11 -translate-y-1/2 cursor-pointer place-items-center rounded-full border border-white/20 bg-black/70 text-white backdrop-blur-md hover:bg-[#ffc808] hover:text-[#0b0b0e] sm:right-4"
+                className="absolute right-3 top-1/2 grid h-11 w-11 -translate-y-1/2 cursor-pointer place-items-center rounded-2xl border border-white/20 bg-black/70 text-white backdrop-blur-md hover:bg-[#ffc808] hover:text-[#0b0b0e] sm:right-4"
               >
                 <ChevronRight className="h-5 w-5" />
               </button>
@@ -652,7 +652,7 @@ export const BoothHeroStage: React.FC = () => {
                 type="button"
                 onClick={() => setRenderIdx((i) => (i + 1) % REFERENCE_ITEMS.length)}
                 aria-label="رندر بعدی"
-                className="absolute left-3 top-1/2 grid h-11 w-11 -translate-y-1/2 cursor-pointer place-items-center rounded-full border border-white/20 bg-black/70 text-white backdrop-blur-md hover:bg-[#ffc808] hover:text-[#0b0b0e] sm:left-4"
+                className="absolute left-3 top-1/2 grid h-11 w-11 -translate-y-1/2 cursor-pointer place-items-center rounded-2xl border border-white/20 bg-black/70 text-white backdrop-blur-md hover:bg-[#ffc808] hover:text-[#0b0b0e] sm:left-4"
               >
                 <ChevronLeft className="h-5 w-5" />
               </button>

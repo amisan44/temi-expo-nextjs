@@ -72,7 +72,7 @@ export default async function HomePage() {
   }
 
   return (
-    <div dir="rtl" className="min-h-screen bg-white text-zinc-950 relative">
+    <div dir="rtl" className="min-h-screen w-full bg-[#c5c5c5] text-zinc-950 relative overflow-x-clip">
       {validSchemaJson && (
         <script
           type="application/ld+json"
@@ -82,8 +82,8 @@ export default async function HomePage() {
 
       <Navbar settings={settings} menus={menus} />
 
-      <main>
-        {/* بخش اول: Hero Section با صحنه تعاملی سه‌بعدی WebGL */}
+      <main className="w-full">
+        {/* بخش اول: Hero Section فول‌واید با صحنه تعاملی سه‌بعدی WebGL */}
         <HeroSection />
 
         {/* بخش خدمات غرفه‌سازی (Sticky Scroll Stack بلافاصله زیر هیرو) */}
@@ -92,16 +92,16 @@ export default async function HomePage() {
         {/* بخش معرفی تمی اکسپو (Bloom Circles چرخشی متصل به تنظیمات پنل ادمین) */}
         <AboutAndServicesSection settings={settings} />
 
-        {/* بخش چهارم: چرا تمی اکسپو؟ (بنتو گرید) + بخش پنجم: مراحل همکاری */}
+        {/* بخش چهارم: چرا تمی اکسپو؟ + بخش پنجم: مراحل همکاری اسکرولی */}
         <WhyTemiAndProcessSection />
 
-        {/* بخش ششم: نقشه دقیق SVG ایران + بخش هفتم: کره زمین سه‌بعدی در حال گردش + بخش هشتم: صنایع تحت پوشش */}
-        <GeographyAndIndustriesSection />
+        {/* بخش ششم: نقشه دقیق SVG ایران + بخش هفتم: گالری بین‌المللی EdgeBlurMarqueeHero + بخش هشتم: صنایع تحت پوشش */}
+        <GeographyAndIndustriesSection settings={settings} projects={projects} />
 
         {/* بخش نهم: نمونه پروژه‌های غرفه‌سازی (گالری انیمیشنی سه‌بعدی متصل به MySQL) */}
         <ProjectsShowcase projects={projects} />
 
-        {/* رضایت‌نامه‌های رسمی مشتریان به صورت Card Stack خودکار شیشه‌ای */}
+        {/* رضایت‌نامه‌های رسمی مشتریان به صورت Card Stack */}
         <TestimonialsCardStackSection />
 
         {/* بخش دهم: سؤالات متداول + بخش یازدهم: تماس با پس‌زمینه کره چرخان غرفه‌ها و فرم استعلام متصل به MySQL */}

@@ -99,11 +99,12 @@ export async function ensureDatabaseReady(): Promise<void> {
         about_backdrop_url MEDIUMTEXT NULL,
         about_inner_images LONGTEXT NULL,
         about_outer_images LONGTEXT NULL,
+        international_images LONGTEXT NULL,
         updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
       ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
     `);
 
-    // ارتقای خودکار جدول site_settings برای دیتابیس‌های قبلی (افزودن ستون‌های بخش معرفی تمی اکسپو در صورت نبودن)
+    // ارتقای خودکار جدول site_settings برای دیتابیس‌های قبلی
     const [settingCols] = await pool.query<RowDataPacket[]>('SHOW COLUMNS FROM site_settings');
     const existingColNames = new Set(settingCols.map((c) => String(c.Field)));
     if (!existingColNames.has('about_backdrop_url')) {
@@ -114,6 +115,9 @@ export async function ensureDatabaseReady(): Promise<void> {
     }
     if (!existingColNames.has('about_outer_images')) {
       await pool.query('ALTER TABLE site_settings ADD COLUMN about_outer_images LONGTEXT NULL');
+    }
+    if (!existingColNames.has('international_images')) {
+      await pool.query('ALTER TABLE site_settings ADD COLUMN international_images LONGTEXT NULL');
     }
 
     await pool.query(`
@@ -207,8 +211,8 @@ export async function ensureDatabaseReady(): Promise<void> {
           (id, brand_name, brand_en, brand_tagline, legal_name, logo_url, favicon_url,
            sales_phone_1, sales_phone_2, office_phone_1, office_phone_2, office_address,
            social_telegram, social_instagram, social_whatsapp, social_linkedin, social_aparat, social_bale,
-           about_backdrop_url, about_inner_images, about_outer_images)
-         VALUES (1, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+           about_backdrop_url, about_inner_images, about_outer_images, international_images)
+         VALUES (1, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
         [
           s.brandName,
           s.brandEn,
@@ -230,6 +234,7 @@ export async function ensureDatabaseReady(): Promise<void> {
           s.aboutBackdropUrl,
           JSON.stringify(s.aboutInnerImages),
           JSON.stringify(s.aboutOuterImages),
+          JSON.stringify(s.internationalImages),
         ],
       );
     }
@@ -323,6 +328,7 @@ export async function getSiteSettingsSafe(): Promise<SiteSettingsDTO> {
     if (!r) return DEFAULT_SITE_SETTINGS;
     const parsedInner = parseJsonStringArray(r.about_inner_images);
     const parsedOuter = parseJsonStringArray(r.about_outer_images);
+    const parsedIntl = parseJsonStringArray(r.international_images);
     return {
       brandName: r.brand_name || DEFAULT_SITE_SETTINGS.brandName,
       brandEn: r.brand_en || DEFAULT_SITE_SETTINGS.brandEn,
@@ -346,6 +352,8 @@ export async function getSiteSettingsSafe(): Promise<SiteSettingsDTO> {
         parsedInner.length > 0 ? parsedInner : DEFAULT_SITE_SETTINGS.aboutInnerImages,
       aboutOuterImages:
         parsedOuter.length > 0 ? parsedOuter : DEFAULT_SITE_SETTINGS.aboutOuterImages,
+      internationalImages:
+        parsedIntl.length > 0 ? parsedIntl : DEFAULT_SITE_SETTINGS.internationalImages,
     };
   } catch {
     return DEFAULT_SITE_SETTINGS;

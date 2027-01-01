@@ -50,6 +50,10 @@ export async function PUT(request: Request) {
       body.aboutOuterImages,
       DEFAULT_SITE_SETTINGS.aboutOuterImages,
     );
+    const internationalImages = normalizeStringArray(
+      body.internationalImages,
+      DEFAULT_SITE_SETTINGS.internationalImages,
+    );
 
     await pool.query(
       `UPDATE site_settings SET
@@ -72,7 +76,8 @@ export async function PUT(request: Request) {
         social_bale = ?,
         about_backdrop_url = ?,
         about_inner_images = ?,
-        about_outer_images = ?
+        about_outer_images = ?,
+        international_images = ?
       WHERE id = 1`,
       [
         String(body.brandName || 'تمی اکسپو').trim(),
@@ -95,6 +100,7 @@ export async function PUT(request: Request) {
         aboutBackdropUrl,
         JSON.stringify(aboutInnerImages),
         JSON.stringify(aboutOuterImages),
+        JSON.stringify(internationalImages),
       ],
     );
 

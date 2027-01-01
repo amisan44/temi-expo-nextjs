@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
 import {
   MapPin,
@@ -9,11 +9,20 @@ import {
   ArrowLeft,
   Briefcase,
   CheckCircle2,
+  Layers,
 } from 'lucide-react';
 import { COVERED_INDUSTRIES } from '../data/mockWordpressData';
 import { iranProvinces, IranProvinceShape } from '../data/iranMap/iranProvinces';
 import { iranBorder, caspianD, persianGulfD } from '../data/iranMap/iranMapData';
-import { DotGlobeCanvas } from './ui/dot-globe-hero';
+import {
+  DEFAULT_INTERNATIONAL_IMAGES,
+  PortfolioProjectDTO,
+  SiteSettingsDTO,
+} from '@/lib/types';
+import {
+  EdgeBlurMarqueeHero,
+  type EdgeBlurMarqueeImage,
+} from './ui/edge-blur-marquee-hero';
 
 interface IranMapCity {
   id: string;
@@ -28,7 +37,6 @@ interface IranMapCity {
   y: number;
 }
 
-/** مختصات دقیق شهرهای نمایشگاهی روی viewBox="20 0 970 960" مخزن masoudnemati/iran-map */
 const IRAN_MAP_CITIES: IranMapCity[] = [
   {
     id: 'tehran',
@@ -196,7 +204,15 @@ const LAKE_QOM_D =
 const LAKE_URMIA_D =
   'M 70.94 100.38 C 76.66 94.04 88.01 97.27 90.48 105.14 C 89.12 111.83 86.35 118.54 87.47 125.50 C 88.30 127.83 90.56 129.30 92.62 130.47 C 95.27 131.90 98.30 130.53 101.12 130.96 C 104.02 131.89 105.83 134.55 107.85 136.66 C 105.87 138.36 103.19 140.92 105.12 143.69 C 109.33 148.80 115.47 152.40 118.27 158.65 C 118.78 159.50 118.71 160.29 118.05 161.03 C 115.60 163.09 112.39 164.01 109.96 166.10 C 109.61 169.05 109.90 172.04 109.99 175.00 C 107.00 174.40 103.25 174.51 101.33 171.69 C 96.74 164.74 92.82 157.11 86.45 151.56 C 83.31 148.97 83.19 144.67 81.91 141.10 C 80.21 136.23 78.11 131.51 76.67 126.55 C 75.23 125.31 73.66 124.19 72.49 122.68 C 71.82 120.64 71.96 118.40 72.41 116.33 C 73.48 112.43 78.57 111.08 79.29 107.06 C 79.94 102.30 74.03 101.97 70.94 100.38 Z';
 
-export const GeographyAndIndustriesSection: React.FC = () => {
+interface GeographyAndIndustriesProps {
+  settings?: SiteSettingsDTO;
+  projects?: PortfolioProjectDTO[];
+}
+
+export const GeographyAndIndustriesSection: React.FC<GeographyAndIndustriesProps> = ({
+  settings,
+  projects,
+}) => {
   const [selectedCity, setSelectedCity] = useState<IranMapCity>(IRAN_MAP_CITIES[0]);
   const [hoveredProvince, setHoveredProvince] = useState<IranProvinceShape | null>(null);
 
@@ -207,21 +223,81 @@ export const GeographyAndIndustriesSection: React.FC = () => {
     }
   };
 
+  /* تجمیع تصاویر غرفه‌های خارجی از پنل ادمین:
+     ۱. پروژه‌های بین‌المللی ثبت‌شده در تب «مدیریت نمونه پروژه‌ها» (locationScope === 'international')
+     ۲. لیست تصاویر غرفه‌های خارجی در تب «تنظیمات سایت» (settings.internationalImages)
+     ۳. تصاویر پیش‌فرض در صورت خالی‌بودن */
+  const internationalMarqueeRows = useMemo<EdgeBlurMarqueeImage[][]>(() => {
+    const list: EdgeBlurMarqueeImage[] = [];
+    const seen = new Set<string>();
+
+    const pushImg = (src?: string, alt?: string) => {
+      const clean = (src || '').trim();
+      if (!clean || seen.has(clean)) return;
+      seen.add(clean);
+      list.push({ src: clean, alt: alt || 'غرفه نمایشگاهی بین‌المللی تمی اکسپو' });
+    };
+
+    if (projects && projects.length > 0) {
+      projects
+        .filter((p) => p.locationScope === 'international')
+        .forEach((p) => {
+          pushImg(p.featuredImage, `${p.title} - ${p.city}`);
+          (p.galleryImages || []).forEach((g, idx) =>
+            pushImg(g, `${p.title} (${p.city}) - تصویر ${idx + 2}`)
+          );
+        });
+    }
+
+    (settings?.internationalImages || []).forEach((src, idx) => {
+      pushImg(src, `نمونه غرفه خارجی تمی اکسپو ${idx + 1}`);
+    });
+
+    if (list.length < 9) {
+      DEFAULT_INTERNATIONAL_IMAGES.forEach((src, idx) => {
+        pushImg(src, `غرفه بین‌المللی تمی اکسپو ${idx + 1}`);
+      });
+    }
+
+    const row0: EdgeBlurMarqueeImage[] = [];
+    const row1: EdgeBlurMarqueeImage[] = [];
+    const row2: EdgeBlurMarqueeImage[] = [];
+
+    list.forEach((item, idx) => {
+      if (idx % 3 === 0) row0.push(item);
+      else if (idx % 3 === 1) row1.push(item);
+      else row2.push(item);
+    });
+
+    const ensureMin = (arr: EdgeBlurMarqueeImage[], min = 5) => {
+      if (arr.length === 0) return list.slice(0, min);
+      const out = [...arr];
+      let i = 0;
+      while (out.length < min) {
+        out.push(arr[i % arr.length]);
+        i += 1;
+      }
+      return out;
+    };
+
+    return [ensureMin(row0), ensureMin(row1), ensureMin(row2)];
+  }, [projects, settings?.internationalImages]);
+
   return (
     <>
       {/* =====================================================================
-          بخش ششم: غرفه‌سازی در تهران و تمام شهرهای ایران + نقشه کامل SVG ایران
+          بخش ششم: غرفه‌سازی در تهران و تمام شهرهای ایران + نقشه کامل SVG ایران (فول‌واید)
       ===================================================================== */}
       <section
         id="iran-coverage"
         aria-labelledby="iran-heading"
-        className="relative py-20 sm:py-28 bg-white border-t border-zinc-200 overflow-hidden"
+        className="relative w-full py-16 sm:py-24 bg-[#c5c5c5] border-t border-zinc-400/50 overflow-hidden"
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <div className="w-full px-4 sm:px-6 lg:px-10 xl:px-14">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             {/* Right Content Column */}
             <div className="lg:col-span-6 text-right">
-              <span className="inline-flex items-center gap-2 text-xs font-extrabold px-3.5 py-1.5 rounded-full bg-[#0b0b0e] text-[#ffc808] mb-4 shadow-sm">
+              <span className="inline-flex items-center gap-2 text-xs font-extrabold px-3.5 py-1.5 rounded-2xl bg-[#0b0b0e] text-[#ffc808] mb-4 shadow-sm">
                 <MapPin className="w-3.5 h-3.5" />
                 <span>پوشش سراسری نمایشگاه‌های داخلی (۳۱ استان کشور)</span>
               </span>
@@ -233,7 +309,7 @@ export const GeographyAndIndustriesSection: React.FC = () => {
                 غرفه‌سازی در تهران و تمام شهرهای ایران
               </h2>
 
-              <div className="mt-5 space-y-4 text-sm sm:text-[15.5px] text-zinc-700 font-light leading-8">
+              <div className="mt-5 space-y-4 text-sm sm:text-[15.5px] text-zinc-900 font-light leading-8">
                 <p>
                   تهران به دلیل میزبانی طیف گسترده‌ای از نمایشگاه‌های تخصصی و بین‌المللی، یکی از مهم‌ترین مراکز فعالیت
                   شرکت‌های غرفه‌سازی در کشور است. اجرای غرفه در این شهر نیازمند آشنایی با شرایط محل برگزاری، زمان‌بندی
@@ -242,7 +318,7 @@ export const GeographyAndIndustriesSection: React.FC = () => {
                 <p>
                   <strong className="text-zinc-950 font-bold">تمی اکسپو</strong> با استقرار دفتر مرکزی در تهران و برخورداری
                   از{' '}
-                  <strong className="inline-block bg-[#0b0b0e] text-[#ffc808] px-2 py-0.5 rounded-lg font-extrabold text-xs sm:text-sm">
+                  <strong className="inline-block bg-[#0b0b0e] text-[#ffc808] px-2 py-0.5 rounded-xl font-extrabold text-xs sm:text-sm">
                     گرید غرفه‌سازی نمایشگاه بین‌المللی تهران
                   </strong>
                   ، خدمات طراحی و اجرای غرفه‌های نمایشگاهی را در این شهر ارائه می‌دهد.
@@ -252,17 +328,17 @@ export const GeographyAndIndustriesSection: React.FC = () => {
                   <strong className="text-zinc-950 font-semibold">اصفهان، مشهد، شیراز، تبریز و کیش</strong> از جمله شهرهای
                   مهمی هستند که تمی اکسپو آمادگی ارائه خدمات غرفه‌سازی در آن‌ها را دارد.
                 </p>
-                <p className="text-zinc-800 font-normal">
+                <p className="text-zinc-950 font-normal">
                   چه قصد حضور در یک نمایشگاه تخصصی در تهران را داشته باشید و چه برای معرفی برند خود در نمایشگاه‌های سایر
                   شهرها برنامه‌ریزی کنید، می‌توانید برای طراحی، ساخت و اجرای غرفه با تیم تمی اکسپو در ارتباط باشید.
                 </p>
               </div>
 
               <div className="mt-7">
-                <div className="text-xs font-semibold text-zinc-500 mb-3">
+                <div className="text-xs font-bold text-zinc-700 mb-3">
                   دسترسی سریع به صفحات اختصاصی شهرهای مهم ایران:
                 </div>
-                <div className="flex flex-wrap gap-2.5">
+                <div className="flex flex-wrap gap-2">
                   {IRAN_MAP_CITIES.filter((c) => c.isPrimarySeo).map((city) => {
                     const active = selectedCity.id === city.id;
                     return (
@@ -274,10 +350,10 @@ export const GeographyAndIndustriesSection: React.FC = () => {
                           setSelectedCity(city);
                         }}
                         onMouseEnter={() => setSelectedCity(city)}
-                        className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all border ${
+                        className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-bold transition-all border ${
                           active
                             ? 'bg-[#0b0b0e] text-[#ffc808] border-[#0b0b0e] shadow-md'
-                            : 'bg-zinc-100 text-zinc-800 border-zinc-200 hover:border-zinc-950'
+                            : 'glass-box text-zinc-900 border-zinc-400/60 hover:border-zinc-950'
                         }`}
                       >
                         <span>غرفه‌سازی در {city.name}</span>
@@ -289,14 +365,14 @@ export const GeographyAndIndustriesSection: React.FC = () => {
               </div>
             </div>
 
-            {/* Left Column: نقشه دقیق و کامل SVG ایران با بوم مشکی حرفه‌ای تا نشانگرها و خطوط طلایی کاملاً بدرخشند */}
+            {/* Left Column: نقشه دقیق و کامل SVG ایران */}
             <div className="lg:col-span-6">
-              <div className="glass-box rounded-[30px] p-5 sm:p-6 relative">
-                <div className="flex items-center justify-between gap-2 pb-3 mb-3 border-b border-zinc-200">
-                  <span className="inline-block px-3 py-1 rounded-lg bg-[#0b0b0e] text-xs font-extrabold text-[#ffc808]">
+              <div className="glass-box rounded-2xl p-4 sm:p-6 relative">
+                <div className="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-zinc-400/50">
+                  <span className="inline-block px-3 py-1 rounded-2xl bg-[#0b0b0e] text-xs font-extrabold text-[#ffc808]">
                     نقشه شهرهای تحت پوشش غرفه‌سازی در ایران
                   </span>
-                  <span className="text-[11px] font-medium text-zinc-600">
+                  <span className="text-[11px] font-medium text-zinc-700">
                     {hoveredProvince ? `استان: ${hoveredProvince.name}` : 'روی استان‌ها یا شهرها کلیک کنید'}
                   </span>
                 </div>
@@ -509,7 +585,7 @@ export const GeographyAndIndustriesSection: React.FC = () => {
                       e.preventDefault();
                       document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
                     }}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#ffc808] text-[#0b0b0e] text-xs font-black hover:bg-[#ffd235] transition-all"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-2xl bg-[#ffc808] text-[#0b0b0e] text-xs font-black hover:bg-[#ffd235] transition-all"
                   >
                     <span>استعلام اجرا در {selectedCity.name}</span>
                     <ArrowUpLeft className="w-3.5 h-3.5" />
@@ -522,82 +598,112 @@ export const GeographyAndIndustriesSection: React.FC = () => {
       </section>
 
       {/* =====================================================================
-          بخش هفتم: غرفه‌سازی بین‌المللی — بدون کارت و بدون بوردر، کره واقعی سمت راست تصویر و متن سمت چپ
+          بخش هفتم: طراحی و اجرای غرفه در نمایشگاه‌های بین‌المللی خارج از کشور
+          (الهام‌گرفته از EdgeBlurMarqueeHero با ۳ ردیف تصویر غرفه‌های خارجی قابل مدیریت از پنل ادمین)
       ===================================================================== */}
       <section
         id="international"
         aria-labelledby="international-heading"
-        className="relative py-20 sm:py-28 bg-white overflow-hidden"
+        className="relative w-full h-[94vh] min-h-[680px] sm:min-h-[760px] bg-[#c5c5c5] border-t border-zinc-400/50 overflow-hidden"
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-            {/* ستون اول در گرید RTL = سمت راست تصویر: کره زمین سه‌بعدی واقعی بدون کادر و بدون چرخش خودکار */}
-            <div className="lg:col-span-6">
-              <DotGlobeCanvas globeRadius={1.24} />
+        <EdgeBlurMarqueeHero
+          rowImages={internationalMarqueeRows}
+          rows={3}
+          directions={['ltr', 'rtl', 'ltr']}
+          speed={34}
+          draggable={true}
+          hoverPause={false}
+          cardWidth={350}
+          cardHeight={255}
+          phoneCardWidth={175}
+          phoneCardHeight={132}
+          cardGap={26}
+          rowGap={24}
+          radius={16}
+          sharp={52}
+          curve={90}
+          depth={70}
+          blur={18}
+          stretch={140}
+          smear={55}
+          rainbow={75}
+          wobble={18}
+          sideFade={4}
+          edgeFade={6}
+          backdrop={true}
+          backdropWidth={62}
+          backdropHeight={74}
+          backdropSoftness={22}
+          backdropOpacity={92}
+          backdropBlur={12}
+          background="#c5c5c5"
+          backdropColor="#dcdce0"
+          contentWidth={820}
+        >
+          <div className="mx-auto w-full rounded-2xl border border-zinc-900/15 bg-[#ededf0]/90 px-4 py-5 sm:px-9 sm:py-8 backdrop-blur-xl shadow-[0_24px_60px_-20px_rgba(11,11,14,0.28)] text-center">
+            <span className="inline-flex items-center gap-2 text-xs font-extrabold px-3.5 py-1.5 rounded-2xl bg-[#0b0b0e] text-[#ffc808] mb-3.5 shadow-sm">
+              <Globe2 className="w-3.5 h-3.5" />
+              <span>غرفه‌سازی برون‌مرزی در اروپا، خاورمیانه و آسیا</span>
+            </span>
+
+            <h2
+              id="international-heading"
+              className="text-xl sm:text-3xl lg:text-4xl font-black text-zinc-950 leading-snug text-center"
+            >
+              طراحی و اجرای غرفه در نمایشگاه‌های{' '}
+              <span className="inline-block bg-[#0b0b0e] text-[#ffc808] px-3 py-0.5 rounded-2xl">
+                بین‌المللی خارج از کشور
+              </span>
+            </h2>
+
+            <div className="mt-4 space-y-2.5 text-xs sm:text-[15px] text-zinc-900 font-light leading-7 sm:leading-8">
+              <p className="!text-center [text-align-last:center]">
+                حضور در نمایشگاه‌های خارجی فرصت ارزشمندی برای معرفی محصولات، توسعه بازارهای صادراتی و ایجاد ارتباط با
+                مشتریان و شرکای تجاری بین‌المللی است. <strong className="text-zinc-950 font-bold">تمی اکسپو</strong> خدمات
+                طراحی اختصاصی، نقشه‌های اجرایی، هماهنگی ساخت و برپایی غرفه در خارج از ایران را متناسب با ضوابط کشور میزبان
+                ارائه می‌دهد.
+              </p>
+              <p className="hidden sm:block !text-center [text-align-last:center]">
+                برای بررسی امکان اجرای پروژه در کشور مورد نظر، اطلاعات نمایشگاه و مشخصات غرفه خود را با کارشناسان تمی اکسپو
+                در میان بگذارید. (می‌توانید ردیف‌های تصاویر غرفه‌های خارجی را با ماوس بکشید.)
+              </p>
             </div>
 
-            {/* ستون دوم در گرید RTL = سمت چپ تصویر: متن بخش بین‌المللی روی پس‌زمینه آزاد و بدون بوردر */}
-            <div className="lg:col-span-6 text-right">
-              <span className="inline-flex items-center gap-2 text-xs font-extrabold px-3.5 py-1.5 rounded-full bg-[#0b0b0e] text-[#ffc808] mb-4 shadow-sm">
-                <Globe2 className="w-3.5 h-3.5" />
-                <span>غرفه‌سازی برون‌مرزی در اروپا و آسیا</span>
-              </span>
-
-              <h2
-                id="international-heading"
-                className="text-2xl sm:text-4xl font-black text-zinc-950 leading-snug"
+            <div className="mt-5 sm:mt-6 flex flex-wrap items-center justify-center gap-3">
+              <a
+                href="#contact"
+                className="inline-flex items-center gap-2 px-6 py-3 sm:px-7 sm:py-3.5 rounded-2xl bg-[#0b0b0e] hover:bg-zinc-800 text-[#ffc808] font-black text-xs sm:text-sm shadow-lg transition-all"
               >
-                طراحی و اجرای غرفه در نمایشگاه‌های بین‌المللی خارج از کشور
-              </h2>
-
-              <div className="mt-5 space-y-4 text-sm sm:text-[15.5px] text-zinc-700 font-light leading-8">
-                <p>
-                  حضور در نمایشگاه‌های خارجی فرصت ارزشمندی برای معرفی محصولات، توسعه بازارهای صادراتی و ایجاد ارتباط
-                  با مشتریان و شرکای تجاری بین‌المللی است. در چنین رویدادهایی، طراحی غرفه باید علاوه بر معرفی صحیح
-                  هویت برند، با شرایط فنی و اجرایی محل برگزاری نیز هماهنگ باشد.
-                </p>
-                <p>
-                  <strong className="text-zinc-950 font-bold">تمی اکسپو</strong> امکان ارائه خدمات طراحی و اجرای غرفه در
-                  خارج از ایران را دارد. برنامه‌ریزی هر پروژه بر اساس کشور میزبان، محل برگزاری نمایشگاه، متراژ غرفه،
-                  ضوابط اجرایی، نوع سازه و امکانات مورد نیاز انجام می‌شود.
-                </p>
-                <p>
-                  از طراحی اختصاصی و آماده‌سازی نقشه‌های اجرایی تا هماهنگی ساخت و برپایی غرفه، هدف ارائه راهکاری
-                  متناسب با نیاز کسب‌وکار و شرایط نمایشگاه است.
-                </p>
-                <div className="pt-1">
-                  <span className="inline-block rounded-2xl bg-[#0b0b0e] px-4 py-2.5 text-xs sm:text-sm font-bold text-[#ffc808] leading-7">
-                    برای بررسی امکان اجرای پروژه در کشور مورد نظر، اطلاعات نمایشگاه و مشخصات غرفه خود را با کارشناسان
-                    تمی اکسپو در میان بگذارید.
-                  </span>
-                </div>
-              </div>
-
-              <div className="mt-8">
-                <a
-                  href="#contact"
-                  className="inline-flex items-center gap-2.5 px-7 py-4 rounded-2xl bg-[#0b0b0e] hover:bg-zinc-800 text-[#ffc808] font-black text-sm sm:text-base shadow-lg transition-all"
-                >
-                  <span>مشاوره غرفه‌سازی بین‌المللی</span>
-                  <ArrowLeft className="w-4 h-4" />
-                </a>
-              </div>
+                <span>مشاوره غرفه‌سازی بین‌المللی</span>
+                <ArrowLeft className="w-4 h-4" />
+              </a>
+              <a
+                href="/projects"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-5 py-3 sm:py-3.5 rounded-2xl bg-white/85 border border-zinc-400 hover:border-zinc-950 text-zinc-950 font-bold text-xs sm:text-sm transition-all"
+              >
+                <span className="w-5 h-5 rounded-lg bg-[#0b0b0e] text-[#ffc808] flex items-center justify-center">
+                  <Layers className="w-3 h-3" />
+                </span>
+                <span>مشاهده غرفه‌های خارجی</span>
+              </a>
             </div>
           </div>
-        </div>
+        </EdgeBlurMarqueeHero>
       </section>
 
       {/* =====================================================================
-          بخش هشتم: نمایشگاه‌ها و صنایع تحت پوشش
+          بخش هشتم: نمایشگاه‌ها و صنایع تحت پوشش (فول‌واید)
       ===================================================================== */}
       <section
         id="industries"
         aria-labelledby="industries-heading"
-        className="relative py-20 sm:py-28 bg-white bg-dark-dots border-t border-zinc-200"
+        className="relative w-full py-16 sm:py-24 bg-[#c5c5c5] bg-dark-dots border-t border-zinc-400/50"
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-3xl mx-auto text-center mb-14">
-            <span className="inline-flex items-center gap-2 text-xs font-extrabold px-3.5 py-1.5 rounded-full bg-[#0b0b0e] text-[#ffc808] mb-4 shadow-sm">
+        <div className="w-full px-4 sm:px-6 lg:px-10 xl:px-14">
+          <div className="max-w-4xl mx-auto text-center mb-12 sm:mb-14">
+            <span className="inline-flex items-center gap-2 text-xs font-extrabold px-3.5 py-1.5 rounded-2xl bg-[#0b0b0e] text-[#ffc808] mb-4 shadow-sm">
               <Briefcase className="w-3.5 h-3.5" />
               <span>حوزه‌های قابل پوشش</span>
             </span>
@@ -607,7 +713,7 @@ export const GeographyAndIndustriesSection: React.FC = () => {
             >
               طراحی و ساخت غرفه برای نمایشگاه‌های تخصصی و عمومی
             </h2>
-            <div className="mt-4 space-y-3 text-sm sm:text-[15.5px] text-zinc-700 font-light leading-8">
+            <div className="mt-4 space-y-3 text-sm sm:text-[15.5px] text-zinc-900 font-light leading-8">
               <p className="!text-center [text-align-last:center]">
                 هر صنعت، مخاطبان و الزامات متفاوتی دارد. غرفه یک شرکت صنعتی ممکن است به فضای نمایش محصولات و تجهیزات
                 نیاز داشته باشد، درحالی‌که یک برند فناوری به محیطی برای معرفی راهکارها و تعامل با بازدیدکنندگان احتیاج
@@ -633,10 +739,10 @@ export const GeographyAndIndustriesSection: React.FC = () => {
                 className="glass-box rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-3 group"
               >
                 <div className="flex items-center justify-between">
-                  <span className="w-7 h-7 rounded-lg bg-[#0b0b0e] text-[#ffc808] flex items-center justify-center">
+                  <span className="w-7 h-7 rounded-xl bg-[#0b0b0e] text-[#ffc808] flex items-center justify-center">
                     <CheckCircle2 className="w-4 h-4" />
                   </span>
-                  <span className="px-2 py-0.5 rounded-md bg-zinc-100 text-xs font-extrabold text-zinc-600 group-hover:bg-[#0b0b0e] group-hover:text-[#ffc808] transition-colors">
+                  <span className="px-2.5 py-0.5 rounded-xl bg-black/10 text-xs font-extrabold text-zinc-800 group-hover:bg-[#0b0b0e] group-hover:text-[#ffc808] transition-colors">
                     {ind.code}
                   </span>
                 </div>

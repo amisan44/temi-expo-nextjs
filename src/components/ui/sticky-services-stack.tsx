@@ -62,25 +62,25 @@ export interface StickyServicesStackProps
 }
 
 export const CARD_PALETTES: CardColorPalette[] = [
-  // 1. Clean White Architectural Surface + Black/Gold Badge
+  // 1. Clean Architectural Surface on #c5c5c5 + Black/Gold Badge
   {
-    lightSurface: "bg-white text-zinc-950 border-zinc-200",
+    lightSurface: "bg-[#ebebed] text-zinc-950 border-zinc-400/60",
     darkSurface: "bg-[#0B0A08] text-zinc-50 border-[#ffc808]/25",
     lightGradient:
-      "radial-gradient(80% 90% at 14% 14%, rgba(15, 23, 42, 0.04) 0%, rgba(244, 244, 246, 0.5) 55%, transparent 100%)",
+      "radial-gradient(80% 90% at 14% 14%, rgba(15, 23, 42, 0.05) 0%, rgba(244, 244, 246, 0.5) 55%, transparent 100%)",
     darkGradient:
       "radial-gradient(75% 85% at 15% 15%, rgba(255, 200, 8, 0.20) 0%, rgba(64, 64, 65, 0.16) 52%, transparent 100%)",
-    spotlightColor: "rgba(15, 23, 42, 0.055)",
+    spotlightColor: "rgba(15, 23, 42, 0.06)",
     accentDot: "bg-[#ffc808]",
     badgeClasses: "border-[#0b0b0e] bg-[#0b0b0e] text-[#ffc808]",
     numberGlow: "text-zinc-950",
   },
-  // 2. Crisp Slate-White Surface + Black/Gold Badge
+  // 2. Crisp Slate Surface on #c5c5c5 + Black/Gold Badge
   {
-    lightSurface: "bg-[#FAFAFC] text-zinc-950 border-zinc-200",
+    lightSurface: "bg-[#e7e9ee] text-zinc-950 border-zinc-400/60",
     darkSurface: "bg-[#080B0F] text-zinc-50 border-cyan-400/20",
     lightGradient:
-      "radial-gradient(80% 90% at 15% 15%, rgba(14, 165, 233, 0.07) 0%, rgba(241, 245, 249, 0.45) 55%, transparent 100%)",
+      "radial-gradient(80% 90% at 15% 15%, rgba(14, 165, 233, 0.08) 0%, rgba(241, 245, 249, 0.45) 55%, transparent 100%)",
     darkGradient:
       "radial-gradient(75% 85% at 15% 15%, rgba(34, 211, 238, 0.17) 0%, rgba(255, 200, 8, 0.07) 55%, transparent 100%)",
     spotlightColor: "rgba(14, 165, 233, 0.08)",
@@ -88,12 +88,12 @@ export const CARD_PALETTES: CardColorPalette[] = [
     badgeClasses: "border-[#0b0b0e] bg-[#0b0b0e] text-[#ffc808]",
     numberGlow: "text-zinc-950",
   },
-  // 3. Soft Mint-White Surface + Black/Gold Badge
+  // 3. Soft Mint-Grey Surface on #c5c5c5 + Black/Gold Badge
   {
-    lightSurface: "bg-[#F9FCFB] text-zinc-950 border-zinc-200",
+    lightSurface: "bg-[#e7ecea] text-zinc-950 border-zinc-400/60",
     darkSurface: "bg-[#080D0B] text-zinc-50 border-emerald-400/20",
     lightGradient:
-      "radial-gradient(80% 90% at 15% 15%, rgba(16, 185, 129, 0.07) 0%, rgba(240, 253, 250, 0.45) 55%, transparent 100%)",
+      "radial-gradient(80% 90% at 15% 15%, rgba(16, 185, 129, 0.08) 0%, rgba(240, 253, 250, 0.45) 55%, transparent 100%)",
     darkGradient:
       "radial-gradient(75% 85% at 15% 15%, rgba(16, 185, 129, 0.18) 0%, rgba(255, 200, 8, 0.08) 55%, transparent 100%)",
     spotlightColor: "rgba(16, 185, 129, 0.08)",
@@ -190,7 +190,7 @@ function StickyServiceCard({
   return (
     <li
       ref={cardRef}
-      className="sticky list-none px-4 sm:px-6 lg:px-8 pb-6 sm:pb-8"
+      className="sticky list-none px-3 sm:px-6 lg:px-10 xl:px-14 pb-6 sm:pb-8"
       style={{
         top: `${stickyTopOffset}px`,
         zIndex: index + 1,
@@ -205,8 +205,8 @@ function StickyServiceCard({
           transformOrigin: "top center",
         }}
         className={cn(
-          "group relative mx-auto w-full max-w-7xl overflow-hidden rounded-[28px] sm:rounded-[34px] border shadow-[0_24px_60px_-20px_rgba(15,23,42,0.14)] will-change-transform",
-          index > 0 && "shadow-[0_-16px_44px_rgba(15,23,42,0.12)]",
+          "group relative w-full overflow-hidden rounded-2xl border shadow-[0_24px_60px_-20px_rgba(15,23,42,0.18)] will-change-transform",
+          index > 0 && "shadow-[0_-16px_44px_rgba(15,23,42,0.14)]",
           surfaceClasses
         )}
       >
@@ -276,7 +276,7 @@ function StickyServiceCard({
                 ease: EDITORIAL_EASE,
               }}
               className={cn(
-                "inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs font-extrabold shadow-sm sm:text-[13px]",
+                "inline-flex items-center gap-2 rounded-2xl border px-3.5 py-1.5 text-xs font-extrabold shadow-sm sm:text-[13px]",
                 palette.badgeClasses
               )}
             >
@@ -291,7 +291,7 @@ function StickyServiceCard({
                   repeat: Infinity,
                   ease: "easeInOut",
                 }}
-                className={cn("h-2 w-2 rounded-full", palette.accentDot)}
+                className={cn("h-2 w-2 rounded-sm", palette.accentDot)}
               />
               {item.category}
             </motion.span>
@@ -444,12 +444,12 @@ export const StickyServicesStack = React.forwardRef<
         }}
         aria-labelledby={sectionTitleId}
         className={cn(
-          "relative w-full bg-white bg-dark-dots border-t border-zinc-200/80 py-16 sm:py-24 antialiased",
+          "relative w-full bg-[#c5c5c5] bg-dark-dots border-t border-zinc-400/50 py-14 sm:py-24 antialiased",
           className
         )}
         {...rest}
       >
-        {/* Top sticky scroll progress bar (Black with gold accent) */}
+        {/* Top sticky scroll progress bar */}
         {!prefersReducedMotion && (
           <motion.div
             aria-hidden="true"
@@ -458,11 +458,11 @@ export const StickyServicesStack = React.forwardRef<
           />
         )}
 
-        {/* Editorial Section Header */}
-        <header className="mx-auto grid w-full max-w-7xl grid-cols-1 gap-y-5 px-4 pb-12 sm:px-6 sm:pb-16 lg:grid-cols-12 lg:items-end lg:gap-x-8 lg:px-8">
+        {/* Editorial Section Header (Full-Width) */}
+        <header className="grid w-full grid-cols-1 gap-y-5 px-4 pb-10 sm:px-6 sm:pb-16 lg:grid-cols-12 lg:items-end lg:gap-x-8 lg:px-10 xl:px-14">
           <div className="lg:col-span-6 text-right">
-            <span className="inline-flex items-center gap-2 text-xs font-extrabold px-3.5 py-1.5 rounded-full bg-[#0b0b0e] text-[#ffc808] mb-3.5 shadow-sm">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#ffc808]" />
+            <span className="inline-flex items-center gap-2 text-xs font-extrabold px-3.5 py-1.5 rounded-2xl bg-[#0b0b0e] text-[#ffc808] mb-3.5 shadow-sm">
+              <span className="h-1.5 w-1.5 rounded-sm bg-[#ffc808]" />
               {sectionEyebrow}
             </span>
             <h2
@@ -474,7 +474,7 @@ export const StickyServicesStack = React.forwardRef<
           </div>
 
           <div className="lg:col-span-4 text-right">
-            <p className="text-xs sm:text-sm leading-7 font-light text-zinc-600">
+            <p className="text-xs sm:text-sm leading-7 font-light text-zinc-800">
               {sectionIntro}
             </p>
           </div>
@@ -485,7 +485,7 @@ export const StickyServicesStack = React.forwardRef<
                 whileHover={prefersReducedMotion ? undefined : { x: -3 }}
                 href={ctaHref}
                 onClick={onCtaClick}
-                className="inline-flex items-center gap-2 rounded-xl bg-[#0b0b0e] px-4 py-2.5 text-xs sm:text-[13px] font-extrabold text-[#ffc808] hover:bg-zinc-800 shadow-md transition-all"
+                className="inline-flex items-center gap-2 rounded-2xl bg-[#0b0b0e] px-4 py-2.5 text-xs sm:text-[13px] font-extrabold text-[#ffc808] hover:bg-zinc-800 shadow-md transition-all"
               >
                 <span>{ctaLabel}</span>
                 <span aria-hidden="true">↖</span>

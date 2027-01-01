@@ -19,6 +19,7 @@ export interface SiteSettingsDTO {
   aboutBackdropUrl: string;
   aboutInnerImages: string[];
   aboutOuterImages: string[];
+  internationalImages: string[];
 }
 
 export interface NavMenuItemDTO {
@@ -257,6 +258,21 @@ export const DEFAULT_ABOUT_OUTER_IMAGES: string[] = [
   '/images/rahbar-backdrop.webp',
 ];
 
+export const DEFAULT_INTERNATIONAL_IMAGES: string[] = [
+  '/images/project-frankfurt.jpg',
+  '/images/project-dubai.jpg',
+  '/images/project-istanbul.jpg',
+  '/images/project-munich.jpg',
+  '/images/hero-pavilion.jpg',
+  '/images/hero-dark-booth.jpg',
+  '/renders/render-02.webp',
+  '/renders/render-04.webp',
+  '/renders/render-06.webp',
+  '/renders/render-07.webp',
+  '/renders/render-11.webp',
+  '/renders/render-13.webp',
+];
+
 export const DEFAULT_SITE_SETTINGS: SiteSettingsDTO = {
   brandName: 'تمی اکسپو',
   brandEn: 'TEMI EXPO',
@@ -278,6 +294,7 @@ export const DEFAULT_SITE_SETTINGS: SiteSettingsDTO = {
   aboutBackdropUrl: '/images/rahbar-backdrop.webp',
   aboutInnerImages: DEFAULT_ABOUT_INNER_IMAGES,
   aboutOuterImages: DEFAULT_ABOUT_OUTER_IMAGES,
+  internationalImages: DEFAULT_INTERNATIONAL_IMAGES,
 };
 
 export const DEFAULT_NAV_MENUS: Omit<NavMenuItemDTO, 'id'>[] = [

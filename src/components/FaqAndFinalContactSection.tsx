@@ -33,7 +33,6 @@ interface FaqAndFinalContactProps {
   projects?: PortfolioProjectDTO[];
 }
 
-/* آیکون‌های برداری اختصاصی شبکه‌های اجتماعی ایرانی و بین‌المللی */
 const SocialIcons = {
   telegram: (
     <svg viewBox="0 0 24 24" className="w-4 h-4 fill-current">
@@ -75,7 +74,6 @@ export const FaqAndFinalContactSection: React.FC<FaqAndFinalContactProps> = ({
 }) => {
   const site = settings || DEFAULT_SITE_SETTINGS;
 
-  // ساخت آرایه کاشی‌های کروی چرخان از روی عکس غرفه‌های ثبت‌شده در پورتفولیو + دایره‌های معرفی + تصاویر پیش‌فرض
   const sphereTiles = React.useMemo<ClosingBoothTile[]>(() => {
     const dynamicTiles: ClosingBoothTile[] = [];
     const seen = new Set<string>();
@@ -106,6 +104,7 @@ export const FaqAndFinalContactSection: React.FC<FaqAndFinalContactProps> = ({
     for (const img of [
       ...(site.aboutInnerImages || []),
       ...(site.aboutOuterImages || []),
+      ...(site.internationalImages || []),
     ]) {
       if (img && !seen.has(img)) {
         seen.add(img);
@@ -121,7 +120,13 @@ export const FaqAndFinalContactSection: React.FC<FaqAndFinalContactProps> = ({
     }
 
     return dynamicTiles.length > 0 ? dynamicTiles : DEFAULT_BOOTH_SPHERE_TILES;
-  }, [projects, site.aboutInnerImages, site.aboutOuterImages, site.brandName]);
+  }, [
+    projects,
+    site.aboutInnerImages,
+    site.aboutOuterImages,
+    site.internationalImages,
+    site.brandName,
+  ]);
 
   const [openFaqId, setOpenFaqId] = useState<number | null>(1);
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
@@ -136,7 +141,7 @@ export const FaqAndFinalContactSection: React.FC<FaqAndFinalContactProps> = ({
     exhibition: '',
     area: '',
     scope: 'تهران (نمایشگاه بین‌المللی / شهر آفتاب / ایران‌مال)',
-    website_hp: '', // Honeypot ضد ربات
+    website_hp: '',
   });
 
   const copyToClipboard = (text: string, key: string) => {
@@ -202,16 +207,16 @@ export const FaqAndFinalContactSection: React.FC<FaqAndFinalContactProps> = ({
   return (
     <>
       {/* =====================================================================
-          بخش دهم: سؤالات متداول غرفه‌سازی (۸ پرسش و پاسخ دقیق در تم سفید)
+          بخش دهم: سؤالات متداول غرفه‌سازی (فول‌واید روی #c5c5c5 با rounded-2xl)
       ===================================================================== */}
       <section
         id="faq"
         aria-labelledby="faq-heading"
-        className="relative py-20 sm:py-28 bg-white border-t border-zinc-200"
+        className="relative w-full py-16 sm:py-24 bg-[#c5c5c5] border-t border-zinc-400/50"
       >
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <span className="inline-block text-xs font-extrabold px-4 py-1.5 rounded-full bg-[#0b0b0e] text-[#ffc808] mb-4 shadow-sm">
+        <div className="w-full px-4 sm:px-6 lg:px-10 xl:px-14">
+          <div className="max-w-4xl mx-auto text-center mb-10 sm:mb-12">
+            <span className="inline-block text-xs font-extrabold px-4 py-1.5 rounded-2xl bg-[#0b0b0e] text-[#ffc808] mb-4 shadow-sm">
               پرسش‌های متداول کارفرمایان
             </span>
             <h2
@@ -222,7 +227,7 @@ export const FaqAndFinalContactSection: React.FC<FaqAndFinalContactProps> = ({
             </h2>
           </div>
 
-          <div className="space-y-3.5">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-3.5 items-start">
             {TEMI_FAQS.map((faq) => {
               const isOpen = openFaqId === faq.id;
               return (
@@ -235,16 +240,16 @@ export const FaqAndFinalContactSection: React.FC<FaqAndFinalContactProps> = ({
                   <button
                     type="button"
                     onClick={() => setOpenFaqId(isOpen ? null : faq.id)}
-                    className="w-full p-5 sm:p-6 text-right flex items-center justify-between gap-4"
+                    className="w-full p-4 sm:p-6 text-right flex items-center justify-between gap-4"
                   >
                     <h3 className="text-sm sm:text-base font-extrabold text-zinc-950 leading-relaxed">
                       {faq.question}
                     </h3>
                     <span
-                      className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 transition-transform duration-300 ${
+                      className={`w-9 h-9 rounded-2xl flex items-center justify-center shrink-0 transition-transform duration-300 ${
                         isOpen
                           ? 'bg-[#0b0b0e] text-[#ffc808] rotate-180'
-                          : 'bg-zinc-100 text-zinc-800'
+                          : 'bg-black/10 text-zinc-900'
                       }`}
                     >
                       <ChevronDown className="w-5 h-5" />
@@ -252,7 +257,7 @@ export const FaqAndFinalContactSection: React.FC<FaqAndFinalContactProps> = ({
                   </button>
 
                   {isOpen && (
-                    <div className="px-5 sm:px-6 pb-5 sm:pb-6 pt-0 text-xs sm:text-sm text-zinc-700 font-light leading-8 border-t border-zinc-200">
+                    <div className="px-4 sm:px-6 pb-5 sm:pb-6 pt-0 text-xs sm:text-sm text-zinc-800 font-light leading-8 border-t border-zinc-400/50">
                       <p className="pt-4">{faq.answer}</p>
                     </div>
                   )}
@@ -264,29 +269,28 @@ export const FaqAndFinalContactSection: React.FC<FaqAndFinalContactProps> = ({
       </section>
 
       {/* =====================================================================
-          بخش یازدهم: تماس و دعوت به اقدام نهایی (پس‌زمینه سفید با کره چرخان کاشی‌های غرفه + متصل به MySQL)
+          بخش یازدهم: تماس و دعوت به اقدام نهایی (فول‌واید، پس‌زمینه #c5c5c5 + کره چرخان کاشی‌های غرفه)
       ===================================================================== */}
       <section
         id="contact"
         aria-labelledby="contact-heading"
-        className="relative py-20 sm:py-28 bg-white border-t border-zinc-200 overflow-hidden"
+        className="relative w-full py-16 sm:py-24 bg-[#c5c5c5] border-t border-zinc-400/50 overflow-hidden"
       >
-        {/* پس‌زمینه کره سه‌بعدی در حال چرخش با عکس‌های غرفه‌های نمایشگاهی */}
         <ClosingBoothSphereBackdrop tiles={sphereTiles} speed={1.25} rows={9} fov={47} fill={0.86} />
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 pointer-events-none">
+        <div className="w-full px-4 sm:px-6 lg:px-10 xl:px-14 relative z-10 pointer-events-none">
           {/* Top Heading Block */}
-          <div className="max-w-3xl mx-auto text-center mb-14 pointer-events-auto rounded-3xl border border-zinc-200 bg-white/92 px-5 py-7 sm:px-9 backdrop-blur-xl shadow-xl">
-            <span className="inline-block text-xs font-extrabold px-4 py-1.5 rounded-full bg-[#0b0b0e] text-[#ffc808] mb-4 shadow-sm">
+          <div className="max-w-4xl mx-auto text-center mb-10 sm:mb-14 pointer-events-auto rounded-2xl glass-box px-5 py-6 sm:px-9 sm:py-7 shadow-xl">
+            <span className="inline-block text-xs font-extrabold px-4 py-1.5 rounded-2xl bg-[#0b0b0e] text-[#ffc808] mb-4 shadow-sm">
               تماس با کارشناسان {site.brandName}
             </span>
             <h2
               id="contact-heading"
-              className="text-2xl sm:text-4xl font-black text-zinc-950 leading-snug text-center"
+              className="text-xl sm:text-4xl font-black text-zinc-950 leading-snug text-center"
             >
               برای حضور متفاوت در نمایشگاه، از همین امروز برنامه‌ریزی کنید
             </h2>
-            <div className="mt-4 space-y-2.5 text-sm sm:text-[15.5px] text-zinc-700 font-light leading-8">
+            <div className="mt-4 space-y-2.5 text-xs sm:text-[15.5px] text-zinc-900 font-light leading-7 sm:leading-8">
               <p className="!text-center [text-align-last:center]">
                 اگر برای شرکت در یک نمایشگاه برنامه‌ریزی کرده‌اید و به دنبال طراحی و ساخت غرفه‌ای متناسب با هویت برند
                 خود هستید، کارشناسان <strong className="text-zinc-950 font-bold">{site.brandName}</strong> آماده بررسی
@@ -299,12 +303,11 @@ export const FaqAndFinalContactSection: React.FC<FaqAndFinalContactProps> = ({
             </div>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start pointer-events-auto">
-            {/* Right Column: Official Sales Numbers, Office Numbers, Address, Legal Entity & Socials */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start pointer-events-auto">
+            {/* Right Column */}
             <div className="lg:col-span-6 space-y-5 text-right">
-              {/* ارتباط با واحد فروش */}
               {salesNumbers.length > 0 && (
-                <div className="rounded-3xl p-6 bg-white/95 border-2 border-[#0b0b0e] shadow-xl backdrop-blur-xl">
+                <div className="rounded-2xl p-5 sm:p-6 glass-box-gold shadow-xl">
                   <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
                     <div className="flex items-center gap-2.5">
                       <div className="w-10 h-10 rounded-2xl bg-[#0b0b0e] text-[#ffc808] flex items-center justify-center">
@@ -318,7 +321,7 @@ export const FaqAndFinalContactSection: React.FC<FaqAndFinalContactProps> = ({
                       onClick={() =>
                         copyToClipboard(salesNumbers.map((s) => s.raw).join(' - '), 'sales-both')
                       }
-                      className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#0b0b0e] hover:bg-zinc-800 text-[#ffc808] text-xs font-black transition-all"
+                      className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-2xl bg-[#0b0b0e] hover:bg-zinc-800 text-[#ffc808] text-xs font-black transition-all"
                     >
                       {copiedKey === 'sales-both' ? (
                         <>
@@ -338,7 +341,7 @@ export const FaqAndFinalContactSection: React.FC<FaqAndFinalContactProps> = ({
                     {salesNumbers.map((num) => (
                       <div
                         key={num.id}
-                        className="p-3.5 rounded-2xl bg-zinc-50 border border-zinc-200 flex items-center justify-between gap-2"
+                        className="p-3.5 rounded-2xl bg-white/80 border border-zinc-400/60 flex items-center justify-between gap-2"
                       >
                         <a
                           href={`tel:${num.raw}`}
@@ -349,7 +352,7 @@ export const FaqAndFinalContactSection: React.FC<FaqAndFinalContactProps> = ({
                         <button
                           type="button"
                           onClick={() => copyToClipboard(num.raw, num.id)}
-                          className="px-2.5 py-1.5 rounded-lg bg-[#0b0b0e] text-[#ffc808] text-xs font-bold flex items-center gap-1 transition-colors"
+                          className="px-2.5 py-1.5 rounded-xl bg-[#0b0b0e] text-[#ffc808] text-xs font-bold flex items-center gap-1 transition-colors"
                         >
                           {copiedKey === num.id ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
                           <span>{copiedKey === num.id ? 'کپی شد' : 'کپی'}</span>
@@ -360,11 +363,10 @@ export const FaqAndFinalContactSection: React.FC<FaqAndFinalContactProps> = ({
                 </div>
               )}
 
-              {/* تلفن دفتر */}
               {officeNumbers.length > 0 && (
-                <div className="rounded-3xl p-6 bg-white/95 border border-zinc-200 shadow-lg backdrop-blur-xl">
+                <div className="rounded-2xl p-5 sm:p-6 glass-box shadow-lg">
                   <h3 className="text-base sm:text-lg font-black text-zinc-950 mb-4 flex items-center gap-2">
-                    <span className="w-7 h-7 rounded-lg bg-[#0b0b0e] text-[#ffc808] flex items-center justify-center">
+                    <span className="w-7 h-7 rounded-xl bg-[#0b0b0e] text-[#ffc808] flex items-center justify-center">
                       <PhoneCall className="w-4 h-4" />
                     </span>
                     <span>تلفن دفتر مرکزی</span>
@@ -374,7 +376,7 @@ export const FaqAndFinalContactSection: React.FC<FaqAndFinalContactProps> = ({
                     {officeNumbers.map((tel) => (
                       <div
                         key={tel.id}
-                        className="p-3.5 rounded-2xl bg-zinc-50 border border-zinc-200 flex items-center justify-between gap-2"
+                        className="p-3.5 rounded-2xl bg-white/80 border border-zinc-400/60 flex items-center justify-between gap-2"
                       >
                         <a
                           href={`tel:${tel.raw}`}
@@ -385,7 +387,7 @@ export const FaqAndFinalContactSection: React.FC<FaqAndFinalContactProps> = ({
                         <button
                           type="button"
                           onClick={() => copyToClipboard(tel.raw, tel.id)}
-                          className="px-2.5 py-1.5 rounded-lg bg-[#0b0b0e] text-[#ffc808] text-xs font-bold flex items-center gap-1 transition-colors"
+                          className="px-2.5 py-1.5 rounded-xl bg-[#0b0b0e] text-[#ffc808] text-xs font-bold flex items-center gap-1 transition-colors"
                         >
                           {copiedKey === tel.id ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
                           <span>{copiedKey === tel.id ? 'کپی شد' : 'کپی'}</span>
@@ -396,37 +398,35 @@ export const FaqAndFinalContactSection: React.FC<FaqAndFinalContactProps> = ({
                 </div>
               )}
 
-              {/* آدرس دفتر + نام حقوقی + شبکه‌های اجتماعی */}
-              <div className="rounded-3xl p-6 bg-white/95 border border-zinc-200 shadow-lg backdrop-blur-xl space-y-4">
+              <div className="rounded-2xl p-5 sm:p-6 glass-box shadow-lg space-y-4">
                 <div className="flex items-start gap-3">
                   <div className="w-10 h-10 rounded-2xl bg-[#0b0b0e] text-[#ffc808] flex items-center justify-center shrink-0 mt-0.5">
                     <MapPin className="w-5 h-5" />
                   </div>
                   <div>
-                    <div className="inline-block px-2 py-0.5 rounded-md bg-[#0b0b0e] text-xs font-extrabold text-[#ffc808] mb-1">
+                    <div className="inline-block px-2.5 py-0.5 rounded-xl bg-[#0b0b0e] text-xs font-extrabold text-[#ffc808] mb-1">
                       آدرس دفتر
                     </div>
-                    <p className="text-sm text-zinc-800 leading-7">{site.officeAddress}</p>
+                    <p className="text-sm text-zinc-900 leading-7">{site.officeAddress}</p>
                   </div>
                 </div>
 
-                <div className="pt-4 border-t border-zinc-200 flex items-center gap-3">
+                <div className="pt-4 border-t border-zinc-400/50 flex items-center gap-3">
                   <div className="w-10 h-10 rounded-2xl bg-[#0b0b0e] text-[#ffc808] flex items-center justify-center shrink-0">
                     <Building2 className="w-5 h-5" />
                   </div>
                   <div>
-                    <div className="text-xs text-zinc-500">نام حقوقی شرکت</div>
+                    <div className="text-xs text-zinc-700">نام حقوقی شرکت</div>
                     <div className="text-sm sm:text-base font-black text-zinc-950 mt-0.5">
                       {site.legalName}
                     </div>
                   </div>
                 </div>
 
-                {/* شبکه‌های اجتماعی تنظیم‌شده در پنل ادمین */}
                 {socialItems.length > 0 && (
-                  <div className="pt-4 border-t border-zinc-200">
-                    <div className="flex items-center gap-2 text-xs font-bold text-zinc-600 mb-3">
-                      <span className="w-5 h-5 rounded-md bg-[#0b0b0e] text-[#ffc808] flex items-center justify-center">
+                  <div className="pt-4 border-t border-zinc-400/50">
+                    <div className="flex items-center gap-2 text-xs font-bold text-zinc-800 mb-3">
+                      <span className="w-5 h-5 rounded-lg bg-[#0b0b0e] text-[#ffc808] flex items-center justify-center">
                         <Share2 className="w-3 h-3" />
                       </span>
                       <span>راه‌های ارتباطی در شبکه‌های اجتماعی:</span>
@@ -438,7 +438,7 @@ export const FaqAndFinalContactSection: React.FC<FaqAndFinalContactProps> = ({
                           href={soc.url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#0b0b0e] hover:bg-zinc-800 text-[#ffc808] text-xs font-bold transition-all"
+                          className="inline-flex items-center gap-2 px-3.5 py-2 rounded-2xl bg-[#0b0b0e] hover:bg-zinc-800 text-[#ffc808] text-xs font-bold transition-all"
                         >
                           {soc.icon}
                           <span>{soc.label}</span>
@@ -450,8 +450,8 @@ export const FaqAndFinalContactSection: React.FC<FaqAndFinalContactProps> = ({
               </div>
             </div>
 
-            {/* Left Column: فرم دریافت مشاوره و استعلام هزینه غرفه‌سازی (ذخیره در MySQL) */}
-            <div className="lg:col-span-6 rounded-[30px] p-6 sm:p-8 bg-white/95 border border-zinc-200 shadow-xl backdrop-blur-xl">
+            {/* Left Column: فرم دریافت مشاوره و استعلام هزینه غرفه‌سازی */}
+            <div className="lg:col-span-6 rounded-2xl p-5 sm:p-8 glass-box shadow-xl">
               {formSubmitted ? (
                 <motion.div
                   initial={{ opacity: 0, scale: 0.95 }}
@@ -464,30 +464,29 @@ export const FaqAndFinalContactSection: React.FC<FaqAndFinalContactProps> = ({
                   <h3 className="text-xl font-black text-zinc-950">
                     درخواست مشاوره و استعلام قیمت شما ثبت شد
                   </h3>
-                  <p className="text-sm text-zinc-600 leading-7 max-w-md mx-auto">
+                  <p className="text-sm text-zinc-800 leading-7 max-w-md mx-auto">
                     کارشناسان واحد فروش {site.brandName} پس از بررسی اولیه مشخصات غرفه، در کوتاه‌ترین زمان با شما تماس
                     خواهند گرفت.
                   </p>
                   <button
                     type="button"
                     onClick={() => setFormSubmitted(false)}
-                    className="px-6 py-3 rounded-xl bg-[#0b0b0e] text-xs font-bold text-[#ffc808]"
+                    className="px-6 py-3 rounded-2xl bg-[#0b0b0e] text-xs font-bold text-[#ffc808]"
                   >
                     ثبت درخواست جدید
                   </button>
                 </motion.div>
               ) : (
                 <form onSubmit={handleConsultationSubmit} className="space-y-4 text-right">
-                  <div className="pb-3 border-b border-zinc-200">
+                  <div className="pb-3 border-b border-zinc-400/50">
                     <h3 className="text-lg sm:text-xl font-black text-zinc-950">
                       فرم دریافت مشاوره و استعلام هزینه غرفه‌سازی
                     </h3>
-                    <p className="text-xs text-zinc-600 mt-1">
+                    <p className="text-xs text-zinc-700 mt-1">
                       مشخصات اولیه نمایشگاه و غرفه خود را وارد کنید تا کارشناسان {site.brandName} با شما تماس بگیرند.
                     </p>
                   </div>
 
-                  {/* Honeypot مخفی ضد ربات */}
                   <input
                     type="text"
                     tabIndex={-1}
@@ -498,7 +497,7 @@ export const FaqAndFinalContactSection: React.FC<FaqAndFinalContactProps> = ({
                   />
 
                   {submitError && (
-                    <div className="p-3.5 rounded-xl bg-red-50 border border-red-300 text-red-800 text-xs flex items-center gap-2">
+                    <div className="p-3.5 rounded-2xl bg-red-50 border border-red-300 text-red-800 text-xs flex items-center gap-2">
                       <AlertCircle className="w-4 h-4 shrink-0 text-red-600" />
                       <span>{submitError}</span>
                     </div>
@@ -506,7 +505,7 @@ export const FaqAndFinalContactSection: React.FC<FaqAndFinalContactProps> = ({
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-xs font-bold text-zinc-800 mb-1.5">
+                      <label className="block text-xs font-bold text-zinc-900 mb-1.5">
                         نام و نام خانوادگی *
                       </label>
                       <input
@@ -515,11 +514,11 @@ export const FaqAndFinalContactSection: React.FC<FaqAndFinalContactProps> = ({
                         value={formState.name}
                         onChange={(e) => setFormState({ ...formState, name: e.target.value })}
                         placeholder="نام شما"
-                        className="w-full px-4 py-3 rounded-xl bg-zinc-50 border border-zinc-300 focus:border-[#0b0b0e] outline-none text-sm text-zinc-950 placeholder:text-zinc-400"
+                        className="w-full px-4 py-3 rounded-2xl bg-white/85 border border-zinc-400 focus:border-[#0b0b0e] outline-none text-sm text-zinc-950 placeholder:text-zinc-500"
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-bold text-zinc-800 mb-1.5">
+                      <label className="block text-xs font-bold text-zinc-900 mb-1.5">
                         نام شرکت / برند
                       </label>
                       <input
@@ -527,14 +526,14 @@ export const FaqAndFinalContactSection: React.FC<FaqAndFinalContactProps> = ({
                         value={formState.company}
                         onChange={(e) => setFormState({ ...formState, company: e.target.value })}
                         placeholder="نام مجموعه شما"
-                        className="w-full px-4 py-3 rounded-xl bg-zinc-50 border border-zinc-300 focus:border-[#0b0b0e] outline-none text-sm text-zinc-950 placeholder:text-zinc-400"
+                        className="w-full px-4 py-3 rounded-2xl bg-white/85 border border-zinc-400 focus:border-[#0b0b0e] outline-none text-sm text-zinc-950 placeholder:text-zinc-500"
                       />
                     </div>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-xs font-bold text-zinc-800 mb-1.5">
+                      <label className="block text-xs font-bold text-zinc-900 mb-1.5">
                         شماره تماس *
                       </label>
                       <input
@@ -544,17 +543,17 @@ export const FaqAndFinalContactSection: React.FC<FaqAndFinalContactProps> = ({
                         value={formState.phone}
                         onChange={(e) => setFormState({ ...formState, phone: e.target.value })}
                         placeholder="0912..."
-                        className="w-full px-4 py-3 rounded-xl bg-zinc-50 border border-zinc-300 focus:border-[#0b0b0e] outline-none text-sm text-right text-zinc-950 placeholder:text-zinc-400"
+                        className="w-full px-4 py-3 rounded-2xl bg-white/85 border border-zinc-400 focus:border-[#0b0b0e] outline-none text-sm text-right text-zinc-950 placeholder:text-zinc-500"
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-bold text-zinc-800 mb-1.5">
+                      <label className="block text-xs font-bold text-zinc-900 mb-1.5">
                         محل برگزاری نمایشگاه
                       </label>
                       <select
                         value={formState.scope}
                         onChange={(e) => setFormState({ ...formState, scope: e.target.value })}
-                        className="w-full px-4 py-3 rounded-xl bg-zinc-50 border border-zinc-300 focus:border-[#0b0b0e] outline-none text-sm text-zinc-950"
+                        className="w-full px-4 py-3 rounded-2xl bg-white/85 border border-zinc-400 focus:border-[#0b0b0e] outline-none text-sm text-zinc-950"
                       >
                         <option>تهران (نمایشگاه بین‌المللی / شهر آفتاب / ایران‌مال)</option>
                         <option>سایر شهرهای ایران (اصفهان، مشهد، شیراز، تبریز، کیش...)</option>
@@ -565,7 +564,7 @@ export const FaqAndFinalContactSection: React.FC<FaqAndFinalContactProps> = ({
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-xs font-bold text-zinc-800 mb-1.5">
+                      <label className="block text-xs font-bold text-zinc-900 mb-1.5">
                         نام نمایشگاه
                       </label>
                       <input
@@ -573,11 +572,11 @@ export const FaqAndFinalContactSection: React.FC<FaqAndFinalContactProps> = ({
                         value={formState.exhibition}
                         onChange={(e) => setFormState({ ...formState, exhibition: e.target.value })}
                         placeholder="مثلاً: نمایشگاه صنعت ساختمان"
-                        className="w-full px-4 py-3 rounded-xl bg-zinc-50 border border-zinc-300 focus:border-[#0b0b0e] outline-none text-sm text-zinc-950 placeholder:text-zinc-400"
+                        className="w-full px-4 py-3 rounded-2xl bg-white/85 border border-zinc-400 focus:border-[#0b0b0e] outline-none text-sm text-zinc-950 placeholder:text-zinc-500"
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-bold text-zinc-800 mb-1.5">
+                      <label className="block text-xs font-bold text-zinc-900 mb-1.5">
                         متراژ حدودی غرفه (مترمربع)
                       </label>
                       <input
@@ -585,7 +584,7 @@ export const FaqAndFinalContactSection: React.FC<FaqAndFinalContactProps> = ({
                         value={formState.area}
                         onChange={(e) => setFormState({ ...formState, area: e.target.value })}
                         placeholder="مثلاً: ۴۸ مترمربع"
-                        className="w-full px-4 py-3 rounded-xl bg-zinc-50 border border-zinc-300 focus:border-[#0b0b0e] outline-none text-sm text-zinc-950 placeholder:text-zinc-400"
+                        className="w-full px-4 py-3 rounded-2xl bg-white/85 border border-zinc-400 focus:border-[#0b0b0e] outline-none text-sm text-zinc-950 placeholder:text-zinc-500"
                       />
                     </div>
                   </div>
@@ -605,9 +604,9 @@ export const FaqAndFinalContactSection: React.FC<FaqAndFinalContactProps> = ({
         </div>
       </section>
 
-      {/* Footer (پس‌زمینه سفید یکدست با فونت مشکی و نشان‌های مشکی-زرد) */}
-      <footer className="bg-white border-t border-zinc-200 pt-12 pb-24 md:pb-10 text-zinc-600">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+      {/* Footer فول‌واید روی #c5c5c5 */}
+      <footer className="w-full bg-[#c5c5c5] border-t border-zinc-400/60 pt-10 pb-24 md:pb-10 text-zinc-800">
+        <div className="w-full px-4 sm:px-6 lg:px-10 xl:px-14 space-y-6">
           <div className="flex flex-col md:flex-row items-center justify-between gap-4 text-xs">
             <div className="flex items-center gap-2.5">
               {site.logoUrl ? (
@@ -615,10 +614,10 @@ export const FaqAndFinalContactSection: React.FC<FaqAndFinalContactProps> = ({
                 <img
                   src={site.logoUrl}
                   alt={site.brandName}
-                  className="w-8 h-8 rounded-lg object-contain bg-[#0b0b0e] p-1 border border-zinc-800"
+                  className="w-8 h-8 rounded-2xl object-contain bg-[#0b0b0e] p-1 border border-zinc-800"
                 />
               ) : (
-                <span className="w-7 h-7 rounded-lg bg-[#0b0b0e] text-[#ffc808] font-black flex items-center justify-center">
+                <span className="w-8 h-8 rounded-2xl bg-[#0b0b0e] text-[#ffc808] font-black flex items-center justify-center">
                   T
                 </span>
               )}
@@ -637,7 +636,7 @@ export const FaqAndFinalContactSection: React.FC<FaqAndFinalContactProps> = ({
                     rel="noopener noreferrer"
                     title={soc.label}
                     aria-label={soc.label}
-                    className="w-9 h-9 rounded-xl bg-[#0b0b0e] hover:bg-zinc-800 text-[#ffc808] flex items-center justify-center transition-colors"
+                    className="w-9 h-9 rounded-2xl bg-[#0b0b0e] hover:bg-zinc-800 text-[#ffc808] flex items-center justify-center transition-colors"
                   >
                     {soc.icon}
                   </a>
@@ -646,7 +645,7 @@ export const FaqAndFinalContactSection: React.FC<FaqAndFinalContactProps> = ({
             )}
           </div>
 
-          <div className="pt-5 border-t border-zinc-200 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-zinc-500">
+          <div className="pt-5 border-t border-zinc-400/50 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-zinc-700">
             <p className="text-center sm:text-right">{site.officeAddress}</p>
             <p className="text-center sm:text-left">
               دارای گرید غرفه‌سازی نمایشگاه بین‌المللی تهران · تمامی حقوق متعلق به {site.brandName} است.
@@ -656,19 +655,19 @@ export const FaqAndFinalContactSection: React.FC<FaqAndFinalContactProps> = ({
       </footer>
 
       {/* Mobile Floating Action Bar */}
-      <div className="fixed bottom-3 inset-x-3 z-40 md:hidden">
-        <div className="glass-box rounded-2xl p-2 flex items-center gap-2 border border-zinc-300 shadow-xl">
+      <div className="fixed bottom-2.5 inset-x-2.5 z-40 md:hidden">
+        <div className="glass-box rounded-2xl p-2 flex items-center gap-2 border border-zinc-500/70 shadow-xl">
           <a
             href="#contact"
-            className="flex-1 py-3 px-3 rounded-xl bg-[#0b0b0e] text-[#ffc808] font-black text-xs text-center shadow-md"
+            className="flex-1 py-3 px-3 rounded-2xl bg-[#0b0b0e] text-[#ffc808] font-black text-xs text-center shadow-md"
           >
             دریافت مشاوره و استعلام قیمت
           </a>
           <a
             href={`tel:${site.salesPhone1}`}
-            className="py-3 px-4 rounded-xl bg-zinc-100 border border-zinc-300 text-zinc-950 font-bold text-xs flex items-center gap-1.5"
+            className="py-3 px-3.5 rounded-2xl bg-white/85 border border-zinc-400 text-zinc-950 font-bold text-xs flex items-center gap-1.5 shrink-0"
           >
-            <span className="w-5 h-5 rounded-full bg-[#0b0b0e] text-[#ffc808] flex items-center justify-center">
+            <span className="w-5 h-5 rounded-lg bg-[#0b0b0e] text-[#ffc808] flex items-center justify-center">
               <PhoneCall className="w-3 h-3" />
             </span>
             <span>تماس فوری</span>

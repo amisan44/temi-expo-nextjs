@@ -61,7 +61,7 @@ export const ProjectsShowcase: React.FC<ProjectsShowcaseProps> = ({ projects }) 
     return (
       <article
         key={`${project.id}-${keySuffix}`}
-        className="group glass-box rounded-2xl sm:rounded-3xl p-2.5 sm:p-3 flex flex-col justify-between border border-zinc-200 hover:border-zinc-950 transition-all duration-300"
+        className="group glass-box rounded-2xl p-2.5 sm:p-3 flex flex-col justify-between border border-zinc-400/60 hover:border-zinc-950 transition-all duration-300"
       >
         {/* بخش تصویر پروژه */}
         <div
@@ -89,7 +89,7 @@ export const ProjectsShowcase: React.FC<ProjectsShowcaseProps> = ({ projects }) 
             }
           }}
           title="برای بزرگ‌نمایی تصویر کلیک کنید"
-          className="relative aspect-video w-full rounded-xl sm:rounded-2xl overflow-hidden bg-[#121217] cursor-zoom-in"
+          className="relative aspect-video w-full rounded-2xl overflow-hidden bg-[#121217] cursor-zoom-in"
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
@@ -101,23 +101,23 @@ export const ProjectsShowcase: React.FC<ProjectsShowcaseProps> = ({ projects }) 
           <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent pointer-events-none" />
 
           {/* نشان نوع غرفه (زرد روی مشکی) */}
-          <span className="absolute top-2.5 right-2.5 px-2.5 py-1 rounded-full bg-[#0b0b0e] border border-[#ffc808]/45 text-[#ffc808] text-[10px] sm:text-[11px] font-extrabold">
+          <span className="absolute top-2.5 right-2.5 px-2.5 py-1 rounded-2xl bg-[#0b0b0e] border border-[#ffc808]/45 text-[#ffc808] text-[10px] sm:text-[11px] font-extrabold">
             {project.boothType}
           </span>
 
           {/* آیکون بزرگ‌نمایی تصویر */}
-          <span className="absolute top-2.5 left-2.5 w-8 h-8 rounded-xl bg-[#0b0b0e] text-[#ffc808] flex items-center justify-center transition-transform group-hover:scale-105">
+          <span className="absolute top-2.5 left-2.5 w-8 h-8 rounded-2xl bg-[#0b0b0e] text-[#ffc808] flex items-center justify-center transition-transform group-hover:scale-105">
             <ZoomIn className="w-4 h-4" />
           </span>
 
           {/* نشان متراژ */}
-          <span className="absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-lg bg-[#0b0b0e] text-white text-[10px] sm:text-xs font-bold flex items-center gap-1">
+          <span className="absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-xl bg-[#0b0b0e] text-white text-[10px] sm:text-xs font-bold flex items-center gap-1">
             <Maximize2 className="w-3 h-3 text-[#ffc808]" />
             <span>{project.boothArea}</span>
           </span>
         </div>
 
-        {/* بخش اطلاعات پورتفولیو با فونت مشکی روی کارت سفید */}
+        {/* بخش اطلاعات پورتفولیو */}
         <Link
           href={`/projects/${project.slug}`}
           target="_blank"
@@ -125,11 +125,11 @@ export const ProjectsShowcase: React.FC<ProjectsShowcaseProps> = ({ projects }) 
           className="block pt-3 px-1.5 pb-1 text-right group/link"
         >
           <div className="flex items-center justify-between gap-2 text-[11px]">
-            <span className="inline-block px-2 py-0.5 rounded-md bg-[#0b0b0e] text-[#ffc808] font-bold truncate max-w-[62%]">
+            <span className="inline-block px-2 py-0.5 rounded-xl bg-[#0b0b0e] text-[#ffc808] font-bold truncate max-w-[62%]">
               {project.exhibitionName}
             </span>
-            <span className="inline-flex items-center gap-1 text-zinc-600 font-semibold shrink-0">
-              <MapPin className="w-3 h-3 text-zinc-900" />
+            <span className="inline-flex items-center gap-1 text-zinc-700 font-semibold shrink-0">
+              <MapPin className="w-3 h-3 text-zinc-950" />
               {locationLabel}
             </span>
           </div>
@@ -138,13 +138,13 @@ export const ProjectsShowcase: React.FC<ProjectsShowcaseProps> = ({ projects }) 
             {project.title}
           </h3>
 
-          <div className="mt-2 pt-2 border-t border-zinc-200 flex items-center justify-between gap-2">
-            <span className="inline-flex items-center gap-1.5 text-[11px] text-zinc-700 font-semibold truncate">
-              <Building2 className="w-3.5 h-3.5 text-zinc-900 shrink-0" />
+          <div className="mt-2 pt-2 border-t border-zinc-400/40 flex items-center justify-between gap-2">
+            <span className="inline-flex items-center gap-1.5 text-[11px] text-zinc-800 font-semibold truncate">
+              <Building2 className="w-3.5 h-3.5 text-zinc-950 shrink-0" />
               <span className="truncate">{project.clientBrand}</span>
             </span>
 
-            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg bg-[#0b0b0e] text-[11px] font-extrabold text-[#ffc808] shrink-0">
+            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-xl bg-[#0b0b0e] text-[11px] font-extrabold text-[#ffc808] shrink-0">
               <span>مشاهده پروژه</span>
               <ArrowUpLeft className="w-3.5 h-3.5 transition-transform group-hover/link:-translate-x-0.5 group-hover/link:-translate-y-0.5" />
             </span>
@@ -158,11 +158,11 @@ export const ProjectsShowcase: React.FC<ProjectsShowcaseProps> = ({ projects }) 
     <section
       id="projects"
       aria-labelledby="projects-heading"
-      className="relative bg-white bg-dark-grid border-t border-zinc-200"
+      className="relative w-full bg-[#c5c5c5] bg-dark-grid border-t border-zinc-400/50"
     >
-      <ContainerStagger className="relative z-20 max-w-4xl mx-auto px-4 sm:px-6 pt-20 sm:pt-28 -mb-6 sm:-mb-10 text-center">
+      <ContainerStagger className="relative z-20 max-w-5xl mx-auto px-4 sm:px-6 pt-16 sm:pt-24 -mb-4 sm:-mb-8 text-center">
         <ContainerAnimated>
-          <span className="inline-flex items-center gap-2 text-xs font-extrabold px-4 py-1.5 rounded-full bg-[#0b0b0e] text-[#ffc808] mb-5 shadow-sm">
+          <span className="inline-flex items-center gap-2 text-xs font-extrabold px-4 py-1.5 rounded-2xl bg-[#0b0b0e] text-[#ffc808] mb-5 shadow-sm">
             <Layers className="w-3.5 h-3.5" />
             <span>پورتفولیو رسمی غرفه‌سازی تمی اکسپو</span>
           </span>
@@ -181,7 +181,7 @@ export const ProjectsShowcase: React.FC<ProjectsShowcaseProps> = ({ projects }) 
         </ContainerAnimated>
 
         <ContainerAnimated className="my-5 max-w-3xl mx-auto">
-          <div className="space-y-2 text-sm sm:text-[15.5px] text-zinc-700 font-light leading-8">
+          <div className="space-y-2 text-sm sm:text-[15.5px] text-zinc-900 font-light leading-8">
             <p className="!text-center [text-align-last:center]">
               مشاهده پروژه‌های واقعی یکی از بهترین راه‌ها برای شناخت کیفیت طراحی، دقت ساخت و توان اجرایی یک شرکت غرفه‌سازی است. در این بخش می‌توانید نمونه‌هایی از پروژه‌های طراحی و ساخت غرفه نمایشگاهی{" "}
               <strong className="text-zinc-950 font-bold">تمی اکسپو</strong> را مشاهده کنید؛ با کلیک روی تصویر هر پروژه عکس بزرگ‌نمایی می‌شود و با کلیک روی عنوان کارت، صفحه اختصاصی همان پروژه در تب جدید باز می‌گردد.
@@ -202,9 +202,9 @@ export const ProjectsShowcase: React.FC<ProjectsShowcaseProps> = ({ projects }) 
 
           <a
             href="#contact"
-            className="inline-flex items-center gap-2 px-5 py-3.5 rounded-2xl bg-zinc-100 border border-zinc-300 hover:border-zinc-950 text-zinc-950 font-bold text-xs sm:text-sm transition-all"
+            className="inline-flex items-center gap-2 px-5 py-3.5 rounded-2xl glass-box hover:border-zinc-950 text-zinc-950 font-bold text-xs sm:text-sm transition-all"
           >
-            <span className="w-5 h-5 rounded-full bg-[#0b0b0e] text-[#ffc808] flex items-center justify-center">
+            <span className="w-5 h-5 rounded-lg bg-[#0b0b0e] text-[#ffc808] flex items-center justify-center">
               <PhoneCall className="w-3 h-3" />
             </span>
             <span>استعلام هزینه پروژه مشابه</span>
@@ -212,8 +212,8 @@ export const ProjectsShowcase: React.FC<ProjectsShowcaseProps> = ({ projects }) 
         </ContainerAnimated>
       </ContainerStagger>
 
-      {/* گالری سه‌بعدی اسکرولی برای دسکتاپ و تبلت */}
-      <div className="hidden md:block max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      {/* گالری سه‌بعدی اسکرولی فول‌واید برای دسکتاپ و تبلت */}
+      <div className="hidden md:block w-full px-4 sm:px-6 lg:px-10 xl:px-14">
         <ContainerScroll className="relative h-[270vh]">
           <ContainerSticky className="h-svh flex items-center py-8">
             <GalleryContainer>
@@ -234,7 +234,7 @@ export const ProjectsShowcase: React.FC<ProjectsShowcaseProps> = ({ projects }) 
       </div>
 
       {/* نمایش ریسپانسیو و روان در موبایل */}
-      <div className="md:hidden max-w-xl mx-auto px-4 pt-12 pb-20 space-y-4 relative z-10">
+      <div className="md:hidden w-full px-4 pt-10 pb-16 space-y-4 relative z-10">
         {items.map((proj, idx) => renderPortfolioCard(proj, `mob-${idx}`))}
       </div>
 
@@ -253,13 +253,13 @@ export const ProjectsShowcase: React.FC<ProjectsShowcaseProps> = ({ projects }) 
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.92, opacity: 0 }}
               onClick={(e) => e.stopPropagation()}
-              className="relative max-w-5xl w-full bg-white border-2 border-[#0b0b0e] rounded-3xl overflow-hidden shadow-2xl"
+              className="relative max-w-5xl w-full bg-[#e6e6e8] border-2 border-[#0b0b0e] rounded-2xl overflow-hidden shadow-2xl"
             >
               <button
                 type="button"
                 aria-label="بستن بزرگ‌نمایی"
                 onClick={() => setLightboxItem(null)}
-                className="absolute top-4 left-4 z-20 w-10 h-10 rounded-full bg-[#0b0b0e] text-[#ffc808] flex items-center justify-center"
+                className="absolute top-4 left-4 z-20 w-10 h-10 rounded-2xl bg-[#0b0b0e] text-[#ffc808] flex items-center justify-center"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -273,12 +273,12 @@ export const ProjectsShowcase: React.FC<ProjectsShowcaseProps> = ({ projects }) 
                 />
               </div>
 
-              <div className="p-4 sm:p-5 bg-white border-t border-zinc-200 flex flex-wrap items-center justify-between gap-3">
+              <div className="p-4 sm:p-5 bg-[#e6e6e8] border-t border-zinc-400/50 flex flex-wrap items-center justify-between gap-3">
                 <div className="text-right">
                   <h4 className="text-sm sm:text-base font-black text-zinc-950">
                     {lightboxItem.title}
                   </h4>
-                  <p className="text-xs text-zinc-600 mt-0.5">{lightboxItem.subtitle}</p>
+                  <p className="text-xs text-zinc-700 mt-0.5">{lightboxItem.subtitle}</p>
                 </div>
 
                 <Link
@@ -286,7 +286,7 @@ export const ProjectsShowcase: React.FC<ProjectsShowcaseProps> = ({ projects }) 
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => setLightboxItem(null)}
-                  className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#0b0b0e] text-[#ffc808] font-black text-xs transition-all"
+                  className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-2xl bg-[#0b0b0e] text-[#ffc808] font-black text-xs transition-all"
                 >
                   <span>مشاهده صفحه کامل نمونه پروژه</span>
                   <ArrowUpLeft className="w-4 h-4" />

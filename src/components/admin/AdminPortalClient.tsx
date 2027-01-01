@@ -38,6 +38,7 @@ import {
   DEFAULT_SITE_SETTINGS,
   DEFAULT_ABOUT_INNER_IMAGES,
   DEFAULT_ABOUT_OUTER_IMAGES,
+  DEFAULT_INTERNATIONAL_IMAGES,
 } from '@/lib/types';
 import { AdminProjectsManager } from './AdminProjectsManager';
 
@@ -87,6 +88,7 @@ export const AdminPortalClient: React.FC<AdminPortalClientProps> = ({
   const [newMenu, setNewMenu] = useState({ label: '', href: '#', openInNewTab: false });
   const [newInnerImgUrl, setNewInnerImgUrl] = useState('');
   const [newOuterImgUrl, setNewOuterImgUrl] = useState('');
+  const [newIntlImgUrl, setNewIntlImgUrl] = useState('');
 
   // New SEO Page Form modal/box
   const [addingSeoPage, setAddingSeoPage] = useState(false);
@@ -203,10 +205,10 @@ export const AdminPortalClient: React.FC<AdminPortalClientProps> = ({
     reader.readAsDataURL(file);
   };
 
-  /* ---------------- آپلود چندتایی تصاویر دایره‌های چرخشی بخش معرفی تمی اکسپو ---------------- */
+  /* ---------------- آپلود چندتایی تصاویر دایره‌های چرخشی معرفی و غرفه‌های خارجی بین‌المللی ---------------- */
   const handleAboutRingFileUpload = (
     e: React.ChangeEvent<HTMLInputElement>,
-    ringField: 'aboutInnerImages' | 'aboutOuterImages',
+    ringField: 'aboutInnerImages' | 'aboutOuterImages' | 'internationalImages',
   ) => {
     const files = Array.from(e.target.files || []);
     if (files.length === 0) return;
@@ -231,7 +233,7 @@ export const AdminPortalClient: React.FC<AdminPortalClientProps> = ({
   };
 
   const handleAddAboutRingUrl = (
-    ringField: 'aboutInnerImages' | 'aboutOuterImages',
+    ringField: 'aboutInnerImages' | 'aboutOuterImages' | 'internationalImages',
     rawUrl: string,
     clearFn: () => void,
   ) => {
@@ -245,7 +247,7 @@ export const AdminPortalClient: React.FC<AdminPortalClientProps> = ({
   };
 
   const handleRemoveAboutRingImage = (
-    ringField: 'aboutInnerImages' | 'aboutOuterImages',
+    ringField: 'aboutInnerImages' | 'aboutOuterImages' | 'internationalImages',
     idx: number,
   ) => {
     setSettings((prev) => ({
@@ -627,7 +629,7 @@ export const AdminPortalClient: React.FC<AdminPortalClientProps> = ({
             </span>
             {newLeadsCount > 0 && (
               <span
-                className={`px-2 py-0.5 rounded-full text-[11px] font-black ${
+                className={`px-2 py-0.5 rounded-2xl text-[11px] font-black ${
                   activeTab === 'leads' ? 'bg-[#0b0b0e] text-[#ffc808]' : 'bg-[#ffc808] text-[#0b0b0e]'
                 }`}
               >
@@ -650,7 +652,7 @@ export const AdminPortalClient: React.FC<AdminPortalClientProps> = ({
               <span>مدیریت نمونه پروژه‌ها</span>
             </span>
             <span
-              className={`px-2 py-0.5 rounded-full text-[11px] font-black ${
+              className={`px-2 py-0.5 rounded-2xl text-[11px] font-black ${
                 activeTab === 'projects'
                   ? 'bg-[#0b0b0e] text-[#ffc808]'
                   : 'bg-white/10 text-zinc-200'
@@ -771,7 +773,7 @@ export const AdminPortalClient: React.FC<AdminPortalClientProps> = ({
                         <div>
                           <div className="flex flex-wrap items-center gap-2.5">
                             <span className="text-base font-black text-white">{lead.fullName}</span>
-                            <span className={`px-2.5 py-0.5 rounded-full text-[11px] font-bold ${statusBadge[lead.status].cls}`}>
+                            <span className={`px-2.5 py-0.5 rounded-2xl text-[11px] font-bold ${statusBadge[lead.status].cls}`}>
                               {statusBadge[lead.status].label}
                             </span>
                           </div>
@@ -1284,7 +1286,7 @@ export const AdminPortalClient: React.FC<AdminPortalClientProps> = ({
                       {(settings.aboutInnerImages || []).map((imgSrc, idx) => (
                         <div
                           key={`inner-${idx}`}
-                          className="group relative aspect-square rounded-full overflow-hidden border border-[#ffc808]/40 bg-zinc-900"
+                          className="group relative aspect-square rounded-2xl overflow-hidden border border-[#ffc808]/40 bg-zinc-900"
                         >
                           <img
                             src={imgSrc}
@@ -1365,7 +1367,7 @@ export const AdminPortalClient: React.FC<AdminPortalClientProps> = ({
                       {(settings.aboutOuterImages || []).map((imgSrc, idx) => (
                         <div
                           key={`outer-${idx}`}
-                          className="group relative aspect-square rounded-full overflow-hidden border border-[#ffc808]/40 bg-zinc-900"
+                          className="group relative aspect-square rounded-2xl overflow-hidden border border-[#ffc808]/40 bg-zinc-900"
                         >
                           <img
                             src={imgSrc}
@@ -1383,6 +1385,98 @@ export const AdminPortalClient: React.FC<AdminPortalClientProps> = ({
                         </div>
                       ))}
                     </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* بخش ۵: مدیریت تصاویر غرفه‌های خارجی در بخش بین‌المللی (EdgeBlurMarqueeHero) */}
+              <div className="space-y-4 pt-5 border-t border-white/10">
+                <div>
+                  <h3 className="text-sm font-black text-[#ffc808]">
+                    ۵. بخش «غرفه‌سازی در نمایشگاه‌های بین‌المللی خارج از کشور» (عکس‌های متحرک سه‌ردیفه غرفه‌های خارجی)
+                  </h3>
+                  <p className="text-[11px] text-zinc-400 mt-0.5">
+                    تصاویر غرفه‌های کارشده در خارج از کشور که در ۳ ردیف روان با افکت محوشدگی لبه‌ها نمایش داده می‌شوند را از اینجا آپلود، حذف یا ویرایش کنید. (همچنین عکس‌های پروژه‌هایی که در تب «نمونه پروژه‌ها» موقعیت آن‌ها «خارج از ایران» باشد نیز به صورت خودکار به این بخش اضافه می‌شوند.)
+                  </p>
+                </div>
+
+                <div className="p-4 rounded-2xl bg-black/45 border border-white/10 space-y-3">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="text-xs font-bold text-white">
+                      لیست تصاویر اختصاصی غرفه‌های خارجی ({(settings.internationalImages || []).length} تصویر)
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setSettings({
+                          ...settings,
+                          internationalImages: DEFAULT_INTERNATIONAL_IMAGES,
+                        })
+                      }
+                      className="text-[11px] text-zinc-400 hover:text-[#ffc808]"
+                    >
+                      بازگردانی تصاویر پیش‌فرض بین‌المللی
+                    </button>
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-2">
+                    <label className="cursor-pointer inline-flex items-center gap-1.5 px-3.5 py-2 rounded-2xl bg-[#ffc808]/15 border border-[#ffc808]/40 text-[#ffc808] text-xs font-bold hover:bg-[#ffc808] hover:text-[#0b0b0e] transition-colors">
+                      <Upload className="w-3.5 h-3.5" />
+                      <span>آپلود یک یا چند عکس غرفه خارجی</span>
+                      <input
+                        type="file"
+                        accept="image/*"
+                        multiple
+                        onChange={(e) => handleAboutRingFileUpload(e, 'internationalImages')}
+                        className="hidden"
+                      />
+                    </label>
+                  </div>
+
+                  <div className="flex items-center gap-2">
+                    <input
+                      type="text"
+                      dir="ltr"
+                      value={newIntlImgUrl}
+                      onChange={(e) => setNewIntlImgUrl(e.target.value)}
+                      placeholder="/images/project-frankfurt.jpg"
+                      className="flex-1 px-3 py-2 rounded-2xl bg-black/60 border border-white/10 text-xs text-left text-zinc-200"
+                    />
+                    <button
+                      type="button"
+                      onClick={() =>
+                        handleAddAboutRingUrl('internationalImages', newIntlImgUrl, () =>
+                          setNewIntlImgUrl(''),
+                        )
+                      }
+                      className="px-3.5 py-2 rounded-2xl bg-white/10 hover:bg-[#ffc808] hover:text-[#0b0b0e] text-xs font-bold inline-flex items-center gap-1"
+                    >
+                      <Plus className="w-3.5 h-3.5" />
+                      <span>افزودن لینک عکس</span>
+                    </button>
+                  </div>
+
+                  <div className="grid grid-cols-3 sm:grid-cols-6 gap-2.5 max-h-56 overflow-y-auto pt-1">
+                    {(settings.internationalImages || []).map((imgSrc, idx) => (
+                      <div
+                        key={`intl-${idx}`}
+                        className="group relative aspect-[4/3] rounded-2xl overflow-hidden border border-[#ffc808]/40 bg-zinc-900"
+                      >
+                        <img
+                          src={imgSrc}
+                          alt=""
+                          className="w-full h-full object-cover"
+                        />
+                        <button
+                          type="button"
+                          onClick={() => handleRemoveAboutRingImage('internationalImages', idx)}
+                          title="حذف تصویر"
+                          className="absolute inset-0 bg-black/75 opacity-0 group-hover:opacity-100 flex items-center justify-center text-red-300 transition-opacity"
+                        >
+                          <Trash2 className="w-4 h-4" />
+                        </button>
+                      </div>
+                    ))}
                   </div>
                 </div>
               </div>

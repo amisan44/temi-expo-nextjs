@@ -444,7 +444,7 @@ export const AdminProjectsManager: React.FC<AdminProjectsManagerProps> = ({
                             galleryImages: prev.galleryImages.filter((_, idx) => idx !== i),
                           }))
                         }
-                        className="absolute -top-1.5 -left-1.5 w-5 h-5 rounded-full bg-red-600 text-white flex items-center justify-center text-[10px]"
+                        className="absolute -top-1.5 -left-1.5 w-5 h-5 rounded-2xl bg-red-600 text-white flex items-center justify-center text-[10px]"
                       >
                         ×
                       </button>

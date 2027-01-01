@@ -311,7 +311,7 @@ export const ClosingBoothSphereBackdrop: React.FC<ClosingBoothSphereBackdropProp
                   tileEls.current[i] = el;
                 }}
                 data-booth-tile={i}
-                className="absolute overflow-hidden rounded-xl border border-zinc-900/20 bg-[#111115] shadow-md will-change-transform"
+                className="absolute overflow-hidden rounded-2xl border border-zinc-900/25 bg-[#111115] shadow-md will-change-transform"
                 style={{
                   width: lay.w,
                   height: lay.h,
@@ -336,18 +336,18 @@ export const ClosingBoothSphereBackdrop: React.FC<ClosingBoothSphereBackdropProp
         </div>
       </div>
 
-      {/* Readability radial & vertical scrim adapted for the global WHITE theme so the turning booth sphere frames the contact section cleanly */}
+      {/* Readability radial & vertical scrim adapted for the global #c5c5c5 theme */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.88)_0%,rgba(255,255,255,0.58)_55%,rgba(255,255,255,0.82)_100%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(197,197,197,0.88)_0%,rgba(197,197,197,0.56)_55%,rgba(197,197,197,0.84)_100%)]"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-white to-transparent"
+        className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-[#c5c5c5] to-transparent"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-white to-transparent"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#c5c5c5] to-transparent"
       />
 
       {/* Optional Lightbox when user clicks an exposed booth tile in the sphere */}

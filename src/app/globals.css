@@ -7,6 +7,7 @@
     --temi-black: #0b0b0e;
     --temi-charcoal: #404041;
     --temi-gold: #ffc808;
+    --temi-bg: #c5c5c5;
   }
 
   html,
@@ -22,17 +23,19 @@
 
   html {
     scroll-behavior: smooth;
-    background-color: #ffffff;
+    background-color: #c5c5c5;
     color: #0b0b0e;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
   }
 
   body {
-    background-color: #ffffff;
-    color: #18181b;
+    background-color: #c5c5c5;
+    color: #0b0b0e;
     font-weight: 300;
     font-feature-settings: "ss01";
+    overflow-x: hidden;
   }
 
   /* رعایت دقیق سلسله‌مراتب ضخامت فونت وزیر در کل صفحه */
@@ -70,63 +73,63 @@
   }
 }
 
-/* Light Architectural Blueprint Grid on Pure White */
+/* Architectural Blueprint Grid on #c5c5c5 */
 .bg-dark-grid {
   background-size: 52px 52px;
   background-image:
-    linear-gradient(to right, rgba(15, 23, 42, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(15, 23, 42, 0.045) 1px, transparent 1px);
+    linear-gradient(to right, rgba(11, 11, 14, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(11, 11, 14, 0.06) 1px, transparent 1px);
 }
 
 .bg-dark-dots {
-  background-image: radial-gradient(rgba(15, 23, 42, 0.09) 1px, transparent 1px);
+  background-image: radial-gradient(rgba(11, 11, 14, 0.12) 1px, transparent 1px);
   background-size: 28px 28px;
 }
 
-/* Clean Frosted Glassmorphism System on Pure White */
+/* Clean Frosted Architectural Surfaces on #c5c5c5 */
 .glass-box {
   background: linear-gradient(
     135deg,
-    rgba(255, 255, 255, 0.92) 0%,
-    rgba(250, 250, 252, 0.96) 55%,
-    rgba(244, 244, 248, 0.92) 100%
+    rgba(244, 244, 246, 0.92) 0%,
+    rgba(234, 234, 238, 0.94) 55%,
+    rgba(226, 226, 230, 0.92) 100%
   );
   backdrop-filter: blur(22px) saturate(165%);
   -webkit-backdrop-filter: blur(22px) saturate(165%);
-  border: 1px solid rgba(15, 23, 42, 0.1);
+  border: 1px solid rgba(11, 11, 14, 0.14);
   box-shadow:
-    0 20px 50px -18px rgba(15, 23, 42, 0.1),
-    inset 0 1px 1px rgba(255, 255, 255, 0.9);
+    0 20px 50px -18px rgba(11, 11, 14, 0.16),
+    inset 0 1px 1px rgba(255, 255, 255, 0.65);
 }
 
 .glass-box:hover {
-  border-color: rgba(11, 11, 14, 0.25);
+  border-color: rgba(11, 11, 14, 0.34);
 }
 
-/* هایلایت ویژه با کنتراست مشکی و طلایی روی پس‌زمینه سفید */
+/* هایلایت ویژه با کنتراست مشکی و طلایی روی پس‌زمینه #c5c5c5 */
 .glass-box-gold {
   background: linear-gradient(
     135deg,
-    rgba(255, 255, 255, 0.96) 0%,
-    rgba(249, 249, 251, 0.98) 100%
+    rgba(248, 248, 250, 0.96) 0%,
+    rgba(238, 238, 242, 0.98) 100%
   );
   backdrop-filter: blur(24px) saturate(180%);
   -webkit-backdrop-filter: blur(24px) saturate(180%);
   border: 2px solid #0b0b0e;
   box-shadow:
-    0 24px 60px -18px rgba(11, 11, 14, 0.18),
+    0 24px 60px -18px rgba(11, 11, 14, 0.22),
     0 6px 0 0 #ffc808;
 }
 
 .glass-pill-dark {
-  background: rgba(244, 244, 246, 0.92);
+  background: rgba(236, 236, 240, 0.92);
   backdrop-filter: blur(16px) saturate(160%);
   -webkit-backdrop-filter: blur(16px) saturate(160%);
-  border: 1px solid rgba(15, 23, 42, 0.12);
-  box-shadow: 0 8px 20px -8px rgba(15, 23, 42, 0.08);
+  border: 1px solid rgba(11, 11, 14, 0.16);
+  box-shadow: 0 8px 20px -8px rgba(11, 11, 14, 0.12);
 }
 
-/* بج مشکی برای متن‌های زرد تا در پس‌زمینه سفید ۱۰۰٪ خوانا باشند */
+/* بج مشکی برای متن‌های زرد تا ۱۰۰٪ خوانا باشند */
 .badge-gold-on-black {
   background-color: #0b0b0e;
   color: #ffc808;
@@ -147,17 +150,17 @@
   animation: glassSweep 1.15s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Custom Light Scrollbar */
+/* Custom Scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #f4f4f6;
+  background: #b8b8b8;
 }
 ::-webkit-scrollbar-thumb {
   background: #0b0b0e;
-  border-radius: 999px;
+  border-radius: 16px;
 }
 ::-webkit-scrollbar-thumb:hover {
   background: #404041;
@@ -166,7 +169,7 @@
 /* Scrubbable 3D Booth Hero Timeline Slider */
 .timeline-range::-webkit-slider-runnable-track {
   height: 4px;
-  border-radius: 999px;
+  border-radius: 16px;
   background: linear-gradient(
     to right,
     #ffc808 0%,
@@ -182,7 +185,7 @@
   margin-top: -5px;
   height: 14px;
   width: 14px;
-  border-radius: 999px;
+  border-radius: 6px;
   background: #f4ead5;
   border: 3px solid #ffc808;
   box-shadow: 0 0 0 3px rgba(255, 200, 8, 0.18);
@@ -195,42 +198,6 @@
 
 .timeline-range::-moz-range-track {
   height: 4px;
-  border-radius: 999px;
+  border-radius: 16px;
   background: rgba(255, 255, 255, 0.18);
-}
-
-.timeline-range::-moz-range-progress {
-  height: 4px;
-  border-radius: 999px;
-  background: #ffc808;
-}
-
-.timeline-range::-moz-range-thumb {
-  height: 14px;
-  width: 14px;
-  border-radius: 999px;
-  background: #f4ead5;
-  border: 3px solid #ffc808;
-}
-
-.timeline-range:focus-visible {
-  outline: 2px solid #ffc808;
-  outline-offset: 4px;
-  border-radius: 999px;
-}
-
-.filmstrip-scroll {
-  scrollbar-width: thin;
-  scrollbar-color: #ffc808 #141815;
-}
-.filmstrip-scroll::-webkit-scrollbar {
-  height: 6px;
-}
-.filmstrip-scroll::-webkit-scrollbar-track {
-  background: #141815;
-  border-radius: 999px;
-}
-.filmstrip-scroll::-webkit-scrollbar-thumb {
-  background: #ffc808;
-  border-radius: 999px;
 }

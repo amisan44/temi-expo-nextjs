@@ -5,9 +5,9 @@ export default function NotFoundPage() {
   return (
     <div
       dir="rtl"
-      className="min-h-screen bg-white bg-dark-grid flex items-center justify-center p-6 text-zinc-950"
+      className="min-h-screen bg-[#c5c5c5] bg-dark-grid flex items-center justify-center p-6 text-zinc-950"
     >
-      <div className="max-w-md w-full glass-box rounded-3xl p-8 text-center space-y-5">
+      <div className="max-w-md w-full glass-box rounded-2xl p-8 text-center space-y-5">
         <div className="w-16 h-16 rounded-2xl bg-[#0b0b0e] text-[#ffc808] mx-auto flex items-center justify-center shadow-lg">
           <ShieldAlert className="w-8 h-8" />
         </div>

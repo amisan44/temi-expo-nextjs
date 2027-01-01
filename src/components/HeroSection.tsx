@@ -16,25 +16,22 @@ export const HeroSection: React.FC = () => {
     <section
       id="hero"
       aria-labelledby="hero-heading"
-      className="relative pt-28 sm:pt-36 pb-20 sm:pb-28 overflow-hidden bg-white bg-dark-grid"
+      className="relative w-full pt-24 sm:pt-32 pb-16 sm:pb-24 overflow-hidden bg-[#c5c5c5] bg-dark-grid"
     >
-      {/* Subtle architectural soft glow on white */}
-      <div className="pointer-events-none absolute -top-28 right-0 w-[340px] sm:w-[540px] h-[340px] sm:h-[540px] rounded-full bg-zinc-100 blur-[110px]" />
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-10 items-center">
-          {/* ستون سمت راست: متن‌ها، نشان‌های اعتماد و دکمه‌های تمی اکسپو با پس‌زمینه سفید و متن مشکی */}
-          <div className="lg:col-span-5 xl:col-span-6 text-right">
-            {/* Eyebrow (زرد روی پس‌زمینه مشکی) */}
+      <div className="w-full px-4 sm:px-6 lg:px-10 xl:px-14 relative z-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+          {/* ستون سمت راست: متن‌ها، نشان‌های اعتماد و دکمه‌های تمی اکسپو */}
+          <div className="lg:col-span-5 xl:col-span-5 text-right">
+            {/* Eyebrow (زرد روی پس‌زمینه مشکی با rounded-2xl) */}
             <motion.div
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5 }}
-              className="inline-flex items-center gap-2.5 bg-[#0b0b0e] px-4 py-2 rounded-full mb-5 shadow-md"
+              className="inline-flex items-center gap-2.5 bg-[#0b0b0e] px-4 py-2 rounded-2xl mb-5 shadow-md"
             >
               <span className="relative flex h-2.5 w-2.5">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#ffc808] opacity-85" />
-                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#ffc808]" />
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-sm bg-[#ffc808] opacity-85" />
+                <span className="relative inline-flex rounded-sm h-2.5 w-2.5 bg-[#ffc808]" />
               </span>
               <span className="text-xs sm:text-sm font-extrabold text-[#ffc808]">
                 طراحی، ساخت و اجرای غرفه‌های نمایشگاهی
@@ -47,7 +44,7 @@ export const HeroSection: React.FC = () => {
               initial={{ opacity: 0, y: 22 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.07 }}
-              className="text-3xl sm:text-5xl xl:text-[50px] font-black text-zinc-950 leading-[1.36] sm:leading-[1.28]"
+              className="text-2xl sm:text-4xl xl:text-[48px] font-black text-zinc-950 leading-[1.38] sm:leading-[1.3]"
             >
               طراحی و ساخت غرفه نمایشگاهی با{' '}
               <span className="inline-block bg-[#0b0b0e] text-[#ffc808] px-3.5 py-0.5 rounded-2xl shadow-sm">
@@ -55,17 +52,17 @@ export const HeroSection: React.FC = () => {
               </span>
             </motion.h1>
 
-            {/* 3 Core Paragraphs (Exact Content, Black/Dark Zinc on White) */}
+            {/* 3 Core Paragraphs */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.65, delay: 0.14 }}
-              className="mt-5 space-y-4 text-sm sm:text-[15.5px] text-zinc-700 font-light leading-8"
+              className="mt-5 space-y-4 text-sm sm:text-[15.5px] text-zinc-900 font-light leading-8"
             >
               <p>
                 حضور در نمایشگاه فرصتی ارزشمند برای معرفی برند، نمایش توانمندی‌ها و ایجاد ارتباط با مشتریان و شرکای
                 تجاری است. <strong className="text-zinc-950 font-bold">تمی اکسپو</strong> با{' '}
-                <strong className="inline-block bg-[#0b0b0e] text-[#ffc808] px-2 py-0.5 rounded-lg font-extrabold text-xs sm:text-sm">
+                <strong className="inline-block bg-[#0b0b0e] text-[#ffc808] px-2 py-0.5 rounded-xl font-extrabold text-xs sm:text-sm">
                   ۱۵ سال تجربه در صنعت غرفه‌سازی
                 </strong>
                 ، طراحی و اجرای غرفه‌های نمایشگاهی را از مرحله ایده‌پردازی و طراحی سه‌بعدی تا ساخت، نصب و جمع‌آوری بر عهده می‌گیرد.
@@ -75,13 +72,13 @@ export const HeroSection: React.FC = () => {
                 و <strong className="text-zinc-950 font-semibold">اجرای مستقیم پروژه‌ها</strong>، غرفه‌هایی متناسب با هویت
                 برند، اهداف تجاری و بودجه شما طراحی و اجرا می‌کنیم.
               </p>
-              <p className="text-zinc-800 font-normal">
+              <p className="text-zinc-950 font-normal">
                 از غرفه‌های اختصاصی و مدرن در نمایشگاه‌های تهران تا پروژه‌های نمایشگاهی در سراسر ایران و خارج از کشور،
                 تمی اکسپو همراه شماست.
               </p>
             </motion.div>
 
-            {/* 3 Trust Badges (زرد فقط روی کادر آیکون مشکی) */}
+            {/* 3 Trust Badges */}
             <motion.div
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
@@ -89,14 +86,14 @@ export const HeroSection: React.FC = () => {
               className="mt-7 grid grid-cols-1 sm:grid-cols-3 gap-3"
             >
               <div className="glass-box rounded-2xl p-3.5 flex items-center gap-2.5">
-                <div className="w-9 h-9 rounded-xl bg-[#0b0b0e] text-[#ffc808] flex items-center justify-center shrink-0">
+                <div className="w-9 h-9 rounded-2xl bg-[#0b0b0e] text-[#ffc808] flex items-center justify-center shrink-0">
                   <Award className="w-4 h-4" />
                 </div>
                 <span className="text-xs sm:text-[13px] font-extrabold text-zinc-950">۱۵ سال تجربه</span>
               </div>
 
               <div className="glass-box rounded-2xl p-3.5 flex items-center gap-2.5">
-                <div className="w-9 h-9 rounded-xl bg-[#0b0b0e] text-[#ffc808] flex items-center justify-center shrink-0">
+                <div className="w-9 h-9 rounded-2xl bg-[#0b0b0e] text-[#ffc808] flex items-center justify-center shrink-0">
                   <ShieldCheck className="w-4 h-4" />
                 </div>
                 <span className="text-xs sm:text-[13px] font-extrabold text-zinc-950">
@@ -105,7 +102,7 @@ export const HeroSection: React.FC = () => {
               </div>
 
               <div className="glass-box rounded-2xl p-3.5 flex items-center gap-2.5">
-                <div className="w-9 h-9 rounded-xl bg-[#0b0b0e] text-[#ffc808] flex items-center justify-center shrink-0">
+                <div className="w-9 h-9 rounded-2xl bg-[#0b0b0e] text-[#ffc808] flex items-center justify-center shrink-0">
                   <Wrench className="w-4 h-4" />
                 </div>
                 <span className="text-xs sm:text-[13px] font-extrabold text-zinc-950">
@@ -132,9 +129,9 @@ export const HeroSection: React.FC = () => {
 
               <a
                 href="#projects"
-                className="inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-2xl bg-zinc-900/5 border border-zinc-300 hover:border-zinc-950 text-zinc-950 font-bold text-sm sm:text-base transition-all"
+                className="inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-2xl glass-box hover:border-zinc-950 text-zinc-950 font-bold text-sm sm:text-base transition-all"
               >
-                <span className="w-6 h-6 rounded-lg bg-[#0b0b0e] text-[#ffc808] flex items-center justify-center">
+                <span className="w-6 h-6 rounded-xl bg-[#0b0b0e] text-[#ffc808] flex items-center justify-center">
                   <Layers className="w-3.5 h-3.5" />
                 </span>
                 <span>مشاهده نمونه پروژه‌ها</span>
@@ -142,12 +139,12 @@ export const HeroSection: React.FC = () => {
             </motion.div>
           </div>
 
-          {/* ستون سمت چپ: صحنه سه‌بعدی WebGL/Three.js (داخل استیج مشکی خودش تا مدل ۳ بعدی و المنت‌های زرد بدرخشند) */}
+          {/* ستون سمت چپ: صحنه سه‌بعدی WebGL/Three.js فول‌واید */}
           <motion.div
             initial={{ opacity: 0, scale: 0.96, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             transition={{ duration: 0.75, delay: 0.14 }}
-            className="lg:col-span-7 xl:col-span-6"
+            className="lg:col-span-7 xl:col-span-7 w-full"
           >
             <BoothHeroStage />
           </motion.div>
