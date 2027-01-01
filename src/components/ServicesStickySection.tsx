@@ -75,7 +75,7 @@ export const ServicesStickySection: React.FC = () => {
       sectionTitle={
         <>
           خدمات غرفه‌سازی{' '}
-          <span className="inline-block bg-[#0b0b0e] text-[#ffc808] px-3 py-0.5 rounded-xl">
+          <span className="inline-block bg-gray-600 text-[#ffc808] px-3 py-0.5 rounded-2xl">
             تمی اکسپو
           </span>
         </>

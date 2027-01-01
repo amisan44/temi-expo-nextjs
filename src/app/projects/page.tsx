@@ -42,7 +42,7 @@ export default async function AllProjectsPage() {
         <section className="w-full px-4 sm:px-6 lg:px-10 xl:px-14 pb-20">
           <div className="text-center max-w-4xl mx-auto mb-10 space-y-4">
             <div className="flex flex-wrap items-center justify-center gap-3">
-              <span className="inline-flex items-center gap-2 text-xs font-extrabold px-4 py-1.5 rounded-2xl bg-[#0b0b0e] text-[#ffc808]">
+              <span className="inline-flex items-center gap-2 text-xs font-extrabold px-4 py-1.5 rounded-2xl bg-gray-600 text-[#ffc808]">
                 <Layers className="w-3.5 h-3.5" />
                 <span>آرشیو کامل پورتفولیو {settings.brandName}</span>
               </span>

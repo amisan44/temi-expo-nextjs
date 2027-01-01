@@ -101,17 +101,17 @@ export const ProjectsShowcase: React.FC<ProjectsShowcaseProps> = ({ projects }) 
           <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent pointer-events-none" />
 
           {/* نشان نوع غرفه (زرد روی مشکی) */}
-          <span className="absolute top-2.5 right-2.5 px-2.5 py-1 rounded-2xl bg-[#0b0b0e] border border-[#ffc808]/45 text-[#ffc808] text-[10px] sm:text-[11px] font-extrabold">
+          <span className="absolute top-2.5 right-2.5 px-2.5 py-1 rounded-2xl bg-gray-600 border border-[#ffc808]/45 text-[#ffc808] text-[10px] sm:text-[11px] font-extrabold">
             {project.boothType}
           </span>
 
           {/* آیکون بزرگ‌نمایی تصویر */}
-          <span className="absolute top-2.5 left-2.5 w-8 h-8 rounded-2xl bg-[#0b0b0e] text-[#ffc808] flex items-center justify-center transition-transform group-hover:scale-105">
+          <span className="absolute top-2.5 left-2.5 w-8 h-8 rounded-2xl bg-gray-600 text-[#ffc808] flex items-center justify-center transition-transform group-hover:scale-105">
             <ZoomIn className="w-4 h-4" />
           </span>
 
           {/* نشان متراژ */}
-          <span className="absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-xl bg-[#0b0b0e] text-white text-[10px] sm:text-xs font-bold flex items-center gap-1">
+          <span className="absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-xl bg-gray-600 text-white text-[10px] sm:text-xs font-bold flex items-center gap-1">
             <Maximize2 className="w-3 h-3 text-[#ffc808]" />
             <span>{project.boothArea}</span>
           </span>
@@ -125,7 +125,7 @@ export const ProjectsShowcase: React.FC<ProjectsShowcaseProps> = ({ projects }) 
           className="block pt-3 px-1.5 pb-1 text-right group/link"
         >
           <div className="flex items-center justify-between gap-2 text-[11px]">
-            <span className="inline-block px-2 py-0.5 rounded-xl bg-[#0b0b0e] text-[#ffc808] font-bold truncate max-w-[62%]">
+            <span className="inline-block px-2 py-0.5 rounded-xl bg-gray-600 text-[#ffc808] font-bold truncate max-w-[62%]">
               {project.exhibitionName}
             </span>
             <span className="inline-flex items-center gap-1 text-zinc-700 font-semibold shrink-0">
@@ -144,7 +144,7 @@ export const ProjectsShowcase: React.FC<ProjectsShowcaseProps> = ({ projects }) 
               <span className="truncate">{project.clientBrand}</span>
             </span>
 
-            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-xl bg-[#0b0b0e] text-[11px] font-extrabold text-[#ffc808] shrink-0">
+            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-xl bg-gray-600 text-[11px] font-extrabold text-[#ffc808] shrink-0">
               <span>مشاهده پروژه</span>
               <ArrowUpLeft className="w-3.5 h-3.5 transition-transform group-hover/link:-translate-x-0.5 group-hover/link:-translate-y-0.5" />
             </span>
@@ -162,7 +162,7 @@ export const ProjectsShowcase: React.FC<ProjectsShowcaseProps> = ({ projects }) 
     >
       <ContainerStagger className="relative z-20 max-w-5xl mx-auto px-4 sm:px-6 pt-16 sm:pt-24 -mb-4 sm:-mb-8 text-center">
         <ContainerAnimated>
-          <span className="inline-flex items-center gap-2 text-xs font-extrabold px-4 py-1.5 rounded-2xl bg-[#0b0b0e] text-[#ffc808] mb-5 shadow-sm">
+          <span className="inline-flex items-center gap-2 text-xs font-extrabold px-4 py-1.5 rounded-2xl bg-gray-600 text-[#ffc808] mb-5 shadow-sm">
             <Layers className="w-3.5 h-3.5" />
             <span>پورتفولیو رسمی غرفه‌سازی تمی اکسپو</span>
           </span>
@@ -174,7 +174,7 @@ export const ProjectsShowcase: React.FC<ProjectsShowcaseProps> = ({ projects }) 
             className="text-2xl sm:text-4xl md:text-5xl font-black text-zinc-950 leading-snug text-center"
           >
             نمونه پروژه‌های طراحی و اجرای{" "}
-            <span className="inline-block bg-[#0b0b0e] text-[#ffc808] px-3 py-0.5 rounded-2xl">
+            <span className="inline-block bg-gray-600 text-[#ffc808] px-3 py-0.5 rounded-2xl">
               غرفه نمایشگاهی تمی اکسپو
             </span>
           </h2>
@@ -194,7 +194,7 @@ export const ProjectsShowcase: React.FC<ProjectsShowcaseProps> = ({ projects }) 
             href="/projects"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-6 sm:px-7 py-3.5 rounded-2xl bg-[#0b0b0e] hover:bg-zinc-800 text-[#ffc808] font-black text-xs sm:text-sm shadow-lg transition-all"
+            className="inline-flex items-center gap-2 px-6 sm:px-7 py-3.5 rounded-2xl bg-gray-600 hover:bg-gray-700 text-[#ffc808] font-black text-xs sm:text-sm shadow-lg transition-all"
           >
             <span>مشاهده تمام نمونه پروژه‌ها</span>
             <Layers className="w-4 h-4" />
@@ -204,7 +204,7 @@ export const ProjectsShowcase: React.FC<ProjectsShowcaseProps> = ({ projects }) 
             href="#contact"
             className="inline-flex items-center gap-2 px-5 py-3.5 rounded-2xl glass-box hover:border-zinc-950 text-zinc-950 font-bold text-xs sm:text-sm transition-all"
           >
-            <span className="w-5 h-5 rounded-lg bg-[#0b0b0e] text-[#ffc808] flex items-center justify-center">
+            <span className="w-5 h-5 rounded-lg bg-gray-600 text-[#ffc808] flex items-center justify-center">
               <PhoneCall className="w-3 h-3" />
             </span>
             <span>استعلام هزینه پروژه مشابه</span>
@@ -253,13 +253,13 @@ export const ProjectsShowcase: React.FC<ProjectsShowcaseProps> = ({ projects }) 
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.92, opacity: 0 }}
               onClick={(e) => e.stopPropagation()}
-              className="relative max-w-5xl w-full bg-[#e6e6e8] border-2 border-[#0b0b0e] rounded-2xl overflow-hidden shadow-2xl"
+              className="relative max-w-5xl w-full bg-[#e6e6e8] border-2 border-gray-600 rounded-2xl overflow-hidden shadow-2xl"
             >
               <button
                 type="button"
                 aria-label="بستن بزرگ‌نمایی"
                 onClick={() => setLightboxItem(null)}
-                className="absolute top-4 left-4 z-20 w-10 h-10 rounded-2xl bg-[#0b0b0e] text-[#ffc808] flex items-center justify-center"
+                className="absolute top-4 left-4 z-20 w-10 h-10 rounded-2xl bg-gray-600 text-[#ffc808] flex items-center justify-center"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -286,7 +286,7 @@ export const ProjectsShowcase: React.FC<ProjectsShowcaseProps> = ({ projects }) 
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => setLightboxItem(null)}
-                  className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-2xl bg-[#0b0b0e] text-[#ffc808] font-black text-xs transition-all"
+                  className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-2xl bg-gray-600 text-[#ffc808] font-black text-xs transition-all"
                 >
                   <span>مشاهده صفحه کامل نمونه پروژه</span>
                   <ArrowUpLeft className="w-4 h-4" />

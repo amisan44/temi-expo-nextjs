@@ -178,7 +178,7 @@ export const AboutAndServicesSection: React.FC<AboutAndServicesSectionProps> = (
           className="relative z-10 mx-auto flex w-full max-w-5xl flex-col items-center justify-center px-3 sm:px-8 text-center"
         >
           <div className="w-full glass-box rounded-2xl px-4 py-6 sm:px-10 sm:py-9 shadow-[0_28px_80px_-20px_rgba(11,11,14,0.28)]">
-            <span className="inline-flex items-center gap-2 rounded-2xl bg-[#0b0b0e] px-4 py-1.5 text-xs sm:text-[13px] font-extrabold text-[#ffc808] shadow-sm">
+            <span className="inline-flex items-center gap-2 rounded-2xl bg-gray-600 px-4 py-1.5 text-xs sm:text-[13px] font-extrabold text-[#ffc808] shadow-sm">
               <span className="h-1.5 w-1.5 rounded-sm bg-[#ffc808]" />
               معرفی تمی اکسپو
             </span>
@@ -188,7 +188,7 @@ export const AboutAndServicesSection: React.FC<AboutAndServicesSectionProps> = (
               className="mt-3.5 text-xl sm:text-4xl lg:text-[42px] font-black text-zinc-950 leading-[1.38] text-center"
             >
               تمی اکسپو؛ همراه شما در طراحی و اجرای{' '}
-              <span className="inline-block bg-[#0b0b0e] text-[#ffc808] px-3 py-0.5 rounded-2xl">
+              <span className="inline-block bg-gray-600 text-[#ffc808] px-3 py-0.5 rounded-2xl">
                 غرفه‌های نمایشگاهی
               </span>
             </h2>
@@ -203,7 +203,7 @@ export const AboutAndServicesSection: React.FC<AboutAndServicesSectionProps> = (
 
               <p className="!text-center [text-align-last:center]">
                 <strong className="text-zinc-950 font-bold">تمی اکسپو</strong> با پشتوانه{' '}
-                <strong className="inline-block bg-[#0b0b0e] text-[#ffc808] px-2 py-0.5 rounded-xl font-extrabold text-xs sm:text-sm">
+                <strong className="inline-block bg-gray-600 text-[#ffc808] px-2 py-0.5 rounded-xl font-extrabold text-xs sm:text-sm">
                   ۱۵ سال تجربه
                 </strong>{' '}
                 در حوزه غرفه‌سازی و برخورداری از{' '}
@@ -228,7 +228,7 @@ export const AboutAndServicesSection: React.FC<AboutAndServicesSectionProps> = (
             <div className="mt-6 flex flex-wrap items-center justify-center gap-3 sm:gap-4">
               <a
                 href="#why-temi"
-                className="group inline-flex items-center justify-center gap-2.5 rounded-2xl bg-[#0b0b0e] px-6 sm:px-7 py-3 sm:py-3.5 text-xs sm:text-sm font-black text-[#ffc808] shadow-lg transition-all hover:bg-zinc-800"
+                className="group inline-flex items-center justify-center gap-2.5 rounded-2xl bg-gray-600 px-6 sm:px-7 py-3 sm:py-3.5 text-xs sm:text-sm font-black text-[#ffc808] shadow-lg transition-all hover:bg-gray-700"
               >
                 <span>آشنایی بیشتر با تمی اکسپو</span>
                 <ArrowLeft className="h-4 w-4 transition-transform group-hover:-translate-x-1" />

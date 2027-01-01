@@ -428,7 +428,7 @@ export function EdgeBlurMarqueeHero({
   backdropColor,
   headlineColor = "#0b0b0e",
   subheadlineColor = "#27272a",
-  buttonColor = "#0b0b0e",
+  buttonColor = "#4b5563",
   buttonTextColor = "#ffc808",
   className = "",
   style,

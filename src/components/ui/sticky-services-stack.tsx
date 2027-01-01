@@ -72,10 +72,10 @@ export const CARD_PALETTES: CardColorPalette[] = [
       "radial-gradient(75% 85% at 15% 15%, rgba(255, 200, 8, 0.20) 0%, rgba(64, 64, 65, 0.16) 52%, transparent 100%)",
     spotlightColor: "rgba(15, 23, 42, 0.06)",
     accentDot: "bg-[#ffc808]",
-    badgeClasses: "border-[#0b0b0e] bg-[#0b0b0e] text-[#ffc808]",
+    badgeClasses: "border-gray-600 bg-gray-600 text-[#ffc808]",
     numberGlow: "text-zinc-950",
   },
-  // 2. Crisp Slate Surface on #c5c5c5 + Black/Gold Badge
+  // 2. Crisp Slate Surface on #c5c5c5 + Gray-600/Gold Badge
   {
     lightSurface: "bg-[#e7e9ee] text-zinc-950 border-zinc-400/60",
     darkSurface: "bg-[#080B0F] text-zinc-50 border-cyan-400/20",
@@ -85,10 +85,10 @@ export const CARD_PALETTES: CardColorPalette[] = [
       "radial-gradient(75% 85% at 15% 15%, rgba(34, 211, 238, 0.17) 0%, rgba(255, 200, 8, 0.07) 55%, transparent 100%)",
     spotlightColor: "rgba(14, 165, 233, 0.08)",
     accentDot: "bg-[#ffc808]",
-    badgeClasses: "border-[#0b0b0e] bg-[#0b0b0e] text-[#ffc808]",
+    badgeClasses: "border-gray-600 bg-gray-600 text-[#ffc808]",
     numberGlow: "text-zinc-950",
   },
-  // 3. Soft Mint-Grey Surface on #c5c5c5 + Black/Gold Badge
+  // 3. Soft Mint-Grey Surface on #c5c5c5 + Gray-600/Gold Badge
   {
     lightSurface: "bg-[#e7ecea] text-zinc-950 border-zinc-400/60",
     darkSurface: "bg-[#080D0B] text-zinc-50 border-emerald-400/20",
@@ -98,7 +98,7 @@ export const CARD_PALETTES: CardColorPalette[] = [
       "radial-gradient(75% 85% at 15% 15%, rgba(16, 185, 129, 0.18) 0%, rgba(255, 200, 8, 0.08) 55%, transparent 100%)",
     spotlightColor: "rgba(16, 185, 129, 0.08)",
     accentDot: "bg-[#ffc808]",
-    badgeClasses: "border-[#0b0b0e] bg-[#0b0b0e] text-[#ffc808]",
+    badgeClasses: "border-gray-600 bg-gray-600 text-[#ffc808]",
     numberGlow: "text-zinc-950",
   },
 ];
@@ -464,7 +464,7 @@ export const StickyServicesStack = React.forwardRef<
         {/* Editorial Section Header (Full-Width) */}
         <header className="grid w-full grid-cols-1 gap-y-5 px-4 pb-10 sm:px-6 sm:pb-16 lg:grid-cols-12 lg:items-end lg:gap-x-8 lg:px-10 xl:px-14">
           <div className="lg:col-span-6 text-right">
-            <span className="inline-flex items-center gap-2 text-xs font-extrabold px-3.5 py-1.5 rounded-2xl bg-[#0b0b0e] text-[#ffc808] mb-3.5 shadow-sm">
+            <span className="inline-flex items-center gap-2 text-xs font-extrabold px-3.5 py-1.5 rounded-2xl bg-gray-600 text-[#ffc808] mb-3.5 shadow-sm">
               <span className="h-1.5 w-1.5 rounded-sm bg-[#ffc808]" />
               {sectionEyebrow}
             </span>
@@ -488,7 +488,7 @@ export const StickyServicesStack = React.forwardRef<
                 whileHover={prefersReducedMotion ? undefined : { x: -3 }}
                 href={ctaHref}
                 onClick={onCtaClick}
-                className="inline-flex items-center gap-2 rounded-2xl bg-[#0b0b0e] px-4 py-2.5 text-xs sm:text-[13px] font-extrabold text-[#ffc808] hover:bg-zinc-800 shadow-md transition-all"
+                className="inline-flex items-center gap-2 rounded-2xl bg-gray-600 px-4 py-2.5 text-xs sm:text-[13px] font-extrabold text-[#ffc808] hover:bg-gray-700 shadow-md transition-all"
               >
                 <span>{ctaLabel}</span>
                 <span aria-hidden="true">↖</span>

@@ -365,7 +365,7 @@ export const ClosingBoothSphereBackdrop: React.FC<ClosingBoothSphereBackdropProp
             className="max-h-[75vh] w-[min(760px,90vw)] rounded-2xl border-2 border-[#0b0b0e] object-contain shadow-2xl"
           />
           {(focusedTile.title || focusedTile.tag) && (
-            <div className="text-center rounded-2xl bg-[#0b0b0e] px-4 py-2">
+            <div className="text-center rounded-2xl bg-gray-600 px-4 py-2">
               {focusedTile.title && (
                 <div className="text-sm sm:text-base font-extrabold text-white">
                   {focusedTile.title}

@@ -297,7 +297,7 @@ export const GeographyAndIndustriesSection: React.FC<GeographyAndIndustriesProps
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             {/* Right Content Column */}
             <div className="lg:col-span-6 text-right">
-              <span className="inline-flex items-center gap-2 text-xs font-extrabold px-3.5 py-1.5 rounded-2xl bg-[#0b0b0e] text-[#ffc808] mb-4 shadow-sm">
+              <span className="inline-flex items-center gap-2 text-xs font-extrabold px-3.5 py-1.5 rounded-2xl bg-gray-600 text-[#ffc808] mb-4 shadow-sm">
                 <MapPin className="w-3.5 h-3.5" />
                 <span>پوشش سراسری نمایشگاه‌های داخلی (۳۱ استان کشور)</span>
               </span>
@@ -318,7 +318,7 @@ export const GeographyAndIndustriesSection: React.FC<GeographyAndIndustriesProps
                 <p>
                   <strong className="text-zinc-950 font-bold">تمی اکسپو</strong> با استقرار دفتر مرکزی در تهران و برخورداری
                   از{' '}
-                  <strong className="inline-block bg-[#0b0b0e] text-[#ffc808] px-2 py-0.5 rounded-xl font-extrabold text-xs sm:text-sm">
+                  <strong className="inline-block bg-gray-600 text-[#ffc808] px-2 py-0.5 rounded-xl font-extrabold text-xs sm:text-sm">
                     گرید غرفه‌سازی نمایشگاه بین‌المللی تهران
                   </strong>
                   ، خدمات طراحی و اجرای غرفه‌های نمایشگاهی را در این شهر ارائه می‌دهد.
@@ -352,7 +352,7 @@ export const GeographyAndIndustriesSection: React.FC<GeographyAndIndustriesProps
                         onMouseEnter={() => setSelectedCity(city)}
                         className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-bold transition-all border ${
                           active
-                            ? 'bg-[#0b0b0e] text-[#ffc808] border-[#0b0b0e] shadow-md'
+                            ? 'bg-gray-600 text-[#ffc808] border-gray-600 shadow-md'
                             : 'glass-box text-zinc-900 border-zinc-400/60 hover:border-zinc-950'
                         }`}
                       >
@@ -369,7 +369,7 @@ export const GeographyAndIndustriesSection: React.FC<GeographyAndIndustriesProps
             <div className="lg:col-span-6">
               <div className="glass-box rounded-2xl p-4 sm:p-6 relative">
                 <div className="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-zinc-400/50">
-                  <span className="inline-block px-3 py-1 rounded-2xl bg-[#0b0b0e] text-xs font-extrabold text-[#ffc808]">
+                  <span className="inline-block px-3 py-1 rounded-2xl bg-gray-600 text-xs font-extrabold text-[#ffc808]">
                     نقشه شهرهای تحت پوشش غرفه‌سازی در ایران
                   </span>
                   <span className="text-[11px] font-medium text-zinc-700">
@@ -567,7 +567,7 @@ export const GeographyAndIndustriesSection: React.FC<GeographyAndIndustriesProps
                 </div>
 
                 {/* کادر مشخصات شهر انتخاب‌شده */}
-                <div className="mt-4 p-4 rounded-2xl bg-[#0b0b0e] text-white flex flex-wrap items-center justify-between gap-3">
+                <div className="mt-4 p-4 rounded-2xl bg-gray-600 text-white flex flex-wrap items-center justify-between gap-3">
                   <div>
                     <div className="flex items-center gap-2">
                       <span className="text-sm font-extrabold text-[#ffc808]">
@@ -641,7 +641,7 @@ export const GeographyAndIndustriesSection: React.FC<GeographyAndIndustriesProps
           contentWidth={820}
         >
           <div className="mx-auto w-full rounded-2xl border border-zinc-900/15 bg-[#ededf0]/90 px-4 py-5 sm:px-9 sm:py-8 backdrop-blur-xl shadow-[0_24px_60px_-20px_rgba(11,11,14,0.28)] text-center">
-            <span className="inline-flex items-center gap-2 text-xs font-extrabold px-3.5 py-1.5 rounded-2xl bg-[#0b0b0e] text-[#ffc808] mb-3.5 shadow-sm">
+            <span className="inline-flex items-center gap-2 text-xs font-extrabold px-3.5 py-1.5 rounded-2xl bg-gray-600 text-[#ffc808] mb-3.5 shadow-sm">
               <Globe2 className="w-3.5 h-3.5" />
               <span>غرفه‌سازی برون‌مرزی در اروپا، خاورمیانه و آسیا</span>
             </span>
@@ -651,7 +651,7 @@ export const GeographyAndIndustriesSection: React.FC<GeographyAndIndustriesProps
               className="text-xl sm:text-3xl lg:text-4xl font-black text-zinc-950 leading-snug text-center"
             >
               طراحی و اجرای غرفه در نمایشگاه‌های{' '}
-              <span className="inline-block bg-[#0b0b0e] text-[#ffc808] px-3 py-0.5 rounded-2xl">
+              <span className="inline-block bg-gray-600 text-[#ffc808] px-3 py-0.5 rounded-2xl">
                 بین‌المللی خارج از کشور
               </span>
             </h2>
@@ -672,7 +672,7 @@ export const GeographyAndIndustriesSection: React.FC<GeographyAndIndustriesProps
             <div className="mt-5 sm:mt-6 flex flex-wrap items-center justify-center gap-3">
               <a
                 href="#contact"
-                className="inline-flex items-center gap-2 px-6 py-3 sm:px-7 sm:py-3.5 rounded-2xl bg-[#0b0b0e] hover:bg-zinc-800 text-[#ffc808] font-black text-xs sm:text-sm shadow-lg transition-all"
+                className="inline-flex items-center gap-2 px-6 py-3 sm:px-7 sm:py-3.5 rounded-2xl bg-gray-600 hover:bg-gray-700 text-[#ffc808] font-black text-xs sm:text-sm shadow-lg transition-all"
               >
                 <span>مشاوره غرفه‌سازی بین‌المللی</span>
                 <ArrowLeft className="w-4 h-4" />
@@ -683,7 +683,7 @@ export const GeographyAndIndustriesSection: React.FC<GeographyAndIndustriesProps
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 px-5 py-3 sm:py-3.5 rounded-2xl bg-white/85 border border-zinc-400 hover:border-zinc-950 text-zinc-950 font-bold text-xs sm:text-sm transition-all"
               >
-                <span className="w-5 h-5 rounded-lg bg-[#0b0b0e] text-[#ffc808] flex items-center justify-center">
+                <span className="w-5 h-5 rounded-lg bg-gray-600 text-[#ffc808] flex items-center justify-center">
                   <Layers className="w-3 h-3" />
                 </span>
                 <span>مشاهده غرفه‌های خارجی</span>
@@ -703,7 +703,7 @@ export const GeographyAndIndustriesSection: React.FC<GeographyAndIndustriesProps
       >
         <div className="w-full px-4 sm:px-6 lg:px-10 xl:px-14">
           <div className="max-w-4xl mx-auto text-center mb-12 sm:mb-14">
-            <span className="inline-flex items-center gap-2 text-xs font-extrabold px-3.5 py-1.5 rounded-2xl bg-[#0b0b0e] text-[#ffc808] mb-4 shadow-sm">
+            <span className="inline-flex items-center gap-2 text-xs font-extrabold px-3.5 py-1.5 rounded-2xl bg-gray-600 text-[#ffc808] mb-4 shadow-sm">
               <Briefcase className="w-3.5 h-3.5" />
               <span>حوزه‌های قابل پوشش</span>
             </span>
@@ -739,10 +739,10 @@ export const GeographyAndIndustriesSection: React.FC<GeographyAndIndustriesProps
                 className="glass-box rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-3 group"
               >
                 <div className="flex items-center justify-between">
-                  <span className="w-7 h-7 rounded-xl bg-[#0b0b0e] text-[#ffc808] flex items-center justify-center">
+                  <span className="w-7 h-7 rounded-xl bg-gray-600 text-[#ffc808] flex items-center justify-center">
                     <CheckCircle2 className="w-4 h-4" />
                   </span>
-                  <span className="px-2.5 py-0.5 rounded-xl bg-black/10 text-xs font-extrabold text-zinc-800 group-hover:bg-[#0b0b0e] group-hover:text-[#ffc808] transition-colors">
+                  <span className="px-2.5 py-0.5 rounded-xl bg-black/10 text-xs font-extrabold text-zinc-800 group-hover:bg-gray-600 group-hover:text-[#ffc808] transition-colors">
                     {ind.code}
                   </span>
                 </div>

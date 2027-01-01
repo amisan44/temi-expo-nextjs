@@ -42,7 +42,7 @@ export const ProjectDetailGalleryClient: React.FC<ProjectDetailGalleryProps> = (
             setZoomOpen(true);
           }
         }}
-        className="group relative aspect-video max-h-[540px] w-full rounded-2xl overflow-hidden bg-[#0e0e14] border-2 border-[#0b0b0e]/30 cursor-zoom-in shadow-2xl"
+        className="group relative aspect-video max-h-[540px] w-full rounded-2xl overflow-hidden bg-[#0e0e14] border-2 border-gray-600/30 cursor-zoom-in shadow-2xl"
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
@@ -52,13 +52,13 @@ export const ProjectDetailGalleryClient: React.FC<ProjectDetailGalleryProps> = (
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent pointer-events-none" />
 
-        <div className="absolute bottom-4 left-4 px-3.5 py-2 rounded-2xl bg-[#0b0b0e] border border-[#ffc808]/40 text-xs font-bold text-[#ffc808] flex items-center gap-2">
+        <div className="absolute bottom-4 left-4 px-3.5 py-2 rounded-2xl bg-gray-600 border border-[#ffc808]/40 text-xs font-bold text-[#ffc808] flex items-center gap-2">
           <ZoomIn className="w-4 h-4" />
           <span>کلیک برای بزرگ‌نمایی تمام‌صفحه</span>
         </div>
 
         {allImages.length > 1 && (
-          <div className="absolute bottom-4 right-4 px-3 py-1.5 rounded-2xl bg-[#0b0b0e] text-xs font-bold text-white">
+          <div className="absolute bottom-4 right-4 px-3 py-1.5 rounded-2xl bg-gray-600 text-xs font-bold text-white">
             تصویر {activeIndex + 1} از {allImages.length}
           </div>
         )}
@@ -74,7 +74,7 @@ export const ProjectDetailGalleryClient: React.FC<ProjectDetailGalleryProps> = (
               onClick={() => setActiveIndex(idx)}
               className={`relative aspect-video rounded-2xl overflow-hidden border-2 transition-all ${
                 idx === activeIndex
-                  ? "border-[#0b0b0e] ring-2 ring-[#ffc808] scale-[1.02]"
+                  ? "border-gray-600 ring-2 ring-[#ffc808] scale-[1.02]"
                   : "border-zinc-400 opacity-75 hover:opacity-100"
               }`}
             >
@@ -102,7 +102,7 @@ export const ProjectDetailGalleryClient: React.FC<ProjectDetailGalleryProps> = (
             <button
               type="button"
               onClick={() => setZoomOpen(false)}
-              className="absolute top-5 left-5 z-20 w-11 h-11 rounded-2xl bg-[#0b0b0e] border border-[#ffc808]/40 text-[#ffc808] flex items-center justify-center"
+              className="absolute top-5 left-5 z-20 w-11 h-11 rounded-2xl bg-gray-600 border border-[#ffc808]/40 text-[#ffc808] flex items-center justify-center"
             >
               <X className="w-5 h-5" />
             </button>
@@ -115,7 +115,7 @@ export const ProjectDetailGalleryClient: React.FC<ProjectDetailGalleryProps> = (
                     e.stopPropagation();
                     goPrev();
                   }}
-                  className="absolute right-4 sm:right-8 z-20 w-11 h-11 rounded-2xl bg-[#0b0b0e] border border-[#ffc808]/40 text-[#ffc808] flex items-center justify-center"
+                  className="absolute right-4 sm:right-8 z-20 w-11 h-11 rounded-2xl bg-gray-600 border border-[#ffc808]/40 text-[#ffc808] flex items-center justify-center"
                 >
                   <ChevronRight className="w-6 h-6" />
                 </button>
@@ -125,7 +125,7 @@ export const ProjectDetailGalleryClient: React.FC<ProjectDetailGalleryProps> = (
                     e.stopPropagation();
                     goNext();
                   }}
-                  className="absolute left-4 sm:left-8 z-20 w-11 h-11 rounded-2xl bg-[#0b0b0e] border border-[#ffc808]/40 text-[#ffc808] flex items-center justify-center"
+                  className="absolute left-4 sm:left-8 z-20 w-11 h-11 rounded-2xl bg-gray-600 border border-[#ffc808]/40 text-[#ffc808] flex items-center justify-center"
                 >
                   <ChevronLeft className="w-6 h-6" />
                 </button>

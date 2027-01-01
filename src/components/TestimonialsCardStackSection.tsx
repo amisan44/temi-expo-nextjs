@@ -51,7 +51,7 @@ export const TestimonialsCardStackSection: React.FC = () => {
       <div className="relative w-full px-4 sm:px-6 lg:px-10 xl:px-14">
         {/* سرتیتر بخش رضایت‌نامه‌ها */}
         <div className="max-w-4xl mx-auto text-center mb-12 sm:mb-14">
-          <span className="inline-flex items-center gap-2 text-xs font-extrabold px-4 py-1.5 rounded-2xl bg-[#0b0b0e] text-[#ffc808] mb-4 shadow-sm">
+          <span className="inline-flex items-center gap-2 text-xs font-extrabold px-4 py-1.5 rounded-2xl bg-gray-600 text-[#ffc808] mb-4 shadow-sm">
             <Award className="w-3.5 h-3.5" />
             <span>گواهی‌های حسن انجام کار · ترسیم گران معماری یکتا</span>
           </span>
@@ -113,7 +113,7 @@ export const TestimonialsCardStackSection: React.FC = () => {
                   >
                     {/* نوار پیشرفت چرخش خودکار روی کارت جلویی */}
                     {isFront && (
-                      <div className="absolute top-0 inset-x-6 h-[4px] rounded-2xl bg-[#0b0b0e] overflow-hidden">
+                      <div className="absolute top-0 inset-x-6 h-[4px] rounded-2xl bg-gray-600 overflow-hidden">
                         <motion.div
                           key={`${activeIndex}-${isPaused}`}
                           initial={{ width: '0%' }}
@@ -146,7 +146,7 @@ export const TestimonialsCardStackSection: React.FC = () => {
                             loading="lazy"
                           />
                           {isFront && (
-                            <div className="absolute inset-x-3 bottom-3 flex items-center justify-between px-3 py-2 rounded-2xl bg-[#0b0b0e] text-[#ffc808] text-[11px] font-bold shadow-lg transition-transform group-hover:scale-[1.02]">
+                            <div className="absolute inset-x-3 bottom-3 flex items-center justify-between px-3 py-2 rounded-2xl bg-gray-600 text-[#ffc808] text-[11px] font-bold shadow-lg transition-transform group-hover:scale-[1.02]">
                               <span>بزرگ‌نمایی اصل رضایت‌نامه</span>
                               <ZoomIn className="w-4 h-4" />
                             </div>
@@ -158,11 +158,11 @@ export const TestimonialsCardStackSection: React.FC = () => {
                       <div className="md:col-span-7 text-right flex flex-col justify-between">
                         <div>
                           <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-                            <span className="inline-flex items-center gap-1.5 text-xs font-black px-3 py-1 rounded-2xl bg-[#0b0b0e] text-[#ffc808]">
+                            <span className="inline-flex items-center gap-1.5 text-xs font-black px-3 py-1 rounded-2xl bg-gray-600 text-[#ffc808]">
                               {item.brandTitle}
                             </span>
                             <span className="inline-flex items-center gap-1.5 text-xs font-bold text-zinc-700">
-                              <span className="w-5 h-5 rounded-lg bg-[#0b0b0e] text-[#ffc808] flex items-center justify-center">
+                              <span className="w-5 h-5 rounded-lg bg-gray-600 text-[#ffc808] flex items-center justify-center">
                                 <Calendar className="w-3 h-3" />
                               </span>
                               <span>تاریخ گواهی: {item.dateFa}</span>
@@ -175,13 +175,13 @@ export const TestimonialsCardStackSection: React.FC = () => {
 
                           <div className="mt-3 flex flex-col gap-1.5 text-xs sm:text-sm text-zinc-800">
                             <div className="inline-flex items-center gap-2">
-                              <span className="w-6 h-6 rounded-xl bg-[#0b0b0e] text-[#ffc808] flex items-center justify-center shrink-0">
+                              <span className="w-6 h-6 rounded-xl bg-gray-600 text-[#ffc808] flex items-center justify-center shrink-0">
                                 <Building2 className="w-3.5 h-3.5" />
                               </span>
                               <span className="font-semibold text-zinc-950">{item.exhibition}</span>
                             </div>
                             <div className="inline-flex items-center gap-2 text-zinc-700">
-                              <span className="w-6 h-6 rounded-xl bg-[#0b0b0e] text-[#ffc808] flex items-center justify-center shrink-0">
+                              <span className="w-6 h-6 rounded-xl bg-gray-600 text-[#ffc808] flex items-center justify-center shrink-0">
                                 <UserCheck className="w-3.5 h-3.5" />
                               </span>
                               <span>{item.representative}</span>
@@ -189,7 +189,7 @@ export const TestimonialsCardStackSection: React.FC = () => {
                           </div>
 
                           <div className="mt-4 sm:mt-5 p-4 sm:p-5 rounded-2xl bg-white/75 border border-zinc-400/60 relative">
-                            <span className="inline-flex w-7 h-7 rounded-xl bg-[#0b0b0e] text-[#ffc808] items-center justify-center mb-2">
+                            <span className="inline-flex w-7 h-7 rounded-xl bg-gray-600 text-[#ffc808] items-center justify-center mb-2">
                               <Quote className="w-4 h-4" />
                             </span>
                             <p className="text-xs sm:text-[14.5px] text-zinc-900 font-light leading-7">
@@ -201,7 +201,7 @@ export const TestimonialsCardStackSection: React.FC = () => {
                         <div className="mt-4 sm:mt-5 pt-4 border-t border-zinc-400/50 flex flex-wrap items-center justify-between gap-2 text-xs text-zinc-700">
                           <span>
                             گواهی{' '}
-                            <strong className="px-1.5 py-0.5 rounded-lg bg-[#0b0b0e] text-[#ffc808] font-black">
+                            <strong className="px-1.5 py-0.5 rounded-lg bg-gray-600 text-[#ffc808] font-black">
                               {activeIndex + 1}
                             </strong>{' '}
                             از <strong className="text-zinc-950">{total}</strong> رضایت‌نامه ثبت‌شده
@@ -209,7 +209,7 @@ export const TestimonialsCardStackSection: React.FC = () => {
                           <button
                             type="button"
                             onClick={() => setZoomedCert(activeCert)}
-                            className="px-3 py-1.5 rounded-2xl bg-[#0b0b0e] text-[#ffc808] hover:bg-zinc-800 font-extrabold inline-flex items-center gap-1.5 transition-colors"
+                            className="px-3 py-1.5 rounded-2xl bg-gray-600 text-[#ffc808] hover:bg-gray-700 font-extrabold inline-flex items-center gap-1.5 transition-colors"
                           >
                             <span>مشاهده کامل سربرگ و مهر</span>
                             <ZoomIn className="w-3.5 h-3.5" />
@@ -229,7 +229,7 @@ export const TestimonialsCardStackSection: React.FC = () => {
                 type="button"
                 onClick={goPrev}
                 aria-label="رضایت‌نامه قبلی"
-                className="w-10 h-10 rounded-2xl bg-[#0b0b0e] text-[#ffc808] flex items-center justify-center hover:bg-zinc-800 transition-colors"
+                className="w-10 h-10 rounded-2xl bg-gray-600 text-[#ffc808] flex items-center justify-center hover:bg-gray-700 transition-colors"
               >
                 <ChevronRight className="w-5 h-5" />
               </button>
@@ -237,7 +237,7 @@ export const TestimonialsCardStackSection: React.FC = () => {
                 type="button"
                 onClick={() => setIsPaused((p) => !p)}
                 aria-label={isPaused ? 'ادامه چرخش خودکار' : 'توقف چرخش خودکار'}
-                className="px-3.5 h-10 rounded-2xl bg-[#0b0b0e] text-[#ffc808] inline-flex items-center gap-1.5 text-xs font-bold hover:bg-zinc-800 transition-colors"
+                className="px-3.5 h-10 rounded-2xl bg-gray-600 text-[#ffc808] inline-flex items-center gap-1.5 text-xs font-bold hover:bg-gray-700 transition-colors"
               >
                 {isPaused ? <Play className="w-3.5 h-3.5" /> : <Pause className="w-3.5 h-3.5" />}
                 <span>{isPaused ? 'ادامه چرخش خودکار' : 'چرخش خودکار فعال'}</span>
@@ -246,7 +246,7 @@ export const TestimonialsCardStackSection: React.FC = () => {
                 type="button"
                 onClick={goNext}
                 aria-label="رضایت‌نامه بعدی"
-                className="w-10 h-10 rounded-2xl bg-[#0b0b0e] text-[#ffc808] flex items-center justify-center hover:bg-zinc-800 transition-colors"
+                className="w-10 h-10 rounded-2xl bg-gray-600 text-[#ffc808] flex items-center justify-center hover:bg-gray-700 transition-colors"
               >
                 <ChevronLeft className="w-5 h-5" />
               </button>
@@ -263,7 +263,7 @@ export const TestimonialsCardStackSection: React.FC = () => {
                     onClick={() => setActiveIndex(idx)}
                     className={`px-3 py-1.5 rounded-2xl text-[11px] font-extrabold transition-all border ${
                       isCurrent
-                        ? 'bg-[#0b0b0e] text-[#ffc808] border-[#0b0b0e]'
+                        ? 'bg-gray-600 text-[#ffc808] border-gray-600'
                         : 'glass-box text-zinc-800 border-zinc-400/60 hover:border-zinc-950'
                     }`}
                   >
@@ -291,7 +291,7 @@ export const TestimonialsCardStackSection: React.FC = () => {
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.92, opacity: 0 }}
               onClick={(e) => e.stopPropagation()}
-              className="relative max-w-2xl w-full max-h-[92vh] bg-[#e6e6e8] border-2 border-[#0b0b0e] rounded-2xl p-4 sm:p-6 flex flex-col shadow-2xl"
+              className="relative max-w-2xl w-full max-h-[92vh] bg-[#e6e6e8] border-2 border-gray-600 rounded-2xl p-4 sm:p-6 flex flex-col shadow-2xl"
             >
               <div className="flex items-center justify-between gap-3 pb-3 mb-3 border-b border-zinc-400/50">
                 <div>
@@ -304,7 +304,7 @@ export const TestimonialsCardStackSection: React.FC = () => {
                   type="button"
                   onClick={() => setZoomedCert(null)}
                   aria-label="بستن تصویر"
-                  className="w-9 h-9 rounded-2xl bg-[#0b0b0e] text-[#ffc808] flex items-center justify-center transition-colors"
+                  className="w-9 h-9 rounded-2xl bg-gray-600 text-[#ffc808] flex items-center justify-center transition-colors"
                 >
                   <X className="w-5 h-5" />
                 </button>

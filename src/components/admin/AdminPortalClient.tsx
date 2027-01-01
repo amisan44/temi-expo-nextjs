@@ -630,7 +630,7 @@ export const AdminPortalClient: React.FC<AdminPortalClientProps> = ({
             {newLeadsCount > 0 && (
               <span
                 className={`px-2 py-0.5 rounded-2xl text-[11px] font-black ${
-                  activeTab === 'leads' ? 'bg-[#0b0b0e] text-[#ffc808]' : 'bg-[#ffc808] text-[#0b0b0e]'
+                  activeTab === 'leads' ? 'bg-gray-600 text-[#ffc808]' : 'bg-[#ffc808] text-[#0b0b0e]'
                 }`}
               >
                 {newLeadsCount}
@@ -654,7 +654,7 @@ export const AdminPortalClient: React.FC<AdminPortalClientProps> = ({
             <span
               className={`px-2 py-0.5 rounded-2xl text-[11px] font-black ${
                 activeTab === 'projects'
-                  ? 'bg-[#0b0b0e] text-[#ffc808]'
+                  ? 'bg-gray-600 text-[#ffc808]'
                   : 'bg-white/10 text-zinc-200'
               }`}
             >

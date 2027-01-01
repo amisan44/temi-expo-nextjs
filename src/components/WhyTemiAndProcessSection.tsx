@@ -92,13 +92,13 @@ const ArcWheelCard: React.FC<ArcWheelCardProps> = ({
         }`}
       >
         <div className="flex items-center justify-between mb-4">
-          <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-[#0b0b0e] text-[#ffc808] flex items-center justify-center shadow-md">
+          <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-gray-600 text-[#ffc808] flex items-center justify-center shadow-md">
             <Icon className="w-5 h-5 sm:w-6 sm:h-6" />
           </div>
           <span
             className={`px-3 py-1 rounded-2xl text-lg sm:text-xl font-black tabular-nums select-none transition-colors ${
               isActive
-                ? "bg-[#0b0b0e] text-[#ffc808]"
+                ? "bg-gray-600 text-[#ffc808]"
                 : "bg-black/10 text-zinc-700"
             }`}
           >
@@ -185,7 +185,7 @@ const WhyTemiArcWheelSection: React.FC = () => {
       >
         {/* هدر سکشن */}
         <div className="max-w-5xl mx-auto px-4 sm:px-6 text-center relative z-20">
-          <span className="inline-flex items-center gap-2 text-xs font-extrabold px-3.5 py-1.5 rounded-2xl bg-[#0b0b0e] text-[#ffc808] mb-3 shadow-sm">
+          <span className="inline-flex items-center gap-2 text-xs font-extrabold px-3.5 py-1.5 rounded-2xl bg-gray-600 text-[#ffc808] mb-3 shadow-sm">
             <Sparkles className="w-3.5 h-3.5" />
             مزیت‌های رقابتی و زیرساخت اجرایی
           </span>
@@ -194,7 +194,7 @@ const WhyTemiArcWheelSection: React.FC = () => {
             className="text-xl sm:text-4xl font-black text-zinc-950 leading-snug text-center"
           >
             چرا طراحی و ساخت غرفه خود را به{" "}
-            <span className="inline-block bg-[#0b0b0e] text-[#ffc808] px-3 py-0.5 rounded-2xl">
+            <span className="inline-block bg-gray-600 text-[#ffc808] px-3 py-0.5 rounded-2xl">
               تمی اکسپو
             </span>{" "}
             بسپارید؟
@@ -213,10 +213,10 @@ const WhyTemiArcWheelSection: React.FC = () => {
               return (
                 <article key={item.id} className="glass-box rounded-2xl p-6">
                   <div className="flex items-center justify-between mb-3">
-                    <div className="w-11 h-11 rounded-2xl bg-[#0b0b0e] text-[#ffc808] flex items-center justify-center">
+                    <div className="w-11 h-11 rounded-2xl bg-gray-600 text-[#ffc808] flex items-center justify-center">
                       <Icon className="w-5 h-5" />
                     </div>
-                    <span className="px-2.5 py-0.5 rounded-xl bg-[#0b0b0e] text-lg font-black text-[#ffc808]">
+                    <span className="px-2.5 py-0.5 rounded-xl bg-gray-600 text-lg font-black text-[#ffc808]">
                       {item.num}
                     </span>
                   </div>
@@ -282,7 +282,7 @@ const WhyTemiArcWheelSection: React.FC = () => {
                     aria-label={`مزیت ${item.num}: ${item.title}`}
                     className={`h-7 rounded-2xl px-2.5 text-[11px] font-extrabold transition-all ${
                       active
-                        ? "bg-[#0b0b0e] text-[#ffc808] shadow-sm scale-105"
+                        ? "bg-gray-600 text-[#ffc808] shadow-sm scale-105"
                         : "bg-black/10 text-zinc-800 hover:text-zinc-950"
                     }`}
                   >
@@ -374,7 +374,7 @@ const ProcessScrollRingSection: React.FC = () => {
         <div className="w-full px-4 sm:px-6 lg:px-10 xl:px-14 relative z-10">
           {/* عنوان و توضیح سکشن */}
           <div className="max-w-4xl mx-auto text-center mb-5 sm:mb-8">
-            <span className="inline-flex items-center gap-2 text-xs font-extrabold px-3.5 py-1.5 rounded-2xl bg-[#0b0b0e] text-[#ffc808] mb-3 shadow-sm">
+            <span className="inline-flex items-center gap-2 text-xs font-extrabold px-3.5 py-1.5 rounded-2xl bg-gray-600 text-[#ffc808] mb-3 shadow-sm">
               نقشه راه شفاف همکاری · با اسکرول مراحل را دنبال کنید
             </span>
             <h2
@@ -565,7 +565,7 @@ const ProcessScrollRingSection: React.FC = () => {
                           isActive
                             ? "bg-gradient-to-l from-[#ffc808] via-[#e6b400] to-[#9e7b00] border-[#ffe580]/40"
                             : isPassed
-                            ? "bg-[#0b0b0e] border-zinc-700"
+                            ? "bg-gray-600 border-gray-500"
                             : "bg-zinc-400 border-zinc-500"
                         }`}
                       >
@@ -581,7 +581,7 @@ const ProcessScrollRingSection: React.FC = () => {
                                 isActive
                                   ? "bg-[#ffc808] text-[#0b0b0e]"
                                   : isPassed
-                                  ? "bg-[#0b0b0e] text-[#ffc808]"
+                                  ? "bg-gray-600 text-[#ffc808]"
                                   : "bg-black/10 text-zinc-800"
                               }`}
                             >
@@ -601,7 +601,7 @@ const ProcessScrollRingSection: React.FC = () => {
                               isActive
                                 ? "bg-[#ffc808] text-[#0b0b0e]"
                                 : isPassed
-                                ? "bg-[#0b0b0e] text-[#ffc808]"
+                                ? "bg-gray-600 text-[#ffc808]"
                                 : "bg-black/10 text-zinc-700"
                             }`}
                           >
@@ -631,7 +631,7 @@ const ProcessScrollRingSection: React.FC = () => {
                           isActive
                             ? "bg-gradient-to-r from-[#ffc808] via-[#e6b400] to-[#9e7b00] border-[#ffe580]/40"
                             : isPassed
-                            ? "bg-[#0b0b0e] border-zinc-700"
+                            ? "bg-gray-600 border-gray-500"
                             : "bg-zinc-400 border-zinc-500"
                         }`}
                       >
@@ -646,7 +646,7 @@ const ProcessScrollRingSection: React.FC = () => {
               <div className="pt-2 flex justify-end">
                 <a
                   href="#contact"
-                  className="inline-flex items-center gap-2.5 px-6 py-3 rounded-2xl bg-[#0b0b0e] hover:bg-zinc-800 text-[#ffc808] font-black text-xs sm:text-sm shadow-md transition-all"
+                  className="inline-flex items-center gap-2.5 px-6 py-3 rounded-2xl bg-gray-600 hover:bg-gray-700 text-[#ffc808] font-black text-xs sm:text-sm shadow-md transition-all"
                 >
                   <span>برای شروع پروژه خود مشاوره بگیرید</span>
                   <ArrowLeft className="w-4 h-4" />

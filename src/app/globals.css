@@ -127,9 +127,9 @@
   box-shadow: 0 8px 20px -8px rgba(11, 11, 14, 0.12);
 }
 
-/* بج مشکی برای متن‌های زرد تا ۱۰۰٪ خوانا باشند */
+/* بج خاکستری (gray-600) برای متن‌های زرد تا ۱۰۰٪ خوانا باشند */
 .badge-gold-on-black {
-  background-color: #0b0b0e;
+  background-color: #4b5563;
   color: #ffc808;
   border: 1px solid rgba(255, 200, 8, 0.45);
 }
